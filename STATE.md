@@ -8,18 +8,23 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 0 — Monorepo, Hooks & Safety Harness (`v0.1.0-alpha`)
-- **Next Task ID**: `P0-T1`
+- **Next Task ID**: `P0-T2`
 - **Target Branch**: `feat/p0-monorepo-harness`
 - **Active MCPs Required**: `context7`, `github` (all other 16 MCPs remain `"disabled": true`)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P0-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Update .agents/hooks.json with this workspace's exact absolute path to safety-gate.mjs, post-format.mjs, and stop-verify.mjs, then verify all three scripts pass `node --check`.
-2. Initialize the pnpm + Turborepo monorepo (`package.json`, `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.base.json`, `biome.json`, `vitest.config.ts`).
-3. Create `tests/invariants/harness.test.ts` verifying safety-gate fail-closed denial on `rm -rf` and `.env` reads.
-4. Run `pnpm biome check --write .`, `pnpm typecheck`, and `AI_AGENT=antigravity pnpm test`.
-5. Commit to branch `feat/p0-monorepo-harness`, mark P0-T1 `[x]` in STATE.md, write the pre-engineered prompt for P0-T2, and pause for `continue`.
+Execute Task P0-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Stay on feature branch `feat/p0-monorepo-harness`.
+2. Create `.github/workflows/ci.yml` running:
+   - `pnpm install --frozen-lockfile`
+   - `pnpm biome check .`
+   - `pnpm typecheck`
+   - `AI_AGENT=antigravity pnpm test`
+   - A deterministic license hygiene check ensuring zero GPL-3.0 dependencies (and zero `billingsdk` references) in `package.json`, `pnpm-lock.yaml`, `apps/*`, and `packages/*`.
+3. Add a root `"license:check"` script in `package.json` and an invariant test in `tests/invariants/license.test.ts` verifying zero GPL-3.0 / `billingsdk` contamination.
+4. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+5. Commit to branch `feat/p0-monorepo-harness` as `feat(P0-T2): add CI workflow and GPL-3.0 license hygiene gate`, mark P0-T2 `[x]` in STATE.md, write the pre-engineered prompt for P1-T1 (noting the Phase 0 -> Phase 1 fresh-chat boundary and `neon`/`cloudflare` MCPs), and pause for `continue`.
 ```
 
 ---
@@ -28,7 +33,7 @@ Execute Task P0-T1 from STATE.md following .agents/skills/continue-engine/SKILL.
 
 ### Phase 0 — Monorepo, Antigravity 2 Hooks & CI Harness (`v0.1.0-alpha`)
 *Active MCPs: `context7`, `github`*
-- [ ] **P0-T1**: Wire absolute paths in `.agents/hooks.json`, initialize pnpm + Turborepo + Biome v2.6.11 + Vitest v4.1 + invariant hook tests. *(Branch: `feat/p0-monorepo-harness`)*
+- [x] **P0-T1**: Wire absolute paths in `.agents/hooks.json`, initialize pnpm + Turborepo + Biome + Vitest + invariant hook tests. *(Branch: `feat/p0-monorepo-harness`, Commit: `1d21e29`)*
 - [ ] **P0-T2**: Create `.github/workflows/ci.yml` (Biome, TypeScript, Vitest, license check ensuring zero GPL-3.0 dependencies) and root workspace scripts. *(Branch: `feat/p0-monorepo-harness`)*
 
 ### Phase 1 — Core Database Schema, Auth & Edge API Skeleton (`v0.1.0`)
