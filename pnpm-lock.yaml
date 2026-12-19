@@ -63,6 +63,16 @@ importers:
         specifier: ^5.8.0
         version: 5.9.3
 
+  packages/mcp-server:
+    dependencies:
+      '@verdictci/scanner':
+        specifier: workspace:*
+        version: link:../scanner
+    devDependencies:
+      typescript:
+        specifier: ^5.8.0
+        version: 5.9.3
+
   packages/scanner:
     devDependencies:
       typescript:
