@@ -7,19 +7,20 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 3 — Open-Source CLI (`npx verdictci`) & Agent MCP Server (`@verdictci/mcp`) (`v0.3.0`)
-- **Next Task ID**: `P3-T3`
-- **Target Branch**: `feat/p3-cli-mcp`
-- **Active MCPs Required**: `context7`, `github`
+- **Current Phase**: Phase 4 — Premium Minimalist Web Dashboard (`apps/web`) (`v0.4.0`)
+- **Next Task ID**: `P4-T1`
+- **Target Branch**: `feat/p4-web-dashboard`
+- **Active MCPs Required**: `stitch`, `shadcn`, `playwright`, `chrome-devtools` *(Open a **fresh Antigravity chat** at this Phase 3 -> Phase 4 boundary before typing `continue`)*
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P3-T3 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Stay on feature branch `feat/p3-cli-mcp`.
-2. Create reusable composite GitHub Action `action.yml` at repository root running VerdictCI `check` + `sbom` with sticky-comment PR pattern marker (`<!-- verdictci-sticky-report -->`).
-3. Add invariant tests in `tests/invariants/github-action.test.ts` validating `action.yml` structure, inputs, and zero secret leakage.
-4. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-5. Commit to branch `feat/p3-cli-mcp` as `feat(P3-T3): add reusable GitHub Action with sticky PR report`, mark P3-T3 `[x]` in STATE.md, write the pre-engineered prompt for P4-T1 (noting the Phase 3 -> Phase 4 fresh-chat boundary), and pause for `continue`.
+Execute Task P4-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Create and switch to feature branch `feat/p4-web-dashboard`.
+2. Query `context7` MCP for Next.js 16.x + Tailwind v4 App Router configuration patterns.
+3. Scaffold `apps/web` (`package.json`, `tsconfig.json`, `next.config.ts`, `src/app/layout.tsx`, `src/app/page.tsx`) preserving the existing `apps/web/src/app/globals.css` OKLCH tokens per `DESIGN.md`.
+4. Add invariant tests in `tests/invariants/web-tokens.test.ts` verifying `globals.css` tokens and Next.js config hygiene (zero hardcoded secrets or GPL-3.0 packages).
+5. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+6. Commit to branch `feat/p4-web-dashboard` as `feat(P4-T1): scaffold apps/web with Next.js and DESIGN.md tokens`, mark P4-T1 `[x]` in STATE.md, write the pre-engineered prompt for P4-T2, and pause for `continue`.
 ```
 
 ---
@@ -46,7 +47,7 @@ Execute Task P3-T3 from STATE.md following .agents/skills/continue-engine/SKILL.
 *Active MCPs: `context7`, `github`*
 - [x] **P3-T1**: Build `packages/cli` (`verdictci check`, `verdictci sbom`, `verdictci verify`) with `AI_AGENT` JSON mode. *(Branch: `feat/p3-cli-mcp`, Commit: `1f4f619`)*
 - [x] **P3-T2**: Build `packages/mcp-server` (`@verdictci/mcp`) exposing `verify_package`, `scan_diff`, and `generate_sbom` tools with hardcoded registry domain allowlist and zero SSRF surface. *(Branch: `feat/p3-cli-mcp`, Commit: `0cf4e0d`)*
-- [ ] **P3-T3**: Create reusable GitHub Action (`action.yml`) with single sticky-comment PR pattern and GitHub Check Run annotations. *(Branch: `feat/p3-cli-mcp`)*
+- [x] **P3-T3**: Create reusable GitHub Action (`action.yml`) with single sticky-comment PR pattern and GitHub Check Run annotations. *(Branch: `feat/p3-cli-mcp`, Commit: `ace8c86`)*
 
 ### Phase 4 — Premium Minimalist Web Dashboard (`apps/web`) (`v0.4.0`)
 *Enable MCPs: `stitch`, `shadcn`, `playwright`, `chrome-devtools`*
