@@ -8,19 +8,19 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 5 — Dodo Payments Monetization, Metering & Entitlements (`v0.5.0`)
-- **Next Task ID**: `P5-T1`
+- **Next Task ID**: `P5-T2`
 - **Target Branch**: `feat/p5-dodo-billing`
-- **Active MCPs Required**: `dodopayments`, `upstash`, `resend` *(Open a **fresh Antigravity chat** at this Phase 4 -> Phase 5 boundary before typing `continue`)*
+- **Active MCPs Required**: `dodopayments`, `upstash`, `resend`
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P5-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Create and switch to feature branch `feat/p5-dodo-billing`.
-2. Scaffold `packages/billing` (`package.json`, `tsconfig.json`, `src/plans.ts`, `src/index.ts`) using zero GPL-3.0 `BillingSDK`.
-3. Define VerdictCI plan catalog (Community $0, Pro $29/mo, Team $149/mo) with the mandatory Dodo Payments **20-year (`240` months) `subscription_period`** rule, included scan quotas, and metered overage rates (`$0.01` / `$0.008`).
-4. Add invariant tests in `tests/invariants/billing-plans.test.ts` verifying 20-year subscription period and zero `billingsdk` imports.
+Execute Task P5-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Stay on feature branch `feat/p5-dodo-billing`.
+2. Add `packages/billing/src/webhooks.ts` implementing idempotent Dodo webhook verification (constant-time HMAC-SHA256) and 7-day `past_due` grace calculation.
+3. Export `webhooks.ts` from `packages/billing/src/index.ts`.
+4. Add invariant tests in `tests/invariants/billing-webhooks.test.ts` verifying constant-time signature validation, replay rejection, and 7-day `past_due` grace logic.
 5. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-6. Commit to branch `feat/p5-dodo-billing` as `feat(P5-T1): scaffold packages/billing with Dodo 20-year plan catalog`, mark P5-T1 `[x]` in STATE.md, write the pre-engineered prompt for P5-T2, and pause for `continue`.
+6. Commit to branch `feat/p5-dodo-billing` as `feat(P5-T2): add idempotent Dodo webhook verifier and 7-day grace logic`, mark P5-T2 `[x]` in STATE.md, write the pre-engineered prompt for P5-T3, and pause for `continue`.
 ```
 
 ---
@@ -57,7 +57,7 @@ Execute Task P5-T1 from STATE.md following .agents/skills/continue-engine/SKILL.
 
 ### Phase 5 — Dodo Payments Monetization, Metering & Entitlements (`v0.5.0`)
 *Enable MCPs: `dodopayments`, `upstash`, `resend`*
-- [ ] **P5-T1**: Implement `packages/billing` using official MIT `dodopayments` v2.66.0 SDK + `@dodopayments/better-auth` (strictly NO GPL-3.0 `BillingSDK`), configuring 20-year `subscription_period` for Pro ($29/mo) & Team ($149/mo). *(Branch: `feat/p5-dodo-billing`)*
+- [x] **P5-T1**: Implement `packages/billing` (strictly NO GPL-3.0 `BillingSDK`), configuring 20-year `subscription_period` for Pro ($29/mo) & Team ($149/mo). *(Branch: `feat/p5-dodo-billing`, Commit: `b90b61d`)*
 - [ ] **P5-T2**: Build idempotent `/api/webhooks/dodo` handler (`standardwebhooks`), Upstash Redis metered overage counters (`$0.01`/`$0.008`), 7-day `past_due` grace logic, and Resend transactional emails. *(Branch: `feat/p5-dodo-billing`)*
 - [ ] **P5-T3**: Build `/app/billing` plan management + Dodo Customer Portal link + spend cap controls and run full test-mode webhook E2E tests. *(Branch: `feat/p5-dodo-billing`)*
 
