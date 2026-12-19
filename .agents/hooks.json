@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node /ABS/PATH/TO/verdictci/.agents/hooks/safety-gate.mjs",
+            "command": "node \"D:/my all GITHUB projects/verdictci-blueprint-mvp/verdictci/.agents/hooks/safety-gate.mjs\"",
             "timeout": 15
           }
         ]
@@ -22,7 +22,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node /ABS/PATH/TO/verdictci/.agents/hooks/post-format.mjs",
+            "command": "node \"D:/my all GITHUB projects/verdictci-blueprint-mvp/verdictci/.agents/hooks/post-format.mjs\"",
             "timeout": 20
           }
         ]
@@ -34,7 +34,7 @@
     "Stop": [
       {
         "type": "command",
-        "command": "node /ABS/PATH/TO/verdictci/.agents/hooks/stop-verify.mjs",
+        "command": "node \"D:/my all GITHUB projects/verdictci-blueprint-mvp/verdictci/.agents/hooks/stop-verify.mjs\"",
         "timeout": 90
       }
     ]

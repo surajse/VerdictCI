@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { spawnSync } from "node:child_process";
 /**
  * Google Antigravity 2 Stop Verification Gate with 3-Retry Circuit Breaker.
  * Verifies TypeScript, Vitest, and STATE.md progression before allowing clean stop.
@@ -6,13 +7,12 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 
 const MAX_RETRIES = 3;
 const RETRY_FILE = path.resolve(process.cwd(), ".agents/.stop-retry-count");
 
 function emit(obj) {
-  process.stdout.write(JSON.stringify(obj) + "\n");
+  process.stdout.write(`${JSON.stringify(obj)}\n`);
   process.exit(0);
 }
 
@@ -46,11 +46,11 @@ function runCheck(cmd, args, envExtra = {}) {
     encoding: "utf8",
     timeout: 60000,
     shell: process.platform === "win32",
-    env: { ...process.env, ...envExtra }
+    env: { ...process.env, ...envExtra },
   });
   return {
     ok: res.status === 0,
-    output: ((res.stdout || "") + "\n" + (res.stderr || "")).trim().slice(-1200)
+    output: `${res.stdout || ""}\n${res.stderr || ""}`.trim().slice(-1200),
   };
 }
 
@@ -99,7 +99,7 @@ try {
   writeRetries(retries + 1);
   emit({
     decision: "continue",
-    reason: `[Attempt ${retries + 1}/${MAX_RETRIES}] Verification gate failed. Fix root cause without weakening tests/invariants/:\n\n${failures.join("\n\n")}`
+    reason: `[Attempt ${retries + 1}/${MAX_RETRIES}] Verification gate failed. Fix root cause without weakening tests/invariants/:\n\n${failures.join("\n\n")}`,
   });
 } catch (err) {
   // Never infinite-loop on hook error; pause cleanly

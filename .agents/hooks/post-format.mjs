@@ -1,11 +1,11 @@
 #!/usr/bin/env node
+import { spawnSync } from "node:child_process";
 /**
  * Google Antigravity 2 PostToolUse Auto-Formatter.
  * Runs Biome silently on edited JS/TS/JSON/CSS files and always exits 0.
  */
 import fs from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 
 const FORMATTABLE = new Set([".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".json", ".css"]);
 
@@ -16,11 +16,15 @@ try {
   const input = event.tool_input || event.input || {};
   const filePath = String(input.file_path || input.path || input.target_file || "");
 
-  if (filePath && fs.existsSync(filePath) && FORMATTABLE.has(path.extname(filePath).toLowerCase())) {
+  if (
+    filePath &&
+    fs.existsSync(filePath) &&
+    FORMATTABLE.has(path.extname(filePath).toLowerCase())
+  ) {
     spawnSync("npx", ["--no-install", "biome", "check", "--write", filePath], {
       stdio: "ignore",
       timeout: 15000,
-      shell: process.platform === "win32"
+      shell: process.platform === "win32",
     });
   }
 } catch {

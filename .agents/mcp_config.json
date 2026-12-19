@@ -41,29 +41,19 @@
     },
     "shadcn": {
       "command": "npx",
-      "args": [
-        "-y",
-        "shadcn@latest",
-        "mcp"
-      ],
+      "args": ["-y", "shadcn@latest", "mcp"],
       "disabled": true,
       "timeoutSeconds": 60
     },
     "playwright": {
       "command": "npx",
-      "args": [
-        "-y",
-        "@playwright/mcp@latest"
-      ],
+      "args": ["-y", "@playwright/mcp@latest"],
       "disabled": true,
       "timeoutSeconds": 180
     },
     "chrome-devtools": {
       "command": "npx",
-      "args": [
-        "-y",
-        "chrome-devtools-mcp@latest"
-      ],
+      "args": ["-y", "chrome-devtools-mcp@latest"],
       "disabled": true,
       "timeoutSeconds": 120
     },
@@ -74,10 +64,7 @@
     },
     "upstash": {
       "command": "npx",
-      "args": [
-        "-y",
-        "@upstash/mcp-server"
-      ],
+      "args": ["-y", "@upstash/mcp-server"],
       "disabled": true,
       "timeoutSeconds": 60
     },
@@ -98,9 +85,7 @@
     },
     "analytics-mcp": {
       "command": "uvx",
-      "args": [
-        "analytics-mcp"
-      ],
+      "args": ["analytics-mcp"],
       "disabled": true,
       "timeoutSeconds": 90
     },
@@ -111,11 +96,7 @@
     },
     "serena": {
       "command": "uvx",
-      "args": [
-        "--from",
-        "git+https://github.com/oraios/serena",
-        "serena-mcp-server"
-      ],
+      "args": ["--from", "git+https://github.com/oraios/serena", "serena-mcp-server"],
       "disabled": true,
       "timeoutSeconds": 120
     }
