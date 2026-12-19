@@ -8,23 +8,22 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 2 — Deterministic Scanner Engine & Slopsquatting Firewall (`v0.2.0`)
-- **Next Task ID**: `P2-T2`
+- **Next Task ID**: `P2-T3`
 - **Target Branch**: `feat/p2-scanner-core`
 - **Active MCPs Required**: `context7`, `github`, `serena`
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P2-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+Execute Task P2-T3 from STATE.md following .agents/skills/continue-engine/SKILL.md:
 1. Stay on feature branch `feat/p2-scanner-core`.
-2. Add `packages/scanner/src/rules.ts` implementing deterministic static rules for:
-   - `VCI-ASI01`: prompt-injection patterns in `.cursorrules`, `SKILL.md`, or `AGENTS.md`.
-   - `VCI-SEC01`: leaked live secrets (`sk_live_`, `dodo_live_`, `ghp_`).
-   - `VCI-SSRF01`: raw user-input `fetch(...)` / SSRF patterns.
-   - `POLICY_TAMPER_DETECTED`: weakening/deleting `tests/invariants/` or `.agents/hooks/`.
-3. Export `scanText` and rule definitions from `packages/scanner/src/index.ts`.
-4. Add invariant tests in `tests/invariants/scanner-rules.test.ts` verifying each rule fires deterministically and returns redacted messages.
+2. Add `packages/scanner/src/sbom.ts` implementing:
+   - CycloneDX 1.6 SBOM + AIBOM generator (`generateCycloneDxSbom`) producing deterministic `bomFormat: "CycloneDX"`, `specVersion: "1.6"`, and `components` with `purl` values.
+   - RFC 8785-style canonical JSON serializer (`canonicalJson`) with recursively sorted keys.
+   - Ed25519 receipt signer & verifier (`signReceipt`, `verifyReceipt`) using Node `node:crypto` (zero external crypto dependencies).
+3. Export `sbom.ts` from `packages/scanner/src/index.ts`.
+4. Add invariant tests in `tests/invariants/scanner-sbom.test.ts` verifying deterministic canonical JSON, CycloneDX 1.6 output, and Ed25519 signature verification (including tamper rejection).
 5. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-6. Commit to branch `feat/p2-scanner-core` as `feat(P2-T2): add deterministic OWASP ASI, secret, SSRF, and policy-tamper rules`, mark P2-T2 `[x]` in STATE.md, write the pre-engineered prompt for P2-T3, and pause for `continue`.
+6. Commit to branch `feat/p2-scanner-core` as `feat(P2-T3): add CycloneDX 1.6 SBOM generator and Ed25519 receipt signer`, mark P2-T3 `[x]` in STATE.md, write the pre-engineered prompt for P3-T1 (noting the Phase 2 -> Phase 3 fresh-chat boundary), and pause for `continue`.
 ```
 
 ---
@@ -44,7 +43,7 @@ Execute Task P2-T2 from STATE.md following .agents/skills/continue-engine/SKILL.
 ### Phase 2 — Deterministic Scanner Engine & Slopsquatting Firewall (`v0.2.0`)
 *Active MCPs: `context7`, `github`, `serena`*
 - [x] **P2-T1**: Build `packages/scanner` lockfile parsers (`package.json`, `requirements.txt`, `pyproject.toml`) + npm/PyPI slopsquatting verifier (existence, Levenshtein typosquat, allowlist). *(Branch: `feat/p2-scanner-core`, Commit: `a4c2388`)*
-- [ ] **P2-T2**: Implement deterministic AST/regex rules for OWASP Agentic Top 10 (`VCI-ASI01` prompt-injected `.cursorrules`/`SKILL.md`), leaked secrets, missing Postgres RLS, and SSRF (`VCI-SSRF01`), plus `POLICY_TAMPER_DETECTED`. *(Branch: `feat/p2-scanner-core`)*
+- [x] **P2-T2**: Implement deterministic static rules for `VCI-ASI01`, `VCI-SEC01`, `VCI-SSRF01`, and `POLICY_TAMPER_DETECTED`. *(Branch: `feat/p2-scanner-core`, Commit: `dc7b972`)*
 - [ ] **P2-T3**: Build CycloneDX 1.6 SBOM + AIBOM generator, RFC 8785 canonical JSON serializer, and Ed25519 receipt signer (`packages/scanner/src/sbom.ts`). *(Branch: `feat/p2-scanner-core`)*
 
 ### Phase 3 — Open-Source CLI (`npx verdictci`) & Agent MCP Server (`@verdictci/mcp`) (`v0.3.0`)
