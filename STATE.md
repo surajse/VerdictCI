@@ -7,19 +7,20 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 4 — Premium Minimalist Web Dashboard (`apps/web`) (`v0.4.0`)
-- **Next Task ID**: `P4-T3`
-- **Target Branch**: `feat/p4-web-dashboard`
-- **Active MCPs Required**: `stitch`, `shadcn`, `playwright`, `chrome-devtools`
+- **Current Phase**: Phase 5 — Dodo Payments Monetization, Metering & Entitlements (`v0.5.0`)
+- **Next Task ID**: `P5-T1`
+- **Target Branch**: `feat/p5-dodo-billing`
+- **Active MCPs Required**: `dodopayments`, `upstash`, `resend` *(Open a **fresh Antigravity chat** at this Phase 4 -> Phase 5 boundary before typing `continue`)*
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P4-T3 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Stay on feature branch `feat/p4-web-dashboard`.
-2. Build public cryptographic receipt page `/v/[id]` (`apps/web/src/app/v/[id]/page.tsx`) and embeddable SVG badge endpoint `/api/v1/public/badge/[org].svg` (`apps/api/src/index.ts`).
-3. Add invariant tests in `tests/invariants/badge-svg.test.ts` verifying valid SVG output and XSS-safe escaping of org names.
-4. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-5. Commit to branch `feat/p4-web-dashboard` as `feat(P4-T3): add public receipt page and embeddable SVG badge endpoint`, mark P4-T3 `[x]` in STATE.md, write the pre-engineered prompt for P5-T1 (noting the Phase 4 -> Phase 5 fresh-chat boundary and `dodopayments` MCP), and pause for `continue`.
+Execute Task P5-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Create and switch to feature branch `feat/p5-dodo-billing`.
+2. Scaffold `packages/billing` (`package.json`, `tsconfig.json`, `src/plans.ts`, `src/index.ts`) using zero GPL-3.0 `BillingSDK`.
+3. Define VerdictCI plan catalog (Community $0, Pro $29/mo, Team $149/mo) with the mandatory Dodo Payments **20-year (`240` months) `subscription_period`** rule, included scan quotas, and metered overage rates (`$0.01` / `$0.008`).
+4. Add invariant tests in `tests/invariants/billing-plans.test.ts` verifying 20-year subscription period and zero `billingsdk` imports.
+5. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+6. Commit to branch `feat/p5-dodo-billing` as `feat(P5-T1): scaffold packages/billing with Dodo 20-year plan catalog`, mark P5-T1 `[x]` in STATE.md, write the pre-engineered prompt for P5-T2, and pause for `continue`.
 ```
 
 ---
@@ -52,7 +53,7 @@ Execute Task P4-T3 from STATE.md following .agents/skills/continue-engine/SKILL.
 *Enable MCPs: `stitch`, `shadcn`, `playwright`, `chrome-devtools`*
 - [x] **P4-T1**: Scaffold `apps/web` (Next.js + Tailwind v4 + `globals.css` OKLCH tokens per `DESIGN.md`). *(Branch: `feat/p4-web-dashboard`, Commit: `4b2700a`)*
 - [x] **P4-T2**: Build `/app` Risk Inbox, `/app/repos/[id]` scan history, Top-3 Fix-First Triage Queue with 1-click "Copy Fix Prompt for Antigravity". *(Branch: `feat/p4-web-dashboard`, Commit: `87fe712`)*
-- [ ] **P4-T3**: Build public cryptographic receipt page `/v/[id]` and embeddable SVG badge endpoint `/api/v1/public/badge/[org].svg`, verified via Playwright v1.66 screenshots. *(Branch: `feat/p4-web-dashboard`)*
+- [x] **P4-T3**: Build public cryptographic receipt page `/v/[id]` and embeddable SVG badge endpoint `/api/v1/public/badge/[org].svg`. *(Branch: `feat/p4-web-dashboard`, Commit: `445f3a5`)*
 
 ### Phase 5 — Dodo Payments Monetization, Metering & Entitlements (`v0.5.0`)
 *Enable MCPs: `dodopayments`, `upstash`, `resend`*
