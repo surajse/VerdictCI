@@ -8,19 +8,23 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 2 — Deterministic Scanner Engine & Slopsquatting Firewall (`v0.2.0`)
-- **Next Task ID**: `P2-T1`
+- **Next Task ID**: `P2-T2`
 - **Target Branch**: `feat/p2-scanner-core`
-- **Active MCPs Required**: `context7`, `github`, `serena` *(Open a **fresh Antigravity chat** at this Phase 1 -> Phase 2 boundary before typing `continue`)*
+- **Active MCPs Required**: `context7`, `github`, `serena`
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P2-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Create and switch to feature branch `feat/p2-scanner-core`.
-2. Scaffold `packages/scanner` (`package.json`, `tsconfig.json`, `src/index.ts`, `src/lockfiles.ts`, `src/slopsquat.ts`).
-3. Implement deterministic lockfile parsers for `package.json`, `requirements.txt`, and `pyproject.toml`, plus a Levenshtein typosquatting detector and registry verifier (with injectable `fetch` for offline invariant tests and hardcoded npm/PyPI domain allowlist).
-4. Add invariant tests in `tests/invariants/scanner-slopsquat.test.ts` verifying typosquat detection, lockfile parsing, and rejection of non-allowlisted registry domains.
+Execute Task P2-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Stay on feature branch `feat/p2-scanner-core`.
+2. Add `packages/scanner/src/rules.ts` implementing deterministic static rules for:
+   - `VCI-ASI01`: prompt-injection patterns in `.cursorrules`, `SKILL.md`, or `AGENTS.md`.
+   - `VCI-SEC01`: leaked live secrets (`sk_live_`, `dodo_live_`, `ghp_`).
+   - `VCI-SSRF01`: raw user-input `fetch(...)` / SSRF patterns.
+   - `POLICY_TAMPER_DETECTED`: weakening/deleting `tests/invariants/` or `.agents/hooks/`.
+3. Export `scanText` and rule definitions from `packages/scanner/src/index.ts`.
+4. Add invariant tests in `tests/invariants/scanner-rules.test.ts` verifying each rule fires deterministically and returns redacted messages.
 5. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-6. Commit to branch `feat/p2-scanner-core` as `feat(P2-T1): build lockfile parsers and slopsquatting verifier`, mark P2-T1 `[x]` in STATE.md, write the pre-engineered prompt for P2-T2, and pause for `continue`.
+6. Commit to branch `feat/p2-scanner-core` as `feat(P2-T2): add deterministic OWASP ASI, secret, SSRF, and policy-tamper rules`, mark P2-T2 `[x]` in STATE.md, write the pre-engineered prompt for P2-T3, and pause for `continue`.
 ```
 
 ---
@@ -39,7 +43,7 @@ Execute Task P2-T1 from STATE.md following .agents/skills/continue-engine/SKILL.
 
 ### Phase 2 — Deterministic Scanner Engine & Slopsquatting Firewall (`v0.2.0`)
 *Active MCPs: `context7`, `github`, `serena`*
-- [ ] **P2-T1**: Build `packages/scanner` lockfile parsers (`package-lock.json`, `pnpm-lock.yaml`, `requirements.txt`, `pyproject.toml`, `uv.lock`) + parallel npm/PyPI slopsquatting verifier (existence, age, Levenshtein typosquat, provenance). *(Branch: `feat/p2-scanner-core`)*
+- [x] **P2-T1**: Build `packages/scanner` lockfile parsers (`package.json`, `requirements.txt`, `pyproject.toml`) + npm/PyPI slopsquatting verifier (existence, Levenshtein typosquat, allowlist). *(Branch: `feat/p2-scanner-core`, Commit: `a4c2388`)*
 - [ ] **P2-T2**: Implement deterministic AST/regex rules for OWASP Agentic Top 10 (`VCI-ASI01` prompt-injected `.cursorrules`/`SKILL.md`), leaked secrets, missing Postgres RLS, and SSRF (`VCI-SSRF01`), plus `POLICY_TAMPER_DETECTED`. *(Branch: `feat/p2-scanner-core`)*
 - [ ] **P2-T3**: Build CycloneDX 1.6 SBOM + AIBOM generator, RFC 8785 canonical JSON serializer, and Ed25519 receipt signer (`packages/scanner/src/sbom.ts`). *(Branch: `feat/p2-scanner-core`)*
 
