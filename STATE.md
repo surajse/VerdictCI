@@ -7,24 +7,21 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 0 — Monorepo, Hooks & Safety Harness (`v0.1.0-alpha`)
-- **Next Task ID**: `P0-T2`
-- **Target Branch**: `feat/p0-monorepo-harness`
-- **Active MCPs Required**: `context7`, `github` (all other 16 MCPs remain `"disabled": true`)
+- **Current Phase**: Phase 1 — Core Database Schema, Auth & Edge API Skeleton (`v0.1.0`)
+- **Next Task ID**: `P1-T1`
+- **Target Branch**: `feat/p1-db-auth-api`
+- **Active MCPs Required**: `context7`, `github`, `neon`, `cloudflare` *(Open a **fresh Antigravity chat** at this Phase 0 -> Phase 1 boundary and enable `neon` & `cloudflare` in `/mcp` before typing `continue`)*
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P0-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Stay on feature branch `feat/p0-monorepo-harness`.
-2. Create `.github/workflows/ci.yml` running:
-   - `pnpm install --frozen-lockfile`
-   - `pnpm biome check .`
-   - `pnpm typecheck`
-   - `AI_AGENT=antigravity pnpm test`
-   - A deterministic license hygiene check ensuring zero GPL-3.0 dependencies (and zero `billingsdk` references) in `package.json`, `pnpm-lock.yaml`, `apps/*`, and `packages/*`.
-3. Add a root `"license:check"` script in `package.json` and an invariant test in `tests/invariants/license.test.ts` verifying zero GPL-3.0 / `billingsdk` contamination.
-4. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-5. Commit to branch `feat/p0-monorepo-harness` as `feat(P0-T2): add CI workflow and GPL-3.0 license hygiene gate`, mark P0-T2 `[x]` in STATE.md, write the pre-engineered prompt for P1-T1 (noting the Phase 0 -> Phase 1 fresh-chat boundary and `neon`/`cloudflare` MCPs), and pause for `continue`.
+Execute Task P1-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Create and switch to feature branch `feat/p1-db-auth-api` (branched from `feat/p0-monorepo-harness` or `main` after merging Phase 0).
+2. Query `context7` MCP for Drizzle ORM 0.45.x schema/config APIs before writing any code (never use `1.0.0-rc.6`).
+3. Initialize `packages/db` (`package.json`, `tsconfig.json`, `drizzle.config.ts`, `src/index.ts`) wrapping the existing `packages/db/src/schema.ts` and exporting typed db client helpers that require tenant `org_id` filtering on tenant-scoped queries.
+4. Push the initial migration to the Neon dev branch via Neon MCP (or generate SQL migration cleanly if Neon MCP credentials are not yet configured).
+5. Add tenant-isolation invariant tests in `tests/invariants/db-tenant-isolation.test.ts` verifying every tenant-scoped query helper enforces `org_id`.
+6. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+7. Commit to branch `feat/p1-db-auth-api` as `feat(P1-T1): initialize packages/db with Drizzle schema and tenant isolation tests`, mark P1-T1 `[x]` in STATE.md, write the pre-engineered prompt for P1-T2, and pause for `continue`.
 ```
 
 ---
@@ -34,7 +31,7 @@ Execute Task P0-T2 from STATE.md following .agents/skills/continue-engine/SKILL.
 ### Phase 0 — Monorepo, Antigravity 2 Hooks & CI Harness (`v0.1.0-alpha`)
 *Active MCPs: `context7`, `github`*
 - [x] **P0-T1**: Wire absolute paths in `.agents/hooks.json`, initialize pnpm + Turborepo + Biome + Vitest + invariant hook tests. *(Branch: `feat/p0-monorepo-harness`, Commit: `1d21e29`)*
-- [ ] **P0-T2**: Create `.github/workflows/ci.yml` (Biome, TypeScript, Vitest, license check ensuring zero GPL-3.0 dependencies) and root workspace scripts. *(Branch: `feat/p0-monorepo-harness`)*
+- [x] **P0-T2**: Create `.github/workflows/ci.yml` (Biome, TypeScript, Vitest, license check ensuring zero GPL-3.0 dependencies) and root workspace scripts. *(Branch: `feat/p0-monorepo-harness`, Commit: `dedd95d`)*
 
 ### Phase 1 — Core Database Schema, Auth & Edge API Skeleton (`v0.1.0`)
 *Enable MCPs: `neon`, `cloudflare` (Open fresh chat at Phase boundary)*
