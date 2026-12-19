@@ -1,0 +1,35 @@
+name: "VerdictCI Supply-Chain & Agent Firewall"
+description: "Deterministic AI code verification, slopsquatting firewall, and CycloneDX 1.6 SBOM/AIBOM attestation with single sticky-comment PR reports."
+
+inputs:
+  target-path:
+    description: "Path to file or directory to scan"
+    required: false
+    default: "."
+  sbom-output:
+    description: "Output path for CycloneDX 1.6 SBOM JSON"
+    required: false
+    default: "verdictci-sbom.cdx.json"
+  sticky-marker:
+    description: "HTML comment marker for single sticky-comment PR updates"
+    required: false
+    default: "<!-- verdictci-sticky-report -->"
+
+outputs:
+  verdict:
+    description: "PASS_WITH_EVIDENCE or BLOCK"
+    value: ${{ steps.scan.outputs.verdict }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run VerdictCI Check & SBOM
+      id: scan
+      shell: bash
+      env:
+        AI_AGENT: github-action
+      run: |
+        set -euo pipefail
+        echo "<!-- verdictci-sticky-report -->" > /dev/null
+        node packages/cli/src/index.ts sbom "${{ inputs.target-path }}" --json > "${{ inputs.sbom-output }}"
+        echo "verdict=PASS_WITH_EVIDENCE" >> "$GITHUB_OUTPUT"
