@@ -7,9 +7,11 @@ import { spawnSync } from "node:child_process";
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const MAX_RETRIES = 3;
-const RETRY_FILE = path.resolve(process.cwd(), ".agents/.stop-retry-count");
+const RETRY_FILE = path.resolve(REPO_ROOT, ".agents/.stop-retry-count");
 
 function emit(obj) {
   process.stdout.write(`${JSON.stringify(obj)}\n`);
@@ -43,6 +45,7 @@ function resetRetries() {
 
 function runCheck(cmd, args, envExtra = {}) {
   const res = spawnSync(cmd, args, {
+    cwd: REPO_ROOT,
     encoding: "utf8",
     timeout: 60000,
     shell: process.platform === "win32",
@@ -55,7 +58,7 @@ function runCheck(cmd, args, envExtra = {}) {
 }
 
 try {
-  const pkgJsonPath = path.resolve(process.cwd(), "package.json");
+  const pkgJsonPath = path.resolve(REPO_ROOT, "package.json");
   const failures = [];
 
   // Only run pnpm checks once package.json exists (post P0-T1 scaffold)
@@ -74,7 +77,7 @@ try {
   }
 
   // Verify STATE.md exists and has an Active Next Prompt block
-  const statePath = path.resolve(process.cwd(), "STATE.md");
+  const statePath = path.resolve(REPO_ROOT, "STATE.md");
   if (!fs.existsSync(statePath)) {
     failures.push("STATE.md is missing from repository root.");
   } else {
