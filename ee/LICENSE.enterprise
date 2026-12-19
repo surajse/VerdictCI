@@ -1,0 +1,12 @@
+# VerdictCI Enterprise Edition License (`ee/LICENSE.enterprise`)
+
+Copyright (c) 2026 VerdictCI. All rights reserved.
+
+Files inside the `/ee/` directory are proprietary commercial software and are NOT licensed under the Apache 2.0 License.
+They cover self-hosted enterprise governance capabilities:
+- SAML 2.0 / OIDC Enterprise SSO & SCIM 2.0 Directory Sync
+- 10-Year Immutable EU CRA Compliance Vault & 24-Hour ENISA Reporting Packs
+- Real-Time SIEM / HMAC Chained Audit Drains & Air-Gapped On-Premise Bundles
+
+A valid VerdictCI Enterprise subscription is required to run `/ee/` code in production.
+All code outside `/ee/` (`apps/*`, `packages/*`) remains permanently licensed under Apache 2.0.

@@ -1,0 +1,42 @@
+{
+  "safety-gate": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command|edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /ABS/PATH/TO/verdictci/.agents/hooks/safety-gate.mjs",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  },
+  "biome-autoformat": {
+    "enabled": true,
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /ABS/PATH/TO/verdictci/.agents/hooks/post-format.mjs",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  },
+  "verification-stop-gate": {
+    "enabled": true,
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node /ABS/PATH/TO/verdictci/.agents/hooks/stop-verify.mjs",
+        "timeout": 90
+      }
+    ]
+  }
+}

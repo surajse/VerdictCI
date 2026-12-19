@@ -1,0 +1,123 @@
+{
+  "mcpServers": {
+    "context7": {
+      "serverUrl": "https://mcp.context7.com/mcp",
+      "disabled": false,
+      "timeoutSeconds": 60
+    },
+    "github": {
+      "serverUrl": "https://api.githubcopilot.com/mcp/",
+      "headers": {
+        "X-MCP-Toolsets": "repos,issues,pull_requests,actions",
+        "X-MCP-Lockdown": "true"
+      },
+      "disabled": false,
+      "timeoutSeconds": 120
+    },
+    "neon": {
+      "serverUrl": "https://mcp.neon.tech/mcp",
+      "disabled": true,
+      "timeoutSeconds": 120
+    },
+    "dodopayments": {
+      "serverUrl": "https://mcp.dodopayments.com/mcp",
+      "disabled": true,
+      "timeoutSeconds": 120
+    },
+    "hostinger": {
+      "serverUrl": "https://mcp.hostinger.com",
+      "disabled": true,
+      "timeoutSeconds": 180
+    },
+    "cloudflare": {
+      "serverUrl": "https://mcp.cloudflare.com/mcp",
+      "disabled": true,
+      "timeoutSeconds": 120
+    },
+    "stitch": {
+      "serverUrl": "https://stitch.googleapis.com/mcp",
+      "disabled": true,
+      "timeoutSeconds": 180
+    },
+    "shadcn": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "shadcn@latest",
+        "mcp"
+      ],
+      "disabled": true,
+      "timeoutSeconds": 60
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "disabled": true,
+      "timeoutSeconds": 180
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "disabled": true,
+      "timeoutSeconds": 120
+    },
+    "resend": {
+      "serverUrl": "https://mcp.resend.com/mcp",
+      "disabled": true,
+      "timeoutSeconds": 60
+    },
+    "upstash": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/mcp-server"
+      ],
+      "disabled": true,
+      "timeoutSeconds": 60
+    },
+    "sentry": {
+      "serverUrl": "https://mcp.sentry.dev/mcp",
+      "disabled": true,
+      "timeoutSeconds": 90
+    },
+    "posthog": {
+      "serverUrl": "https://mcp.posthog.com/mcp",
+      "disabled": true,
+      "timeoutSeconds": 90
+    },
+    "gsc": {
+      "serverUrl": "https://mcpsearchconsole.com/mcp",
+      "disabled": true,
+      "timeoutSeconds": 90
+    },
+    "analytics-mcp": {
+      "command": "uvx",
+      "args": [
+        "analytics-mcp"
+      ],
+      "disabled": true,
+      "timeoutSeconds": 90
+    },
+    "firecrawl": {
+      "serverUrl": "https://mcp.firecrawl.dev/v2/mcp",
+      "disabled": true,
+      "timeoutSeconds": 120
+    },
+    "serena": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/oraios/serena",
+        "serena-mcp-server"
+      ],
+      "disabled": true,
+      "timeoutSeconds": 120
+    }
+  }
+}

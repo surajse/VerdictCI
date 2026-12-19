@@ -1,0 +1,92 @@
+---
+title: "How to Stop AI Coding Agent Slopsquatting and Ship EU CRA-Compliant Code in 2026"
+description: "AI coding agents hallucinate non-existent packages at scale, creating a new supply-chain attack vector called slopsquatting. Learn how VerdictCI blocks hallucinated packages via MCP and mints signed EU CRA CycloneDX 1.6 SBOMs in 60 seconds."
+pubDate: "2026-12-20"
+author: "VerdictCI Engineering"
+tags: ["ai-security", "slopsquatting", "eu-cra", "sbom", "mcp", "open-source"]
+canonicalUrl: "https://verdictci.com/blog/stop-ai-coding-agent-slopsquatting-eu-cra-2026"
+---
+
+AI coding agents have compressed feature delivery from weeks to hours—while introducing a silent supply-chain crisis. When LLMs hallucinate plausible package names (`npm` or `PyPI`), attackers register those exact names with malicious `postinstall` payloads—a vector known as **slopsquatting**.
+
+## Why Traditional SAST Misses AI-Generated Vulnerabilities
+
+Legacy static analyzers were built for human typos, not autonomous agents running shell commands. They fail on three fronts:
+
+1. **Zero Pre-Install Package Verification**: Traditional SAST scans *after* `npm install` or `pip install` has already executed malicious lifecycle hooks.
+2. **Blind to Agent Config Poisoning**: Legacy rules ignore `.cursorrules`, `AGENTS.md`, `SKILL.md`, and `mcp_config.json` prompt-injection payloads (OWASP Agentic Top 10 `ASI01`).
+3. **No Cryptographic Proof**: A green build log is not a signed **CycloneDX 1.6 SBOM** or **VEX** attestation required by enterprise procurement.
+
+## The Binding Regulatory Clock: EU Cyber Resilience Act (2026–2027)
+
+Any commercial software vendor selling to EU customers—whether headquartered in San Francisco, Bengaluru, Kolkata, or Berlin—faces two binding milestones:
+
+- **September 11, 2026**: Article 14 active-exploit reporting goes live (24-hour early warning to ENISA/CSIRT).
+- **December 11, 2027**: Full CE-marking, SBOM, and Annex VII technical documentation enforcement (penalties up to **€15M** or 2.5% of global turnover).
+
+## Comparing Legacy AppSec vs. Agent-Native Verification
+
+| Capability | Legacy SAST / SCA (Snyk, Semgrep) | VerdictCI (Apache 2.0 Core + Cloud) |
+| :--- | :--- | :--- |
+| Pre-Install Slopsquatting Firewall (MCP) | No | Yes (`@verdictci/mcp` verifies npm/PyPI before install) |
+| Agent Config & `SKILL.md` Poisoning Scan | No | Yes (`VCI-ASI01` deterministic scanner) |
+| Offline Zero-Telemetry CLI | Partial | Yes (`npx verdictci check`, never uploads source code) |
+| Signed CycloneDX 1.6 SBOM + AIBOM | Add-on / Enterprise | Built-in (`npx verdictci sbom`) |
+| Flat Pricing (No Per-Seat Tax) | Per-developer seat tax | Unlimited users on Team ($149/mo) & Enterprise |
+
+## Step-by-Step: Add Deterministic Verification in 60 Seconds
+
+### Step 1: Run a Zero-Config Local Verification (Offline-Safe, Zero Telemetry)
+
+```bash
+npx verdictci check
+```
+
+VerdictCI parses your lockfiles, AST, and agent configs locally—never uploading private source code—and outputs a deterministic 0–100 score plus exact copyable fix prompts.
+
+### Step 2: Block Slopsquatting Inside Your Coding Agent via MCP
+
+Add `@verdictci/mcp` to `.agents/mcp_config.json` (Google Antigravity 2, Cursor, or Claude Code):
+
+```json
+{
+  "mcpServers": {
+    "verdictci": {
+      "command": "npx",
+      "args": ["-y", "@verdictci/mcp"],
+      "disabled": false
+    }
+  }
+}
+```
+
+### Step 3: Gate Pull Requests and Mint Signed EU CRA SBOMs in GitHub Actions
+
+```yaml
+name: VerdictCI Gate
+on: [pull_request]
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: verdictci/action@v1
+        with:
+          sbom: cyclonedx-1.6
+          fail-on: blocking
+```
+
+## Frequently Asked Questions
+
+### What is slopsquatting in AI-assisted development?
+Slopsquatting is a supply-chain attack where adversaries register frequently hallucinated package names emitted by LLMs on npm or PyPI, compromising developers or CI runners when coding agents auto-install them.
+
+### Does VerdictCI upload private source code to the cloud?
+No. The Apache 2.0 CLI and GitHub Action execute AST and lockfile analysis locally inside your machine or CI runner. VerdictCI Cloud receives only the signed metadata manifest (package hashes, rule IDs, and SBOM/VEX JSON).
+
+### Do US or Indian software startups need to comply with the EU Cyber Resilience Act?
+Yes. Like GDPR, the EU CRA applies extraterritorially to any commercial digital product or SaaS-connected software made available to customers in the European Union, regardless of where the vendor is incorporated.
