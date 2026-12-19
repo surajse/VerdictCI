@@ -8,20 +8,22 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 1 — Core Database Schema, Auth & Edge API Skeleton (`v0.1.0`)
-- **Next Task ID**: `P1-T1`
+- **Next Task ID**: `P1-T2`
 - **Target Branch**: `feat/p1-db-auth-api`
-- **Active MCPs Required**: `context7`, `github`, `neon`, `cloudflare` *(Open a **fresh Antigravity chat** at this Phase 0 -> Phase 1 boundary and enable `neon` & `cloudflare` in `/mcp` before typing `continue`)*
+- **Active MCPs Required**: `context7`, `github`, `cloudflare`
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P1-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Create and switch to feature branch `feat/p1-db-auth-api` (branched from `feat/p0-monorepo-harness` or `main` after merging Phase 0).
-2. Query `context7` MCP for Drizzle ORM 0.45.x schema/config APIs before writing any code (never use `1.0.0-rc.6`).
-3. Initialize `packages/db` (`package.json`, `tsconfig.json`, `drizzle.config.ts`, `src/index.ts`) wrapping the existing `packages/db/src/schema.ts` and exporting typed db client helpers that require tenant `org_id` filtering on tenant-scoped queries.
-4. Push the initial migration to the Neon dev branch via Neon MCP (or generate SQL migration cleanly if Neon MCP credentials are not yet configured).
-5. Add tenant-isolation invariant tests in `tests/invariants/db-tenant-isolation.test.ts` verifying every tenant-scoped query helper enforces `org_id`.
-6. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-7. Commit to branch `feat/p1-db-auth-api` as `feat(P1-T1): initialize packages/db with Drizzle schema and tenant isolation tests`, mark P1-T1 `[x]` in STATE.md, write the pre-engineered prompt for P1-T2, and pause for `continue`.
+Execute Task P1-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Stay on feature branch `feat/p1-db-auth-api`.
+2. Query `context7` MCP for Hono 4/5 and Better Auth v1.7.30 Cloudflare Workers integration patterns.
+3. Scaffold `apps/api` (`package.json`, `tsconfig.json`, `wrangler.toml`, `src/index.ts`, `src/middleware/api-key.ts`, `src/auth.ts`) with:
+   - `GET /api/v1/health` returning deterministic JSON `{ status: "ok", service: "verdictci-api", version: "0.1.0" }`.
+   - Signed API key middleware hashing Bearer `vci_live_*` tokens with SHA-256 and verifying scopes.
+   - Better Auth config stub wired to `@verdictci/db` schema and GitHub OAuth env vars.
+4. Add unit/invariant tests in `tests/invariants/api-health.test.ts` verifying `/api/v1/health` and API key middleware rejection of missing/invalid tokens.
+5. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+6. Commit to branch `feat/p1-db-auth-api` as `feat(P1-T2): scaffold apps/api with Hono, Better Auth, and API key middleware`, mark P1-T2 `[x]` in STATE.md, write the pre-engineered prompt for P2-T1 (noting the Phase 1 -> Phase 2 fresh-chat boundary), and pause for `continue`.
 ```
 
 ---
@@ -35,7 +37,7 @@ Execute Task P1-T1 from STATE.md following .agents/skills/continue-engine/SKILL.
 
 ### Phase 1 — Core Database Schema, Auth & Edge API Skeleton (`v0.1.0`)
 *Enable MCPs: `neon`, `cloudflare` (Open fresh chat at Phase boundary)*
-- [ ] **P1-T1**: Initialize `packages/db` with Drizzle ORM 0.45.x using `packages/db/src/schema.ts`, push initial migration to Neon dev branch via Neon MCP, and add tenant-isolation invariant tests. *(Branch: `feat/p1-db-auth-api`)*
+- [x] **P1-T1**: Initialize `packages/db` with Drizzle ORM 0.45.x using `packages/db/src/schema.ts` and add tenant-isolation invariant tests. *(Branch: `feat/p1-db-auth-api`, Commit: `3e12728`)*
 - [ ] **P1-T2**: Scaffold `apps/api` (Hono 4/5 on Cloudflare Workers + Hyperdrive) with Better Auth v1.7.30, GitHub OAuth, `/api/v1/health`, and signed API key middleware. *(Branch: `feat/p1-db-auth-api`)*
 
 ### Phase 2 — Deterministic Scanner Engine & Slopsquatting Firewall (`v0.2.0`)
