@@ -8,19 +8,18 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 4 — Premium Minimalist Web Dashboard (`apps/web`) (`v0.4.0`)
-- **Next Task ID**: `P4-T1`
+- **Next Task ID**: `P4-T2`
 - **Target Branch**: `feat/p4-web-dashboard`
-- **Active MCPs Required**: `stitch`, `shadcn`, `playwright`, `chrome-devtools` *(Open a **fresh Antigravity chat** at this Phase 3 -> Phase 4 boundary before typing `continue`)*
+- **Active MCPs Required**: `stitch`, `shadcn`, `playwright`, `chrome-devtools`
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P4-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Create and switch to feature branch `feat/p4-web-dashboard`.
-2. Query `context7` MCP for Next.js 16.x + Tailwind v4 App Router configuration patterns.
-3. Scaffold `apps/web` (`package.json`, `tsconfig.json`, `next.config.ts`, `src/app/layout.tsx`, `src/app/page.tsx`) preserving the existing `apps/web/src/app/globals.css` OKLCH tokens per `DESIGN.md`.
-4. Add invariant tests in `tests/invariants/web-tokens.test.ts` verifying `globals.css` tokens and Next.js config hygiene (zero hardcoded secrets or GPL-3.0 packages).
-5. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-6. Commit to branch `feat/p4-web-dashboard` as `feat(P4-T1): scaffold apps/web with Next.js and DESIGN.md tokens`, mark P4-T1 `[x]` in STATE.md, write the pre-engineered prompt for P4-T2, and pause for `continue`.
+Execute Task P4-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Stay on feature branch `feat/p4-web-dashboard`.
+2. Build `/app` Risk Inbox (`apps/web/src/app/app/page.tsx`) and `/app/repos/[id]` scan history (`apps/web/src/app/app/repos/[id]/page.tsx`) with a Top-3 Fix-First Triage Queue component (`apps/web/src/components/triage-queue.tsx`).
+3. Include a 1-click Copy Fix Prompt button pattern for Antigravity remediation.
+4. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+5. Commit to branch `feat/p4-web-dashboard` as `feat(P4-T2): build Risk Inbox, repo scan history, and Top-3 triage queue`, mark P4-T2 `[x]` in STATE.md, write the pre-engineered prompt for P4-T3, and pause for `continue`.
 ```
 
 ---
@@ -51,7 +50,7 @@ Execute Task P4-T1 from STATE.md following .agents/skills/continue-engine/SKILL.
 
 ### Phase 4 — Premium Minimalist Web Dashboard (`apps/web`) (`v0.4.0`)
 *Enable MCPs: `stitch`, `shadcn`, `playwright`, `chrome-devtools`*
-- [ ] **P4-T1**: Scaffold `apps/web` (Next.js 16.5.3 + Tailwind v4 + `globals.css` OKLCH tokens + source-owned shadcn/ui components per `DESIGN.md`). *(Branch: `feat/p4-web-dashboard`)*
+- [x] **P4-T1**: Scaffold `apps/web` (Next.js + Tailwind v4 + `globals.css` OKLCH tokens per `DESIGN.md`). *(Branch: `feat/p4-web-dashboard`, Commit: `4b2700a`)*
 - [ ] **P4-T2**: Build `/app` Risk Inbox, `/app/repos/[id]` scan history, Top-3 Fix-First Triage Queue with 1-click "Copy Fix Prompt for Antigravity", and `Cmd+K` palette. *(Branch: `feat/p4-web-dashboard`)*
 - [ ] **P4-T3**: Build public cryptographic receipt page `/v/[id]` and embeddable SVG badge endpoint `/api/v1/public/badge/[org].svg`, verified via Playwright v1.66 screenshots. *(Branch: `feat/p4-web-dashboard`)*
 
