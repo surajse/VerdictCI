@@ -37,6 +37,16 @@ importers:
         specifier: ^5.8.0
         version: 5.9.3
 
+  packages/cli:
+    dependencies:
+      '@verdictci/scanner':
+        specifier: workspace:*
+        version: link:../scanner
+    devDependencies:
+      typescript:
+        specifier: ^5.8.0
+        version: 5.9.3
+
   packages/db:
     dependencies:
       '@neondatabase/serverless':
