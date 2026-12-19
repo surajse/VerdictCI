@@ -7,23 +7,23 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 2 — Deterministic Scanner Engine & Slopsquatting Firewall (`v0.2.0`)
-- **Next Task ID**: `P2-T3`
-- **Target Branch**: `feat/p2-scanner-core`
-- **Active MCPs Required**: `context7`, `github`, `serena`
+- **Current Phase**: Phase 3 — Open-Source CLI (`npx verdictci`) & Agent MCP Server (`@verdictci/mcp`) (`v0.3.0`)
+- **Next Task ID**: `P3-T1`
+- **Target Branch**: `feat/p3-cli-mcp`
+- **Active MCPs Required**: `context7`, `github` *(Open a **fresh Antigravity chat** at this Phase 2 -> Phase 3 boundary before typing `continue`)*
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P2-T3 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Stay on feature branch `feat/p2-scanner-core`.
-2. Add `packages/scanner/src/sbom.ts` implementing:
-   - CycloneDX 1.6 SBOM + AIBOM generator (`generateCycloneDxSbom`) producing deterministic `bomFormat: "CycloneDX"`, `specVersion: "1.6"`, and `components` with `purl` values.
-   - RFC 8785-style canonical JSON serializer (`canonicalJson`) with recursively sorted keys.
-   - Ed25519 receipt signer & verifier (`signReceipt`, `verifyReceipt`) using Node `node:crypto` (zero external crypto dependencies).
-3. Export `sbom.ts` from `packages/scanner/src/index.ts`.
-4. Add invariant tests in `tests/invariants/scanner-sbom.test.ts` verifying deterministic canonical JSON, CycloneDX 1.6 output, and Ed25519 signature verification (including tamper rejection).
+Execute Task P3-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Create and switch to feature branch `feat/p3-cli-mcp`.
+2. Scaffold `packages/cli` (`package.json`, `tsconfig.json`, `src/index.ts`, `src/commands.ts`) depending on `@verdictci/scanner`.
+3. Implement `verdictci check`, `verdictci sbom`, and `verdictci verify` commands supporting:
+   - Structured JSON output when `AI_AGENT` env var is set or `--json` is passed.
+   - Human-readable summary output otherwise.
+   - Non-zero exit code when CRITICAL findings are detected.
+4. Add invariant tests in `tests/invariants/cli.test.ts` verifying `check` and `sbom` command behavior in `AI_AGENT=antigravity` JSON mode.
 5. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-6. Commit to branch `feat/p2-scanner-core` as `feat(P2-T3): add CycloneDX 1.6 SBOM generator and Ed25519 receipt signer`, mark P2-T3 `[x]` in STATE.md, write the pre-engineered prompt for P3-T1 (noting the Phase 2 -> Phase 3 fresh-chat boundary), and pause for `continue`.
+6. Commit to branch `feat/p3-cli-mcp` as `feat(P3-T1): scaffold @verdictci/cli with check, sbom, and verify commands`, mark P3-T1 `[x]` in STATE.md, write the pre-engineered prompt for P3-T2, and pause for `continue`.
 ```
 
 ---
@@ -44,7 +44,7 @@ Execute Task P2-T3 from STATE.md following .agents/skills/continue-engine/SKILL.
 *Active MCPs: `context7`, `github`, `serena`*
 - [x] **P2-T1**: Build `packages/scanner` lockfile parsers (`package.json`, `requirements.txt`, `pyproject.toml`) + npm/PyPI slopsquatting verifier (existence, Levenshtein typosquat, allowlist). *(Branch: `feat/p2-scanner-core`, Commit: `a4c2388`)*
 - [x] **P2-T2**: Implement deterministic static rules for `VCI-ASI01`, `VCI-SEC01`, `VCI-SSRF01`, and `POLICY_TAMPER_DETECTED`. *(Branch: `feat/p2-scanner-core`, Commit: `dc7b972`)*
-- [ ] **P2-T3**: Build CycloneDX 1.6 SBOM + AIBOM generator, RFC 8785 canonical JSON serializer, and Ed25519 receipt signer (`packages/scanner/src/sbom.ts`). *(Branch: `feat/p2-scanner-core`)*
+- [x] **P2-T3**: Build CycloneDX 1.6 SBOM + AIBOM generator, RFC 8785 canonical JSON serializer, and Ed25519 receipt signer (`packages/scanner/src/sbom.ts`). *(Branch: `feat/p2-scanner-core`, Commit: `aba840a`)*
 
 ### Phase 3 — Open-Source CLI (`npx verdictci`) & Agent MCP Server (`@verdictci/mcp`) (`v0.3.0`)
 *Active MCPs: `context7`, `github`*
