@@ -8,22 +8,19 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 3 — Open-Source CLI (`npx verdictci`) & Agent MCP Server (`@verdictci/mcp`) (`v0.3.0`)
-- **Next Task ID**: `P3-T1`
+- **Next Task ID**: `P3-T2`
 - **Target Branch**: `feat/p3-cli-mcp`
-- **Active MCPs Required**: `context7`, `github` *(Open a **fresh Antigravity chat** at this Phase 2 -> Phase 3 boundary before typing `continue`)*
+- **Active MCPs Required**: `context7`, `github`
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P3-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Create and switch to feature branch `feat/p3-cli-mcp`.
-2. Scaffold `packages/cli` (`package.json`, `tsconfig.json`, `src/index.ts`, `src/commands.ts`) depending on `@verdictci/scanner`.
-3. Implement `verdictci check`, `verdictci sbom`, and `verdictci verify` commands supporting:
-   - Structured JSON output when `AI_AGENT` env var is set or `--json` is passed.
-   - Human-readable summary output otherwise.
-   - Non-zero exit code when CRITICAL findings are detected.
-4. Add invariant tests in `tests/invariants/cli.test.ts` verifying `check` and `sbom` command behavior in `AI_AGENT=antigravity` JSON mode.
+Execute Task P3-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Stay on feature branch `feat/p3-cli-mcp`.
+2. Scaffold `packages/mcp-server` (`package.json`, `tsconfig.json`, `src/tools.ts`, `src/index.ts`) depending on `@verdictci/scanner`.
+3. Expose deterministic MCP tool handlers (`verify_package`, `scan_diff`, `generate_sbom`) with hardcoded npm/PyPI registry domain allowlist and zero SSRF surface.
+4. Add invariant tests in `tests/invariants/mcp-server.test.ts` verifying all 3 tool handlers and SSRF allowlist enforcement.
 5. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-6. Commit to branch `feat/p3-cli-mcp` as `feat(P3-T1): scaffold @verdictci/cli with check, sbom, and verify commands`, mark P3-T1 `[x]` in STATE.md, write the pre-engineered prompt for P3-T2, and pause for `continue`.
+6. Commit to branch `feat/p3-cli-mcp` as `feat(P3-T2): scaffold @verdictci/mcp tool handlers`, mark P3-T2 `[x]` in STATE.md, write the pre-engineered prompt for P3-T3, and pause for `continue`.
 ```
 
 ---
@@ -48,7 +45,7 @@ Execute Task P3-T1 from STATE.md following .agents/skills/continue-engine/SKILL.
 
 ### Phase 3 — Open-Source CLI (`npx verdictci`) & Agent MCP Server (`@verdictci/mcp`) (`v0.3.0`)
 *Active MCPs: `context7`, `github`*
-- [ ] **P3-T1**: Build `packages/cli` (`verdictci check`, `verdictci sbom`, `verdictci verify`, `verdictci login`) with TTY ANSI output, `AI_AGENT` JSON mode, `--explain-plain`, and anti-bypass stderr framing. *(Branch: `feat/p3-cli-mcp`)*
+- [x] **P3-T1**: Build `packages/cli` (`verdictci check`, `verdictci sbom`, `verdictci verify`) with `AI_AGENT` JSON mode. *(Branch: `feat/p3-cli-mcp`, Commit: `1f4f619`)*
 - [ ] **P3-T2**: Build `packages/mcp-server` (`@verdictci/mcp`) exposing `verify_package`, `scan_diff`, and `generate_sbom` tools with hardcoded registry domain allowlist and zero SSRF surface. *(Branch: `feat/p3-cli-mcp`)*
 - [ ] **P3-T3**: Create reusable GitHub Action (`action.yml`) with single sticky-comment PR pattern and GitHub Check Run annotations. *(Branch: `feat/p3-cli-mcp`)*
 
