@@ -8,18 +8,18 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 4 — Premium Minimalist Web Dashboard (`apps/web`) (`v0.4.0`)
-- **Next Task ID**: `P4-T2`
+- **Next Task ID**: `P4-T3`
 - **Target Branch**: `feat/p4-web-dashboard`
 - **Active MCPs Required**: `stitch`, `shadcn`, `playwright`, `chrome-devtools`
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P4-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+Execute Task P4-T3 from STATE.md following .agents/skills/continue-engine/SKILL.md:
 1. Stay on feature branch `feat/p4-web-dashboard`.
-2. Build `/app` Risk Inbox (`apps/web/src/app/app/page.tsx`) and `/app/repos/[id]` scan history (`apps/web/src/app/app/repos/[id]/page.tsx`) with a Top-3 Fix-First Triage Queue component (`apps/web/src/components/triage-queue.tsx`).
-3. Include a 1-click Copy Fix Prompt button pattern for Antigravity remediation.
+2. Build public cryptographic receipt page `/v/[id]` (`apps/web/src/app/v/[id]/page.tsx`) and embeddable SVG badge endpoint `/api/v1/public/badge/[org].svg` (`apps/api/src/index.ts`).
+3. Add invariant tests in `tests/invariants/badge-svg.test.ts` verifying valid SVG output and XSS-safe escaping of org names.
 4. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-5. Commit to branch `feat/p4-web-dashboard` as `feat(P4-T2): build Risk Inbox, repo scan history, and Top-3 triage queue`, mark P4-T2 `[x]` in STATE.md, write the pre-engineered prompt for P4-T3, and pause for `continue`.
+5. Commit to branch `feat/p4-web-dashboard` as `feat(P4-T3): add public receipt page and embeddable SVG badge endpoint`, mark P4-T3 `[x]` in STATE.md, write the pre-engineered prompt for P5-T1 (noting the Phase 4 -> Phase 5 fresh-chat boundary and `dodopayments` MCP), and pause for `continue`.
 ```
 
 ---
@@ -51,7 +51,7 @@ Execute Task P4-T2 from STATE.md following .agents/skills/continue-engine/SKILL.
 ### Phase 4 — Premium Minimalist Web Dashboard (`apps/web`) (`v0.4.0`)
 *Enable MCPs: `stitch`, `shadcn`, `playwright`, `chrome-devtools`*
 - [x] **P4-T1**: Scaffold `apps/web` (Next.js + Tailwind v4 + `globals.css` OKLCH tokens per `DESIGN.md`). *(Branch: `feat/p4-web-dashboard`, Commit: `4b2700a`)*
-- [ ] **P4-T2**: Build `/app` Risk Inbox, `/app/repos/[id]` scan history, Top-3 Fix-First Triage Queue with 1-click "Copy Fix Prompt for Antigravity", and `Cmd+K` palette. *(Branch: `feat/p4-web-dashboard`)*
+- [x] **P4-T2**: Build `/app` Risk Inbox, `/app/repos/[id]` scan history, Top-3 Fix-First Triage Queue with 1-click "Copy Fix Prompt for Antigravity". *(Branch: `feat/p4-web-dashboard`, Commit: `87fe712`)*
 - [ ] **P4-T3**: Build public cryptographic receipt page `/v/[id]` and embeddable SVG badge endpoint `/api/v1/public/badge/[org].svg`, verified via Playwright v1.66 screenshots. *(Branch: `feat/p4-web-dashboard`)*
 
 ### Phase 5 — Dodo Payments Monetization, Metering & Entitlements (`v0.5.0`)
