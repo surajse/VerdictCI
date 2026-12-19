@@ -7,23 +7,20 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 1 — Core Database Schema, Auth & Edge API Skeleton (`v0.1.0`)
-- **Next Task ID**: `P1-T2`
-- **Target Branch**: `feat/p1-db-auth-api`
-- **Active MCPs Required**: `context7`, `github`, `cloudflare`
+- **Current Phase**: Phase 2 — Deterministic Scanner Engine & Slopsquatting Firewall (`v0.2.0`)
+- **Next Task ID**: `P2-T1`
+- **Target Branch**: `feat/p2-scanner-core`
+- **Active MCPs Required**: `context7`, `github`, `serena` *(Open a **fresh Antigravity chat** at this Phase 1 -> Phase 2 boundary before typing `continue`)*
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P1-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Stay on feature branch `feat/p1-db-auth-api`.
-2. Query `context7` MCP for Hono 4/5 and Better Auth v1.7.30 Cloudflare Workers integration patterns.
-3. Scaffold `apps/api` (`package.json`, `tsconfig.json`, `wrangler.toml`, `src/index.ts`, `src/middleware/api-key.ts`, `src/auth.ts`) with:
-   - `GET /api/v1/health` returning deterministic JSON `{ status: "ok", service: "verdictci-api", version: "0.1.0" }`.
-   - Signed API key middleware hashing Bearer `vci_live_*` tokens with SHA-256 and verifying scopes.
-   - Better Auth config stub wired to `@verdictci/db` schema and GitHub OAuth env vars.
-4. Add unit/invariant tests in `tests/invariants/api-health.test.ts` verifying `/api/v1/health` and API key middleware rejection of missing/invalid tokens.
+Execute Task P2-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Create and switch to feature branch `feat/p2-scanner-core`.
+2. Scaffold `packages/scanner` (`package.json`, `tsconfig.json`, `src/index.ts`, `src/lockfiles.ts`, `src/slopsquat.ts`).
+3. Implement deterministic lockfile parsers for `package.json`, `requirements.txt`, and `pyproject.toml`, plus a Levenshtein typosquatting detector and registry verifier (with injectable `fetch` for offline invariant tests and hardcoded npm/PyPI domain allowlist).
+4. Add invariant tests in `tests/invariants/scanner-slopsquat.test.ts` verifying typosquat detection, lockfile parsing, and rejection of non-allowlisted registry domains.
 5. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-6. Commit to branch `feat/p1-db-auth-api` as `feat(P1-T2): scaffold apps/api with Hono, Better Auth, and API key middleware`, mark P1-T2 `[x]` in STATE.md, write the pre-engineered prompt for P2-T1 (noting the Phase 1 -> Phase 2 fresh-chat boundary), and pause for `continue`.
+6. Commit to branch `feat/p2-scanner-core` as `feat(P2-T1): build lockfile parsers and slopsquatting verifier`, mark P2-T1 `[x]` in STATE.md, write the pre-engineered prompt for P2-T2, and pause for `continue`.
 ```
 
 ---
@@ -38,7 +35,7 @@ Execute Task P1-T2 from STATE.md following .agents/skills/continue-engine/SKILL.
 ### Phase 1 — Core Database Schema, Auth & Edge API Skeleton (`v0.1.0`)
 *Enable MCPs: `neon`, `cloudflare` (Open fresh chat at Phase boundary)*
 - [x] **P1-T1**: Initialize `packages/db` with Drizzle ORM 0.45.x using `packages/db/src/schema.ts` and add tenant-isolation invariant tests. *(Branch: `feat/p1-db-auth-api`, Commit: `3e12728`)*
-- [ ] **P1-T2**: Scaffold `apps/api` (Hono 4/5 on Cloudflare Workers + Hyperdrive) with Better Auth v1.7.30, GitHub OAuth, `/api/v1/health`, and signed API key middleware. *(Branch: `feat/p1-db-auth-api`)*
+- [x] **P1-T2**: Scaffold `apps/api` (Hono 4/5 on Cloudflare Workers + Hyperdrive) with Better Auth config, `/api/v1/health`, and signed API key middleware. *(Branch: `feat/p1-db-auth-api`, Commit: `d1111bf`)*
 
 ### Phase 2 — Deterministic Scanner Engine & Slopsquatting Firewall (`v0.2.0`)
 *Active MCPs: `context7`, `github`, `serena`*
