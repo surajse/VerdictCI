@@ -4,6 +4,8 @@ import { parsePackageJson, parsePyprojectToml, parseRequirementsTxt } from "./lo
 import { type Finding, scanText } from "./rules.js";
 import { detectTyposquat } from "./slopsquat.js";
 
+export type ScanVerdict = "PASS" | "PASS_WITH_EVIDENCE" | "WARN" | "BLOCK" | "ERROR" | "INCOMPLETE";
+
 const DEFAULT_SKIP_DIRS = new Set([".git", "node_modules", "dist", ".next", ".turbo", "coverage"]);
 
 const SCANNABLE_EXTENSIONS = new Set([
@@ -53,73 +55,106 @@ export interface DirectoryScanResult {
   filesScanned: number;
   findings: Finding[];
   criticalCount: number;
-  verdict: "PASS_WITH_EVIDENCE" | "BLOCK";
+  verdict: ScanVerdict;
+  error?: string;
 }
 
 export function scanDirectory(targetDir: string): DirectoryScanResult {
   const rootDir = path.resolve(targetDir);
-  const gitignorePatterns = loadGitignorePatterns(rootDir);
+  if (!fs.existsSync(rootDir)) {
+    return {
+      filesScanned: 0,
+      findings: [],
+      criticalCount: 0,
+      verdict: "ERROR",
+      error: `Target directory does not exist: ${targetDir}`,
+    };
+  }
+
   const findings: Finding[] = [];
   let filesScanned = 0;
 
-  function walk(currentDir: string) {
-    const entries = fs.readdirSync(currentDir, { withFileTypes: true });
-    for (const entry of entries) {
-      const fullPath = path.join(currentDir, entry.name);
-      const relPosix = path.relative(rootDir, fullPath).replace(/\\/g, "/");
+  try {
+    const gitignorePatterns = loadGitignorePatterns(rootDir);
 
-      if (entry.isDirectory()) {
-        if (DEFAULT_SKIP_DIRS.has(entry.name)) continue;
-        if (isIgnored(relPosix, entry.name, gitignorePatterns)) continue;
-        walk(fullPath);
-        continue;
-      }
+    function walk(currentDir: string) {
+      const entries = fs.readdirSync(currentDir, { withFileTypes: true });
+      for (const entry of entries) {
+        const fullPath = path.join(currentDir, entry.name);
+        const relPosix = path.relative(rootDir, fullPath).replace(/\\/g, "/");
 
-      if (!entry.isFile()) continue;
-      if (isIgnored(relPosix, entry.name, gitignorePatterns)) continue;
-      if (!isScannableFile(entry.name)) continue;
-
-      const content = fs.readFileSync(fullPath, "utf8");
-      filesScanned += 1;
-      findings.push(...scanText(relPosix, content));
-
-      try {
-        const deps =
-          entry.name === "package.json"
-            ? parsePackageJson(content, relPosix)
-            : entry.name === "requirements.txt"
-              ? parseRequirementsTxt(content, relPosix)
-              : entry.name === "pyproject.toml"
-                ? parsePyprojectToml(content, relPosix)
-                : [];
-
-        for (const dep of deps) {
-          const typo = detectTyposquat(dep.ecosystem, dep.name);
-          if (typo) {
-            findings.push({
-              ruleId: "VCI-DEP-TYPO",
-              category: "mcp_poison",
-              severity: "HIGH",
-              filePath: relPosix,
-              lineNumber: 1,
-              redactedMessage: `Potential typosquat package '${dep.name}' (distance ${typo.distance} from '${typo.target}').`,
-              fixPrompt: `Verify whether '${dep.name}' is intentional; consider replacing with '${typo.target}'.`,
-            });
-          }
+        if (entry.isDirectory()) {
+          if (DEFAULT_SKIP_DIRS.has(entry.name)) continue;
+          if (isIgnored(relPosix, entry.name, gitignorePatterns)) continue;
+          walk(fullPath);
+          continue;
         }
-      } catch {
-        // Ignore malformed JSON/TOML manifest during dependency pass
+
+        if (!entry.isFile()) continue;
+        if (isIgnored(relPosix, entry.name, gitignorePatterns)) continue;
+        if (!isScannableFile(entry.name)) continue;
+
+        const content = fs.readFileSync(fullPath, "utf8");
+        filesScanned += 1;
+        findings.push(...scanText(relPosix, content));
+
+        try {
+          const deps =
+            entry.name === "package.json"
+              ? parsePackageJson(content, relPosix)
+              : entry.name === "requirements.txt"
+                ? parseRequirementsTxt(content, relPosix)
+                : entry.name === "pyproject.toml"
+                  ? parsePyprojectToml(content, relPosix)
+                  : [];
+
+          for (const dep of deps) {
+            const typo = detectTyposquat(dep.ecosystem, dep.name);
+            if (typo) {
+              findings.push({
+                ruleId: "VCI-DEP-TYPO",
+                category: "mcp_poison",
+                severity: "HIGH",
+                filePath: relPosix,
+                lineNumber: 1,
+                redactedMessage: `Potential typosquat package '${dep.name}' (distance ${typo.distance} from '${typo.target}').`,
+                fixPrompt: `Verify whether '${dep.name}' is intentional; consider replacing with '${typo.target}'.`,
+              });
+            }
+          }
+        } catch {
+          // Ignore malformed JSON/TOML manifest during dependency pass
+        }
       }
     }
+
+    walk(rootDir);
+  } catch (err) {
+    return {
+      filesScanned,
+      findings,
+      criticalCount: findings.filter((f) => f.severity === "CRITICAL").length,
+      verdict: "ERROR",
+      error: err instanceof Error ? err.message : "Failed to scan directory.",
+    };
   }
 
-  walk(rootDir);
-
   const criticalCount = findings.filter((f) => f.severity === "CRITICAL").length;
+  const highCount = findings.filter((f) => f.severity === "HIGH").length;
+
+  let verdict: ScanVerdict = "PASS";
+  if (filesScanned === 0) {
+    verdict = "INCOMPLETE";
+  } else if (criticalCount > 0) {
+    verdict = "BLOCK";
+  } else if (highCount > 0) {
+    verdict = "WARN";
+  }
+
   return {
     filesScanned,
     findings,
     criticalCount,
-    verdict: criticalCount > 0 ? "BLOCK" : "PASS_WITH_EVIDENCE",
+    verdict,
   };
 }

@@ -19,9 +19,12 @@ if (command === "check") {
   const result = runCheckPath(target);
   output(
     result,
-    `VerdictCI check: ${result.verdict} (${result.filesScanned ?? 0} files, ${result.findings.length} findings, ${result.criticalCount} critical)`,
+    `VerdictCI check: ${result.verdict} (${result.filesScanned ?? 0} files, ${result.findings.length} findings, ${result.criticalCount} critical)${result.error ? ` — ${result.error}` : ""}`,
   );
-  process.exit(result.criticalCount > 0 ? 1 : 0);
+  if (result.verdict === "ERROR" || result.verdict === "INCOMPLETE") {
+    process.exit(2);
+  }
+  process.exit(result.verdict === "BLOCK" ? 1 : 0);
 }
 
 if (command === "sbom") {
