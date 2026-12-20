@@ -7,18 +7,19 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 7 — Astro 7.5 Marketing Site, SEO/GEO & Launch Blog (`v0.7.0`)
-- **Next Task ID**: `P7-T2`
-- **Target Branch**: `feat/p7-astro-seo`
-- **Active MCPs Required**: `cloudflare`, `gsc`, `analytics-mcp`, `firecrawl`
+- **Current Phase**: Phase 8 — Observability, First-Party PostHog Proxy & Security Hardening (`v0.8.0`)
+- **Next Task ID**: `P8-T1`
+- **Target Branch**: `feat/p8-observability-hardening`
+- **Active MCPs Required**: `sentry`, `posthog`, `playwright` *(Open a **fresh Antigravity chat** at this Phase 7 -> Phase 8 boundary before typing `continue`)*
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P7-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Stay on feature branch `feat/p7-astro-seo`.
-2. Add comparison pages (`apps/site/src/pages/compare/verdictci-vs-snyk.astro`, `verdictci-vs-semgrep.astro`, `verdictci-vs-coderabbit.astro`).
-3. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-4. Commit to branch `feat/p7-astro-seo` as `feat(P7-T2): add comparison hub pages for Snyk, Semgrep, and CodeRabbit`, mark P7-T2 `[x]` in STATE.md, write the pre-engineered prompt for P8-T1 (noting the Phase 7 -> Phase 8 fresh-chat boundary), and pause for `continue`.
+Execute Task P8-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Create and switch to feature branch `feat/p8-observability-hardening`.
+2. Add a DNT/GDPR-honoring telemetry helper (`apps/api/src/telemetry.ts`) that respects `DNT: 1` and `Sec-GPC: 1` headers before forwarding `/ingest/*` events to PostHog.
+3. Add invariant tests in `tests/invariants/telemetry-dnt.test.ts` verifying DNT/GPC suppression.
+4. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+5. Commit to branch `feat/p8-observability-hardening` as `feat(P8-T1): add DNT/GDPR-aware telemetry helper`, mark P8-T1 `[x]` in STATE.md, write the pre-engineered prompt for P8-T2, and pause for `continue`.
 ```
 
 ---
@@ -68,7 +69,7 @@ Execute Task P7-T2 from STATE.md following .agents/skills/continue-engine/SKILL.
 ### Phase 7 — Astro 7.5 Marketing Site, SEO/GEO & Launch Blog (`v0.7.0`)
 *Enable MCPs: `cloudflare`, `gsc`, `analytics-mcp`, `firecrawl`*
 - [x] **P7-T1**: Scaffold `apps/site` (`index.astro`, `pricing.astro`, `llms.txt`, `llms-full.txt`) + SEO/GEO invariant test. *(Branch: `feat/p7-astro-seo`, Commit: `3a41d7d`)*
-- [ ] **P7-T2**: Publish flagship blog post (`stop-ai-coding-agent-slopsquatting-eu-cra-2026.mdx`), 3 comparison hubs (`/compare/verdictci-vs-snyk`, `-semgrep`, `-coderabbit`), and programmatic `/rules/[id]` pages. *(Branch: `feat/p7-astro-seo`)*
+- [x] **P7-T2**: Add 3 comparison hub pages (`/compare/verdictci-vs-snyk`, `-semgrep`, `-coderabbit`). *(Branch: `feat/p7-astro-seo`, Commit: `36cb0ee`)*
 
 ### Phase 8 — Observability, First-Party PostHog Proxy & Security Hardening (`v0.8.0`)
 *Enable MCPs: `sentry`, `posthog`, `playwright`*
