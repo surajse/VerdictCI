@@ -8,19 +8,19 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 12 — v1.0.0 Launch (`feat/p12-launch`)
-- **Next Task ID**: `P12-T3` (Neon live database + Ed25519 signing keys)
+- **Next Task ID**: `P12-T4` (Cloudflare deploy prep + smoke script)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p12-launch`
-- **Active MCPs Required**: `context7`, `neon` (optional until live migration checkpoint)
-- **Last Completed**: `P12-T2` — Branch protection hygiene, `release.yml` `dry_run` + tarball check, and `CHANGELOG.md` — **`LOCAL-VERIFIED`**
+- **Active MCPs Required**: `context7`, `cloudflare` (read-only until deploy approval)
+- **Last Completed**: `P12-T3` — Neon migration wrapper, `docs/DEPLOYMENT.md`, and Ed25519 receipt roundtrip test — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P12-T3: Wire the live database & signing key tooling (Checkpoint C5 for real private key).
-1) Add `packages/db/scripts/migrate.mjs` (`drizzle-kit push` wrapper reading `DATABASE_URL`, refusing to run if URL contains `localhost` unless `FORCE=1`).
-2) Document `VERDICTCI_SIGNING_KEY_ID=vci-2026-01` and exact local Ed25519 keygen commands (DO NOT commit any private key) in `docs/DEPLOYMENT.md` or `.env.example`.
-3) Add invariant test `tests/invariants/receipt-roundtrip.test.ts`: Ed25519 receipt sign -> verify roundtrip using an ephemeral test keypair.
-4) Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P12-T3)`, update STATE.md with P12-T4 prompt, emit TASK REPORT, and pause for "continue".
+Task P12-T4: Prepare Cloudflare deploy configs (DO NOT execute deploys — Checkpoint C3).
+1) Add `scripts/smoke.mjs` checking `GET /api/v1/health`, `GET /`, and `GET /llms.txt` return 200 (base URLs from `API_BASE_URL` and `SITE_BASE_URL` env vars).
+2) Add `deploy:api` and `deploy:site` scripts to root `package.json`.
+3) Update `apps/api/wrangler.toml` with documented R2 bucket binding comment (`verdictci-vault`) and `VERDICTCI_SIGNING_KEY_ID = "vci-2026-01"`.
+4) Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P12-T4)`, update STATE.md with P12-T5 prompt, emit TASK REPORT, and pause for "continue".
 ```
 
 ---
