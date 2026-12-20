@@ -1,0 +1,17 @@
+services:
+  verdictci-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: verdictci-worker
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NODE_ENV: production
+    healthcheck:
+      test: ["CMD", "node", "-e", "process.exit(0)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
