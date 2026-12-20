@@ -7,22 +7,21 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 8 — Worker & Advisory Data (v2.0 Blueprint Alignment)
-- **Next Task ID**: `B1-T5` (fixes **GAP-06**)
+- **Current Phase**: Phase 5 — Evidence & Compliance Accuracy (v2.0 Blueprint Alignment)
+- **Next Task ID**: `B1-T6` (fixes **GAP-07**)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/b1-fail-closed-verdicts`
 - **Active MCPs Required**: None
-- **Last Completed**: `B1-T4` (GAP-04) — **`LOCAL-VERIFIED`** (`a25f9c8`: Biome 0, Build 4/4, Typecheck 8/8, License 0, Vitest 23/23 files, 58/58 tests)
+- **Last Completed**: `B1-T5` (GAP-06) — **`LOCAL-VERIFIED`** (`ac31a5b`: Biome 0, Build 5/5, Typecheck 8/8, License 0, Vitest 23/23 files, 58/58 tests)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task B1-T5 (GAP-06) from STATE.md and docs/BUILD-PLAN.md:
+Execute Task B1-T6 (GAP-07) from STATE.md and docs/BUILD-PLAN.md:
 1. Stay on feature branch `feat/b1-fail-closed-verdicts`.
-2. Add a real `tsup` build script to `apps/worker/package.json` outputting `dist/index.js`.
-3. Update `apps/worker/src/index.ts` with a real runtime entrypoint exposing an HTTP `/health` readiness server (when executed directly) and graceful shutdown handling.
-4. Update `apps/worker/Dockerfile` to run `CMD ["node", "dist/index.js"]` and `apps/worker/docker-compose.yml` healthcheck to probe `/health`.
-5. Run `pnpm biome check .`, `pnpm build`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-6. Commit on the feature branch, update STATE.md (status: LOCAL-VERIFIED), write the next single bounded task prompt, and pause for `continue`.
+2. Update `packages/scanner/src/sbom.ts` to accurately label CycloneDX output as manifest-derived inventory (no unverified transitive lockfile completeness claim) and document RFC 8785 canonical JSON scope/vectors honestly.
+3. Add an invariant test verifying the manifest-derived metadata property is emitted on `generateCycloneDxSbom`.
+4. Run `pnpm biome check .`, `pnpm build`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+5. Commit on the feature branch, update STATE.md (status: LOCAL-VERIFIED), and pause for `continue`.
 ```
 
 ---
