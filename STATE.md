@@ -7,16 +7,20 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: P0 — Push & CI Verification (Founder Blueprint Integration)
-- **Next Task ID**: `P1-PUSH` (Push `feat/b1-fail-closed-verdicts` for GitHub Actions CI)
-- **Status**: `READY-FOR-PUSH`
-- **Target Branch**: `feat/b1-fail-closed-verdicts`
+- **Current Phase**: P0/P1 Hardening Complete — Awaiting Owner Review & Approval
+- **Next Task ID**: `OWNER-PR-MERGE`
+- **Status**: `WAITING-FOR-APPROVAL`
+- **Target Branch**: `feat/gap-05-api-db-wiring` (PR #3: https://github.com/surajse/VerdictCI/pull/3)
 - **Active MCPs Required**: None
-- **Last Completed**: `P1-T2` (GAP-08) — Real Astro `@verdictci/site` workspace — **`LOCAL-VERIFIED`** (`67e043c`: Biome 98/0, Build 6/6, Typecheck 8/8, License 0, Vitest 25/25 files, 61/61 tests)
+- **Last Completed**: `GAP-05` (`a316895`) + `P1-BIOME-ASTRO` (`2f8c63d`) — **`LOCAL-VERIFIED` & Pushed** (Biome 101/0, Build 6/6, Typecheck 8/8, License 0, Vitest 26/26 files, 63/63 tests)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Push `feat/b1-fail-closed-verdicts` (containing P0-T2 Apache-2.0 LICENSE, P1-T1 scanner bounds, and P1-T2 Astro @verdictci/site workspace) to origin so GitHub Actions CI verifies all 6 builds, 8 typechecks, Biome, license check, and 25 test files (61 tests). Do not merge PRs or change default branch without owner approval.
+All identified local engineering gaps (GAP-01 through GAP-08) are LOCAL-VERIFIED and pushed on branch `feat/gap-05-api-db-wiring` (PR #3).
+After owner approval and merge into `main`, next steps are:
+1. Verify live GitHub Actions CI run on `main`.
+2. Wire live secrets (Neon DATABASE_URL, Cloudflare Workers, Dodo test-mode keys, NPM_TOKEN).
+3. Run external-repo GitHub Action & clean npm tarball consumer smoke tests before tagging `v1.0.0`.
 ```
 
 ---
