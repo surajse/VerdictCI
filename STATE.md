@@ -7,20 +7,20 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: P0/P1 Hardening Complete — Awaiting Owner Review & Approval
-- **Next Task ID**: `OWNER-PR-MERGE`
-- **Status**: `WAITING-FOR-APPROVAL`
-- **Target Branch**: `feat/gap-05-api-db-wiring` (PR #3: https://github.com/surajse/VerdictCI/pull/3)
-- **Active MCPs Required**: None
-- **Last Completed**: `GAP-05` (`a316895`) + `P1-BIOME-ASTRO` (`2f8c63d`) — **`LOCAL-VERIFIED` & Pushed** (Biome 101/0, Build 6/6, Typecheck 8/8, License 0, Vitest 26/26 files, 63/63 tests)
+- **Current Phase**: Phase 12 — v1.0.0 Launch (`feat/p12-launch`)
+- **Next Task ID**: `P12-T2` (Branch protection + release hygiene)
+- **Status**: `NOT STARTED`
+- **Target Branch**: `feat/p12-launch`
+- **Active MCPs Required**: `context7`, `github`
+- **Last Completed**: `P12-T1` — Post-merge verification, `.gitignore` cleanup & product `README.md` — **`LOCAL-VERIFIED`** (Biome 101/0, Typecheck 8/8, Tests 26/26 [63/63], Build 6/6, License 0)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-All identified local engineering gaps (GAP-01 through GAP-08) are LOCAL-VERIFIED and pushed on branch `feat/gap-05-api-db-wiring` (PR #3).
-After owner approval and merge into `main`, next steps are:
-1. Verify live GitHub Actions CI run on `main`.
-2. Wire live secrets (Neon DATABASE_URL, Cloudflare Workers, Dodo test-mode keys, NPM_TOKEN).
-3. Run external-repo GitHub Action & clean npm tarball consumer smoke tests before tagging `v1.0.0`.
+Task P12-T2:
+1) Verify .github/workflows/ci.yml triggers for main (already includes feat/**) and document branch protection requirement (verify job, "up to date" ON).
+2) Add a workflow_dispatch dry_run flag to .github/workflows/release.yml so it can be tested without publishing.
+3) Create CHANGELOG.md summarizing v1.0.0 (P0→P11 + B1/GAP-05 hardening).
+4) Run all 5 gates (biome, typecheck, test, build, license:check), commit feat(P12-T2), update STATE.md with P12-T3 prompt, emit TASK REPORT, and pause for "continue".
 ```
 
 ---

@@ -13,3 +13,7 @@ coverage/
 .agents/.stop-retry-count
 *.log
 .DS_Store
+
+.astro
+apps/web/tsconfig.tsbuildinfo
+*.tsbuildinfo
