@@ -8,19 +8,18 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 12 — v1.0.0 Launch (`feat/p12-launch`)
-- **Next Task ID**: `P12-T4` (Cloudflare deploy prep + smoke script)
+- **Next Task ID**: `P12-T5` (Secrets completeness invariant + extended smoke checks)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p12-launch`
-- **Active MCPs Required**: `context7`, `cloudflare` (read-only until deploy approval)
-- **Last Completed**: `P12-T3` — Neon migration wrapper, `docs/DEPLOYMENT.md`, and Ed25519 receipt roundtrip test — **`LOCAL-VERIFIED`**
+- **Active MCPs Required**: None
+- **Last Completed**: `P12-T4` — Cloudflare deploy prep (`deploy:api`, `deploy:site`, `wrangler.toml`, `scripts/smoke.mjs`) — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P12-T4: Prepare Cloudflare deploy configs (DO NOT execute deploys — Checkpoint C3).
-1) Add `scripts/smoke.mjs` checking `GET /api/v1/health`, `GET /`, and `GET /llms.txt` return 200 (base URLs from `API_BASE_URL` and `SITE_BASE_URL` env vars).
-2) Add `deploy:api` and `deploy:site` scripts to root `package.json`.
-3) Update `apps/api/wrangler.toml` with documented R2 bucket binding comment (`verdictci-vault`) and `VERDICTCI_SIGNING_KEY_ID = "vci-2026-01"`.
-4) Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P12-T4)`, update STATE.md with P12-T5 prompt, emit TASK REPORT, and pause for "continue".
+Task P12-T5:
+1) Extend `scripts/smoke.mjs` to also check badge SVG endpoint (`image/svg+xml`) and confirm homepage responds 200.
+2) Add `tests/invariants/smoke-config.test.ts` validating that no placeholder values (`dodo_test_replace_me`, `REPLACE_WITH_`) are allowed in production env validation helper.
+3) Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P12-T5)`, update STATE.md with P12-T6 prompt, emit TASK REPORT, and pause for "continue".
 ```
 
 ---
