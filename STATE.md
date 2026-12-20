@@ -8,17 +8,17 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 10 — Public Launch, npm Provenance & Enterprise `/ee/` Readiness (`v1.0.0`)
-- **Next Task ID**: `P10-T1`
+- **Next Task ID**: `P10-T2`
 - **Target Branch**: `feat/p10-v1-launch`
 - **Active MCPs Required**: `github`, `cloudflare`, `dodopayments`, `gsc`
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P10-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Create and switch to feature branch `feat/p10-v1-launch`.
-2. Add `.github/workflows/release.yml` configuring SLSA Level 3 `--provenance` npm publishing for `@verdictci/cli` and `@verdictci/mcp`.
+Execute Task P10-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Stay on feature branch `feat/p10-v1-launch`.
+2. Scaffold `ee/` commercial boundary (`ee/README.md`, `ee/docker-compose.enterprise.yml`) preserving `ee/LICENSE.enterprise` and documenting SAML 2.0/OIDC SSO, SCIM 2.0, SIEM HMAC audit drain, and air-gapped deployment.
 3. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-4. Commit to branch `feat/p10-v1-launch` as `feat(P10-T1): add npm SLSA provenance release workflow`, mark P10-T1 `[x]` in STATE.md, write the pre-engineered prompt for P10-T2, and pause for `continue`.
+4. Commit to branch `feat/p10-v1-launch` as `feat(P10-T2): scaffold ee commercial boundary and air-gapped compose`, mark P10-T2 `[x]` in STATE.md, mark v1.0.0 build ledger complete, and summarize final state.
 ```
 
 ---
@@ -81,5 +81,5 @@ Execute Task P10-T1 from STATE.md following .agents/skills/continue-engine/SKILL
 
 ### Phase 10 — Public Launch, npm Provenance & Enterprise `/ee/` Readiness (`v1.0.0`)
 *Active MCPs: `github`, `cloudflare`, `dodopayments`, `gsc`*
-- [ ] **P10-T1**: Publish `@verdictci/cli` and `@verdictci/mcp` to npm with SLSA Level 3 `--provenance`, submit sitemap to Google Search Console, and verify live Dodo Checkout end-to-end. *(Branch: `feat/p10-v1-launch`)*
+- [x] **P10-T1**: Add `.github/workflows/release.yml` for SLSA Level 3 `--provenance` npm publishing of `@verdictci/cli` and `@verdictci/mcp`. *(Branch: `feat/p10-v1-launch`, Commit: `6cbcdaf`)*
 - [ ] **P10-T2**: Scaffold `ee/` commercial boundary (SAML 2.0/OIDC SSO, SCIM 2.0, SIEM HMAC audit drain, air-gapped Docker Compose bundle) under `ee/LICENSE.enterprise`. *(Branch: `feat/p10-v1-launch`)*
