@@ -1,27 +1,63 @@
-# VerdictCI — Billion-Dollar Open-Source Production Blueprint (`verdictci.com`)
+# VerdictCI — Proof Before Merge
 
-**Proof Before Merge.** VerdictCI is an open-source (**Apache 2.0** core + commercial `/ee/`) **AI Code Verification, Agent Supply-Chain Firewall, and EU Cyber Resilience Act (CRA) / AIBOM Attestation Control Plane**—architected for solo-founder execution in **Google Antigravity 2** using a deterministic `"continue"` state machine.
+**Open-source (Apache-2.0) AI Code Verification, Agent Supply-Chain Firewall & EU CRA / AIBOM Attestation Control Plane.**
 
-## Quick Start (First 10 Minutes)
-1. **Unzip** this archive and open the `verdictci/` directory in **Google Antigravity 2**.
-2. **Calibrate Antigravity 2**: Switch `Gemini Helium Low` → **`Orchestrator`** (or **`Gemini Helium High`**) and `Turbo` → **`Auto`** (OS Sandbox ON).
-3. **Trust & Connect Phase-0 MCPs**: Click **Trust**, open `/mcp`, and authenticate **`context7`** + **`github`** (the remaining 16 MCPs stay `"disabled": true` until their phases).
-4. **Launch**: Paste the prompt from `docs/MASTER_BOOTSTRAP_PROMPT.md`. After each completed task, simply reply **`continue`** (and open a fresh chat at each Phase boundary `P0 → P10`).
+VerdictCI verifies what AI coding agents install, modify, configure, and ship before code reaches production.
 
-## Repository & Blueprint Map
-- `AGENTS.md` — Lean `<35`-line pointer index for Antigravity 2.
-- `STATE.md` — Full Phase 0 → Phase 10, task-by-task, prompt-by-prompt, version-by-version `"continue"` execution ledger.
-- `GUARDRAILS.md` — Anti-hallucination, OWASP Agentic Top 10, Dodo billing, and test-integrity invariants.
-- `.agents/skills/continue-engine/SKILL.md` — Autonomous `"continue"` Agent Skill.
-- `.agents/mcp_config.json` — 18 phase-gated MCP servers (zero plaintext secrets).
-- `.agents/hooks.json` + `.agents/hooks/*.mjs` — Fail-closed `PreToolUse` safety gate, Biome `PostToolUse` formatter, and 3-retry circuit-breaker `Stop` verifier.
-- `DESIGN.md` + `apps/web/src/app/globals.css` — Linear/Geist/Stripe minimalist design system, OKLCH Tailwind v4 tokens, and all 4 surface wireframes.
-- `docs/IDEA_AND_MOAT.md` — Billion-dollar category thesis & 3-stage land-and-expand moat.
-- `docs/PRD.md` & `docs/TRD.md` — Production PRD, TRD, full free commercial stack, and Hostinger KVM 2 VPS bridge.
-- `docs/MONETIZATION_DODO.md` — 7 compounding MRR streams, Dodo Payments stacked fee math, 24-month MRR scenarios, and India founder GST/LUT/FIRA/RBI compliance.
-- `docs/MCP_CATALOG.md` — All 16 verified MCP providers + Hostinger/Dodo/Cloudflare/Neon phase map.
-- `docs/ADVERSARIAL_DEBATE_400_QA.md` — **All 400** Psychological, Logical, and *Atrangi* Questions & Answers (Founder/Developer + User/Customer perspectives).
-- `docs/SEO_AND_GEO_MATRIX.md` + `apps/site/src/content/blog/stop-ai-coding-agent-slopsquatting-eu-cra-2026.mdx` — Full SEO/AI GEO matrix and flagship launch blog post.
-- `docs/DEMO_VIDEO_PIPELINE.md` — Zero-cost Remotion + Playwright v1.66 + Kokoro-82M 75-second demo video pipeline.
-- `packages/db/src/schema.ts` — Drizzle ORM 0.45.x PostgreSQL schema.
-- `LICENSE`, `ee/LICENSE.enterprise`, `LICENSING_PROMISE.md` — Clean Apache 2.0 + commercial `/ee/` boundary.
+## Quickstart (Local CLI)
+
+```bash
+npx verdictci check .
+npx verdictci check . --json
+npx verdictci sbom . --json > verdictci-sbom.cdx.json
+npx verdictci verify receipt.json public.pem
+```
+
+Exit codes: `0` (`PASS` / `PASS_WITH_EVIDENCE` / `WARN`) · `1` (`BLOCK`) · `2` (`ERROR` / `INCOMPLETE`).
+
+## GitHub Action
+
+```yaml
+- uses: surajse/VerdictCI@main
+  with:
+    target-path: .
+    sbom-output: verdictci-sbom.cdx.json
+```
+
+## MCP Server (Antigravity 2 / Claude Code / Cursor)
+
+```json
+{
+  "mcpServers": {
+    "verdictci": {
+      "command": "npx",
+      "args": ["-y", "@verdictci/mcp"]
+    }
+  }
+}
+```
+
+Tools exposed over `stdio`: `verify_package`, `scan_diff`, `generate_sbom`.
+
+## What's Inside
+
+- `packages/scanner`: Deterministic offline-first engine (lockfile/manifest parsers, Levenshtein typosquatting, SSRF-allowlisted registry check, OWASP Agentic rules, CycloneDX 1.6 manifest-derived SBOM, Ed25519 receipt signer).
+- `packages/cli`: Publishable ESM CLI (`verdictci`).
+- `packages/mcp-server`: Official `@modelcontextprotocol/sdk` `stdio` server (`@verdictci/mcp`).
+- `packages/db`: Drizzle ORM schema + tenant-isolation helpers.
+- `packages/billing`: Dodo Payments plan catalog & HMAC-SHA256 webhook verifier.
+- `apps/api`: Hono Cloudflare Worker API (`/api/v1/health`, `/api/v1/scans`, SVG badges).
+- `apps/web`: Next.js dashboard (`/`, `/app`, `/app/repos/[id]`, `/app/billing`, `/v/[id]`).
+- `apps/site`: Astro marketing site (`/`, `/pricing`, `/compare/*`, `/llms.txt`, `/llms-full.txt`).
+- `apps/worker`: Compiled Node worker with `/health` server, KEV matcher & OpenVEX generator.
+
+## Links
+
+- Pricing: https://verdictci.com/pricing
+- Machine-readable docs: `apps/site/public/llms.txt` & `apps/site/public/llms-full.txt`
+- Build system: `AGENTS.md` → `STATE.md` → `docs/BUILD_PLAN_v2.md`
+
+## License
+
+- Core (`apps/*`, `packages/*`): **Apache License 2.0** ([LICENSE](./LICENSE)).
+- Enterprise Edition (`ee/`): separately licensed ([ee/LICENSE.enterprise](./ee/LICENSE.enterprise)).

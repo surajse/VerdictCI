@@ -1,0 +1,72 @@
+---
+const title = "VerdictCI Docs — Quickstart, GitHub Action, MCP & Exit Codes";
+const description =
+  "Get started with VerdictCI: run local supply-chain checks, add the portable GitHub Action, connect the MCP server, and understand fail-closed exit codes.";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href="https://verdictci.com/docs" />
+  </head>
+  <body style="font-family: system-ui, sans-serif; max-width: 780px; margin: 0 auto; padding: 2rem; line-height: 1.6; color: #111;">
+    <nav style="margin-bottom: 2rem; display: flex; gap: 1rem;">
+      <a href="/">Home</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+
+    <h1>VerdictCI Quickstart</h1>
+    <p>Proof Before Merge — deterministic AI code verification and supply-chain firewall.</p>
+
+    <h2>1. Local CLI Scan</h2>
+    <pre style="background: #f4f4f5; padding: 1rem; border-radius: 6px; overflow-x: auto;"><code>npx verdictci check . --json
+npx verdictci sbom package.json</code></pre>
+
+    <h2>2. GitHub Action</h2>
+    <pre style="background: #f4f4f5; padding: 1rem; border-radius: 6px; overflow-x: auto;"><code>- uses: surajse/VerdictCI@v1.0.0
+  with:
+    target: .</code></pre>
+
+    <h2>3. MCP Server (stdio)</h2>
+    <pre style="background: #f4f4f5; padding: 1rem; border-radius: 6px; overflow-x: auto;"><code>{"{"}
+  "mcpServers": {"{"}
+    "verdictci": {"{"}
+      "command": "npx",
+      "args": ["-y", "@verdictci/mcp"]
+    {"}"}
+  {"}"}
+{"}"}</code></pre>
+
+    <h2>4. Fail-Closed Verdict Exit Codes</h2>
+    <table style="border-collapse: collapse; width: 100%; margin-top: 1rem;">
+      <thead>
+        <tr>
+          <th style="border: 1px solid #d4d4d8; padding: 0.5rem; text-align: left;">Exit Code</th>
+          <th style="border: 1px solid #d4d4d8; padding: 0.5rem; text-align: left;">Verdict</th>
+          <th style="border: 1px solid #d4d4d8; padding: 0.5rem; text-align: left;">Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="border: 1px solid #d4d4d8; padding: 0.5rem;"><code>0</code></td>
+          <td style="border: 1px solid #d4d4d8; padding: 0.5rem;"><code>PASS</code> / <code>PASS_WITH_EVIDENCE</code></td>
+          <td style="border: 1px solid #d4d4d8; padding: 0.5rem;">Scan completed with no blocking findings.</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #d4d4d8; padding: 0.5rem;"><code>1</code></td>
+          <td style="border: 1px solid #d4d4d8; padding: 0.5rem;"><code>BLOCK</code></td>
+          <td style="border: 1px solid #d4d4d8; padding: 0.5rem;">Blocking security or supply-chain finding detected.</td>
+        </tr>
+        <tr>
+          <td style="border: 1px solid #d4d4d8; padding: 0.5rem;"><code>2</code></td>
+          <td style="border: 1px solid #d4d4d8; padding: 0.5rem;"><code>ERROR</code> / <code>INCOMPLETE</code></td>
+          <td style="border: 1px solid #d4d4d8; padding: 0.5rem;">Target missing, empty, unreadable, or scan hit resource bounds.</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

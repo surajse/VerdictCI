@@ -7,15 +7,21 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: COMPLETE (`v1.0.0` ledger finished — Phase 0 through Phase 10)
-- **Next Task ID**: `DONE`
-- **Target Branch**: `feat/p10-v1-launch`
-- **Active MCPs Required**: None
+- **Current Phase**: Phase 14 — First MRR (`feat/p14-mrr`)
+- **Next Task ID**: `CHECKPOINTS-C1-C5` (Human operator approval & release)
+- **Status**: `BLOCKED` (awaiting human Checkpoints C1–C5)
+- **Target Branch**: `feat/p14-mrr`
+- **Active MCPs Required**: `none`
+- **Last Completed**: `P14-T4` — Release readiness summary (`docs/RELEASE_READINESS.md`) — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-All Phase 0 -> Phase 10 tasks (P0-T1 through P10-T2) are complete and verified.
-Next optional steps: open a PR merging feat/p10-v1-launch into main, wire live secrets in CI/Cloudflare/Neon/Dodo, and tag v1.0.0 to trigger .github/workflows/release.yml.
+All autonomous code tasks through Phase 14 (P14-T4) are complete and LOCAL-VERIFIED on branch `feat/p14-mrr`.
+Do not start new unrequested features. Review `docs/RELEASE_READINESS.md` and proceed with human Checkpoints C1–C5:
+- C1: Merge `feat/p14-mrr` -> `main` on GitHub
+- C2: npm org `verdictci` + `NPM_TOKEN` + tag `v1.0.0`
+- C3/C5: Neon DB, Cloudflare R2/Hyperdrive, deploy, and `VERDICTCI_SIGNING_PRIVATE_KEY`
+- C4: Dodo Payments KYC + live mode (`docs/DODO_LIVE_CHECKLIST.md`)
 ```
 
 ---
@@ -80,3 +86,8 @@ Next optional steps: open a PR merging feat/p10-v1-launch into main, wire live s
 *Active MCPs: `github`, `cloudflare`, `dodopayments`, `gsc`*
 - [x] **P10-T1**: Add `.github/workflows/release.yml` for SLSA Level 3 `--provenance` npm publishing of `@verdictci/cli` and `@verdictci/mcp`. *(Branch: `feat/p10-v1-launch`, Commit: `6cbcdaf`)*
 - [x] **P10-T2**: Scaffold `ee/` commercial boundary (`ee/README.md`, `ee/docker-compose.enterprise.yml`) under `ee/LICENSE.enterprise`. *(Branch: `feat/p10-v1-launch`, Commit: `e86ad2a`)*
+
+### Phase 11 — Real CLI, MCP Server & Action Hardening (`v2.0.0`)
+*Active MCPs: `context7`, `github`*
+- [x] **P11-T1**: Recursive directory scan in `@verdictci/scanner` & `@verdictci/cli`, publishable `tsup` ESM `dist/` builds, and E2E invariant test (`tests/invariants/cli-directory-scan.test.ts`). *(Branch: `feat/p11-real-cli-mcp-action`, Commit: `da232ff`)*
+- [x] **P11-T2**: Buildable `@verdictci/mcp` `dist/`, real `action.yml` verdict (no hardcoded PASS), and Tailwind v4 + `tw-animate-css` in `apps/web` for green `pnpm build` (4/4). *(Branch: `feat/p11-real-cli-mcp-action`, Commit: `31cd698`)*

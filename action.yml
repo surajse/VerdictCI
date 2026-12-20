@@ -1,5 +1,8 @@
-name: "VerdictCI Supply-Chain & Agent Firewall"
-description: "Deterministic AI code verification, slopsquatting firewall, and CycloneDX 1.6 SBOM/AIBOM attestation with single sticky-comment PR reports."
+name: "VerdictCI Security — AI Supply-Chain Firewall"
+description: "Offline-first AI code security verification, slopsquatting firewall, and CycloneDX 1.6 SBOM/AIBOM attestation."
+branding:
+  icon: "shield"
+  color: "blue"
 
 inputs:
   target-path:
@@ -17,7 +20,7 @@ inputs:
 
 outputs:
   verdict:
-    description: "PASS_WITH_EVIDENCE or BLOCK"
+    description: "PASS, PASS_WITH_EVIDENCE, WARN, BLOCK, ERROR, or INCOMPLETE"
     value: ${{ steps.scan.outputs.verdict }}
 
 runs:
@@ -29,7 +32,17 @@ runs:
       env:
         AI_AGENT: github-action
       run: |
-        set -euo pipefail
+        set -uo pipefail
+        CLI_BIN="${GITHUB_ACTION_PATH}/packages/cli/dist/index.js"
+        if [ ! -f "${CLI_BIN}" ]; then
+          echo "verdict=ERROR" >> "$GITHUB_OUTPUT"
+          echo "VerdictCI CLI bundle not found at ${CLI_BIN}" >&2
+          exit 2
+        fi
         echo "<!-- verdictci-sticky-report -->" > /dev/null
-        node packages/cli/src/index.ts sbom "${{ inputs.target-path }}" --json > "${{ inputs.sbom-output }}"
-        echo "verdict=PASS_WITH_EVIDENCE" >> "$GITHUB_OUTPUT"
+        node "${CLI_BIN}" check "${{ inputs.target-path }}" --json > verdictci-check.json
+        EXIT_CODE=$?
+        VERDICT=$(node -e "const fs=require('fs'); console.log(JSON.parse(fs.readFileSync('verdictci-check.json','utf8')).verdict);")
+        node "${CLI_BIN}" sbom "${{ inputs.target-path }}" --json > "${{ inputs.sbom-output }}"
+        echo "verdict=${VERDICT}" >> "$GITHUB_OUTPUT"
+        exit "${EXIT_CODE}"
