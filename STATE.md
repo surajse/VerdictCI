@@ -7,20 +7,19 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 12 — v1.0.0 Launch (`feat/p12-launch`)
-- **Next Task ID**: `P12-T8` (Landing polish, SEO `robots.txt` / `sitemap.xml` & launch assets freeze)
+- **Current Phase**: Phase 13 — v1.1 Activation (`feat/p13-activation` — **OPEN A FRESH CHAT**)
+- **Next Task ID**: `P13-T1` (Production dashboard UI per `07_UIUX_WIREFRAMES_DESIGN_SYSTEM.md`)
 - **Status**: `NOT STARTED`
-- **Target Branch**: `feat/p12-launch`
-- **Active MCPs Required**: None (`playwright` optional)
-- **Last Completed**: `P12-T7` — GitHub Action Marketplace metadata & `docs/MARKETPLACE.md` — **`LOCAL-VERIFIED`**
+- **Target Branch**: `feat/p13-activation`
+- **Active MCPs Required**: `stitch`, `shadcn`, `playwright` (enable phase-gated MCPs as needed)
+- **Last Completed**: `P12-T8` — `robots.txt`, `sitemap.xml`, `docs/LAUNCH_ASSETS.md` freeze — **`LOCAL-VERIFIED`** (Phase 12 COMPLETE)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P12-T8 (final Phase 12 task):
-1) Add `apps/site/public/robots.txt` (allowing crawlers, disallowing `/app` and `/api`, linking `https://verdictci.com/sitemap.xml` and `llms.txt`).
-2) Add `apps/site/public/sitemap.xml` listing `/`, `/pricing`, and the 3 `/compare/*` pages.
-3) Create `docs/LAUNCH_ASSETS.md` freezing the v1.0.0 launch assets list (CLI, MCP, Action, site, docs, deployment guide).
-4) Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P12-T8)`, update STATE.md announcing the Phase 12 -> Phase 13 fresh-chat boundary, emit TASK REPORT, and pause for `continue`.
+Read @AGENTS.md @STATE.md @GUARDRAILS.md @docs/BUILD_PLAN_v2.md.
+Create branch feat/p13-activation from feat/p12-launch (or main after merge).
+Execute Task P13-T1: Implement the production dashboard layout (left rail, Risk Inbox, finding drawer with Copy Agent Fix Prompt, dark obsidian theme tokens from DESIGN.md).
+All 5 gates must pass before marking [x]. Commit feat(P13-T1), update STATE.md with P13-T2 prompt, emit TASK REPORT, and pause for continue.
 ```
 
 ---
