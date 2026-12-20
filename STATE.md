@@ -8,16 +8,16 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 13 — v1.1 Activation (`feat/p13-activation`)
-- **Next Task ID**: `P13-T5` (Dodo test-mode billing E2E)
+- **Next Task ID**: `P13-T6` (Demo video script & shotlist verification)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p13-activation`
-- **Active MCPs Required**: `dodopayments` (optional)
-- **Last Completed**: `P13-T4` — Watchtower ENISA 24h alert formatter & threshold filter (`apps/worker/src/watchtower-alerts.ts`) + invariant tests (`tests/invariants/watchtower-alerts.test.ts`) — **`LOCAL-VERIFIED`**
+- **Active MCPs Required**: `playwright` (optional)
+- **Last Completed**: `P13-T5` — Dodo test-mode entitlement matrix (`packages/billing/src/entitlements.ts`) + invariant tests (`tests/invariants/billing-entitlements.test.ts`) — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P13-T5: Add a Dodo test-mode checkout entitlement matrix helper in `packages/billing/src/entitlements.ts` (FREE / STARTER $29 / PRO $149 / ENTERPRISE $1,499) and invariant tests in `tests/invariants/billing-entitlements.test.ts`.
-Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P13-T5)`, update STATE.md with P13-T6 prompt, emit TASK REPORT, and pause for "continue".
+Task P13-T6: Verify and update `video/storyboard.json` + `video/README.md` with exact CLI/dashboard demo commands for the 75-second Proof-Before-Merge walkthrough, and add an invariant test `tests/invariants/video-storyboard.test.ts` validating total duration <= 75s and required scenes.
+Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P13-T6)`, update STATE.md with P13-T7 prompt, emit TASK REPORT, and pause for "continue".
 ```
 
 ---
