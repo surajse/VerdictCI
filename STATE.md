@@ -8,16 +8,16 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 14 — First MRR (`feat/p14-mrr`)
-- **Next Task ID**: `P14-T3` (Launch kit: Show HN, Product Hunt, Reddit & X drafts)
+- **Next Task ID**: `P14-T4` (Final release-readiness summary & Phase 14 closeout)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p14-mrr`
 - **Active MCPs Required**: `none`
-- **Last Completed**: `P14-T2` — Developer onboarding playbook (`docs/ONBOARDING_PLAYBOOK.md`) — **`LOCAL-VERIFIED`**
+- **Last Completed**: `P14-T3` — Evidence-backed launch kit (`docs/LAUNCH_KIT.md`) — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P14-T3: Create `docs/LAUNCH_KIT.md` with honest, evidence-backed launch drafts for Show HN, Product Hunt, Reddit (`r/netsec`, `r/typescript`), and X/Twitter using only verified capabilities (no fabricated customers or benchmarks).
-Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P14-T3)`, update STATE.md with P14-T4 prompt, emit TASK REPORT, and pause for "continue".
+Task P14-T4: Create `docs/RELEASE_READINESS.md` summarizing exact verified gates, remaining human checkpoints (C1-C5), and known limitations (manifest-derived SBOM scope, local-verified vs deployed status).
+Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P14-T4)`, update STATE.md to mark the autonomous build complete pending Checkpoints C1-C5, emit TASK REPORT, and pause.
 ```
 
 ---
