@@ -7,19 +7,19 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 13 — v1.1 Activation (`feat/p13-activation` — **OPEN A FRESH CHAT**)
-- **Next Task ID**: `P13-T1` (Production dashboard UI per `07_UIUX_WIREFRAMES_DESIGN_SYSTEM.md`)
+- **Current Phase**: Phase 13 — v1.1 Activation (`feat/p13-activation`)
+- **Next Task ID**: `P13-T2` (Wire receipts end-to-end: public `/v/[id]` API route + R2 key helper)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p13-activation`
-- **Active MCPs Required**: `stitch`, `shadcn`, `playwright` (enable phase-gated MCPs as needed)
-- **Last Completed**: `P12-T8` — `robots.txt`, `sitemap.xml`, `docs/LAUNCH_ASSETS.md` freeze — **`LOCAL-VERIFIED`** (Phase 12 COMPLETE)
+- **Active MCPs Required**: `context7`, `cloudflare` (optional)
+- **Last Completed**: `P13-T1` — Production dashboard `AppShell`, `FindingDrawer`, dark obsidian theme, Risk Inbox — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Read @AGENTS.md @STATE.md @GUARDRAILS.md @docs/BUILD_PLAN_v2.md.
-Create branch feat/p13-activation from feat/p12-launch (or main after merge).
-Execute Task P13-T1: Implement the production dashboard layout (left rail, Risk Inbox, finding drawer with Copy Agent Fix Prompt, dark obsidian theme tokens from DESIGN.md).
-All 5 gates must pass before marking [x]. Commit feat(P13-T1), update STATE.md with P13-T2 prompt, emit TASK REPORT, and pause for continue.
+Task P13-T2: Wire public receipt lookup end-to-end.
+1) Add `GET /api/v1/public/receipts/:id` in `apps/api/src/index.ts` accepting an injectable `receiptLookup` that returns only `isPublicReceipt: true` receipts (otherwise 404 JSON).
+2) Add invariant tests in `tests/invariants/public-receipts.test.ts` verifying private receipts return 404 and public receipts return 200 with envelope metadata.
+3) Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P13-T2)`, update STATE.md with P13-T3 prompt, emit TASK REPORT, and pause for "continue".
 ```
 
 ---
