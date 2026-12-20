@@ -8,16 +8,16 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 13 — v1.1 Activation (`feat/p13-activation`)
-- **Next Task ID**: `P13-T6` (Demo video script & shotlist verification)
+- **Next Task ID**: `P13-T7` (Docs site quickstart & free tools index)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p13-activation`
-- **Active MCPs Required**: `playwright` (optional)
-- **Last Completed**: `P13-T5` — Dodo test-mode entitlement matrix (`packages/billing/src/entitlements.ts`) + invariant tests (`tests/invariants/billing-entitlements.test.ts`) — **`LOCAL-VERIFIED`**
+- **Active MCPs Required**: `context7` (optional)
+- **Last Completed**: `P13-T6` — Updated `video/README.md` with reproducible demo commands + `tests/invariants/video-storyboard.test.ts` — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P13-T6: Verify and update `video/storyboard.json` + `video/README.md` with exact CLI/dashboard demo commands for the 75-second Proof-Before-Merge walkthrough, and add an invariant test `tests/invariants/video-storyboard.test.ts` validating total duration <= 75s and required scenes.
-Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P13-T6)`, update STATE.md with P13-T7 prompt, emit TASK REPORT, and pause for "continue".
+Task P13-T7: Add a static Astro quickstart docs page (`apps/site/src/pages/docs.astro`) covering CLI install, GitHub Action usage, MCP server setup, and verdict exit codes, and run all 5 gates (biome, typecheck, test, build, license:check).
+Commit `feat(P13-T7)`, update STATE.md to advance to Phase 14 (fresh chat boundary), emit TASK REPORT, and pause for "continue".
 ```
 
 ---
