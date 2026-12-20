@@ -7,15 +7,19 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: COMPLETE (`v1.0.0` ledger finished — Phase 0 through Phase 10)
-- **Next Task ID**: `DONE`
-- **Target Branch**: `feat/p10-v1-launch`
-- **Active MCPs Required**: None
+- **Current Phase**: Phase 13 — v1.1 Activation (`feat/p13-activation` — **OPEN A FRESH CHAT**)
+- **Next Task ID**: `P13-T1` (Production dashboard UI per `07_UIUX_WIREFRAMES_DESIGN_SYSTEM.md`)
+- **Status**: `NOT STARTED`
+- **Target Branch**: `feat/p13-activation`
+- **Active MCPs Required**: `stitch`, `shadcn`, `playwright` (enable phase-gated MCPs as needed)
+- **Last Completed**: `P12-T8` — `robots.txt`, `sitemap.xml`, `docs/LAUNCH_ASSETS.md` freeze — **`LOCAL-VERIFIED`** (Phase 12 COMPLETE)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-All Phase 0 -> Phase 10 tasks (P0-T1 through P10-T2) are complete and verified.
-Next optional steps: open a PR merging feat/p10-v1-launch into main, wire live secrets in CI/Cloudflare/Neon/Dodo, and tag v1.0.0 to trigger .github/workflows/release.yml.
+Read @AGENTS.md @STATE.md @GUARDRAILS.md @docs/BUILD_PLAN_v2.md.
+Create branch feat/p13-activation from feat/p12-launch (or main after merge).
+Execute Task P13-T1: Implement the production dashboard layout (left rail, Risk Inbox, finding drawer with Copy Agent Fix Prompt, dark obsidian theme tokens from DESIGN.md).
+All 5 gates must pass before marking [x]. Commit feat(P13-T1), update STATE.md with P13-T2 prompt, emit TASK REPORT, and pause for continue.
 ```
 
 ---
@@ -80,3 +84,8 @@ Next optional steps: open a PR merging feat/p10-v1-launch into main, wire live s
 *Active MCPs: `github`, `cloudflare`, `dodopayments`, `gsc`*
 - [x] **P10-T1**: Add `.github/workflows/release.yml` for SLSA Level 3 `--provenance` npm publishing of `@verdictci/cli` and `@verdictci/mcp`. *(Branch: `feat/p10-v1-launch`, Commit: `6cbcdaf`)*
 - [x] **P10-T2**: Scaffold `ee/` commercial boundary (`ee/README.md`, `ee/docker-compose.enterprise.yml`) under `ee/LICENSE.enterprise`. *(Branch: `feat/p10-v1-launch`, Commit: `e86ad2a`)*
+
+### Phase 11 — Real CLI, MCP Server & Action Hardening (`v2.0.0`)
+*Active MCPs: `context7`, `github`*
+- [x] **P11-T1**: Recursive directory scan in `@verdictci/scanner` & `@verdictci/cli`, publishable `tsup` ESM `dist/` builds, and E2E invariant test (`tests/invariants/cli-directory-scan.test.ts`). *(Branch: `feat/p11-real-cli-mcp-action`, Commit: `da232ff`)*
+- [x] **P11-T2**: Buildable `@verdictci/mcp` `dist/`, real `action.yml` verdict (no hardcoded PASS), and Tailwind v4 + `tw-animate-css` in `apps/web` for green `pnpm build` (4/4). *(Branch: `feat/p11-real-cli-mcp-action`, Commit: `31cd698`)*

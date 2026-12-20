@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /app
+Disallow: /api
+
+Sitemap: https://verdictci.com/sitemap.xml
+# Machine-readable docs: https://verdictci.com/llms.txt
