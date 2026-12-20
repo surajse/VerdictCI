@@ -1,10 +1,11 @@
-import { Hono } from "hono";
+import { type ExecutionContext, Hono } from "hono";
 import { type AuthEnv, getAuthConfigStatus } from "./auth.js";
+import { type DbEnvBindings, type DbReceiptRecord, createDbAdaptersFromEnv } from "./db-wiring.js";
 import { type ApiKeyLookup, type VerifiedApiKey, requireApiKey } from "./middleware/api-key.js";
 import { type ScanStore, validateIngestScanPayload } from "./routes/scans.js";
 
 export type AppEnv = {
-  Bindings: AuthEnv;
+  Bindings: AuthEnv & DbEnvBindings;
   Variables: {
     apiKey: VerifiedApiKey;
   };
@@ -19,15 +20,7 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
-export interface PublicReceiptRecord {
-  id: string;
-  verdict: string;
-  readinessScore: number;
-  rulesVersion: string;
-  isPublicReceipt: boolean;
-  dsseEnvelopeJson: unknown;
-}
-
+export type PublicReceiptRecord = DbReceiptRecord;
 export type ReceiptLookup = (id: string) => Promise<PublicReceiptRecord | null>;
 
 export function createApp(options?: {
@@ -122,4 +115,15 @@ export function createApp(options?: {
 }
 
 export const app = createApp();
-export default app;
+
+export function createWorkerApp() {
+  return {
+    fetch(request: Request, env?: AuthEnv & DbEnvBindings, ctx?: ExecutionContext) {
+      const adapters = createDbAdaptersFromEnv(env);
+      const boundApp = adapters ? createApp(adapters) : app;
+      return boundApp.fetch(request, env, ctx);
+    },
+  };
+}
+
+export default createWorkerApp();

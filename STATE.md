@@ -7,22 +7,25 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 14 — First MRR (`feat/p14-mrr`)
-- **Next Task ID**: `CHECKPOINTS-C1-C5` (Human operator approval & release)
-- **Status**: `BLOCKED` (awaiting human Checkpoints C1–C5)
-- **Target Branch**: `feat/p14-mrr`
-- **Active MCPs Required**: `none`
-- **Last Completed**: `P14-T4` — Release readiness summary (`docs/RELEASE_READINESS.md`) — **`LOCAL-VERIFIED`**
+- **Current Phase**: Phase 15 — SaaS Wiring (`feat/p15-saas-wiring`)
+- **Next Task ID**: `P15-T2` (Real Better Auth + session-protected dashboard API endpoints)
+- **Status**: `NOT STARTED`
+- **Target Branch**: `feat/p15-saas-wiring`
+- **Active MCPs Required**: `context7` (optional)
+- **Last Completed**: `P15-T1` — Wired Neon/Hyperdrive Drizzle DB (`apiKeyLookup`, `scanStore`, `receiptLookup`) into `apps/api/src/index.ts` default Worker export + `tests/invariants/api-db-wiring.test.ts` — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-All autonomous code tasks through Phase 14 (P14-T4) are complete and LOCAL-VERIFIED on branch `feat/p14-mrr`.
-Do not start new unrequested features. Review `docs/RELEASE_READINESS.md` and proceed with human Checkpoints C1–C5:
-- C1: Merge `feat/p14-mrr` -> `main` on GitHub
-- C2: npm org `verdictci` + `NPM_TOKEN` + tag `v1.0.0`
-- C3/C5: Neon DB, Cloudflare R2/Hyperdrive, deploy, and `VERDICTCI_SIGNING_PRIVATE_KEY`
-- C4: Dodo Payments KYC + live mode (`docs/DODO_LIVE_CHECKLIST.md`)
+Task P15-T2: Replace `apps/api/src/auth.ts` stub with real Better Auth config (Drizzle + Postgres + GitHub OAuth), mount `/api/auth/*`, and add session-protected dashboard API endpoints (`GET /api/v1/repos`, `GET /api/v1/scans`, `GET /api/v1/billing`) in `apps/api/src/index.ts` with integration tests.
+Run all 5 gates (biome, build, typecheck, license:check, test), commit `feat(P15-T2)`, update STATE.md with P15-T3 prompt, emit TASK REPORT, and pause for "continue".
 ```
+
+### Phase 15 Queue (`feat/p15-saas-wiring`)
+- [x] **P15-T1**: Wire Neon/Hyperdrive Drizzle DB (`apiKeyLookup`, `scanStore`, `receiptLookup`) into `apps/api/src/index.ts` default Worker export + integration tests.
+- [ ] **P15-T2**: Replace `apps/api/src/auth.ts` stub with real Better Auth (Drizzle + Postgres + GitHub OAuth), mount `/api/auth/*`, and add session-protected dashboard API endpoints (`GET /api/v1/repos`, `GET /api/v1/scans`, `GET /api/v1/billing`).
+- [ ] **P15-T3**: Mount `POST /api/v1/webhooks/dodo` (constant-time HMAC-SHA256 + DB idempotency + 7-day `past_due` grace) and `POST /api/v1/webhooks/github` in `apps/api/src/index.ts` + webhook tests.
+- [ ] **P15-T4**: Wire `apps/web` (`/app`, `/app/repos/[id]`, `/app/billing`, `/v/[id]`) to fetch real data from `apps/api` via `NEXT_PUBLIC_API_URL` with auth guards, loading/error/empty states.
+- [ ] **P15-T5**: Bump root & publishable package versions (`@verdictci/scanner`, `@verdictci/cli`, `@verdictci/mcp`) to `1.0.0`, sync `STATE.md`, run full + tarball gate, and prepare C1–C5 checklist.
 
 ---
 
