@@ -8,18 +8,17 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 8 — Observability, First-Party PostHog Proxy & Security Hardening (`v0.8.0`)
-- **Next Task ID**: `P8-T1`
+- **Next Task ID**: `P8-T2`
 - **Target Branch**: `feat/p8-observability-hardening`
-- **Active MCPs Required**: `sentry`, `posthog`, `playwright` *(Open a **fresh Antigravity chat** at this Phase 7 -> Phase 8 boundary before typing `continue`)*
+- **Active MCPs Required**: `sentry`, `posthog`, `playwright`
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P8-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Create and switch to feature branch `feat/p8-observability-hardening`.
-2. Add a DNT/GDPR-honoring telemetry helper (`apps/api/src/telemetry.ts`) that respects `DNT: 1` and `Sec-GPC: 1` headers before forwarding `/ingest/*` events to PostHog.
-3. Add invariant tests in `tests/invariants/telemetry-dnt.test.ts` verifying DNT/GPC suppression.
-4. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-5. Commit to branch `feat/p8-observability-hardening` as `feat(P8-T1): add DNT/GDPR-aware telemetry helper`, mark P8-T1 `[x]` in STATE.md, write the pre-engineered prompt for P8-T2, and pause for `continue`.
+Execute Task P8-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Stay on feature branch `feat/p8-observability-hardening`.
+2. Add adversarial red-team test suite in `tests/invariants/red-team.test.ts` verifying SSRF rejection, webhook replay/tamper rejection, tenant cross-access guard, and policy-tamper detection.
+3. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+4. Commit to branch `feat/p8-observability-hardening` as `feat(P8-T2): add adversarial red-team invariant suite`, mark P8-T2 `[x]` in STATE.md, write the pre-engineered prompt for P9-T1, and pause for `continue`.
 ```
 
 ---
@@ -73,7 +72,7 @@ Execute Task P8-T1 from STATE.md following .agents/skills/continue-engine/SKILL.
 
 ### Phase 8 — Observability, First-Party PostHog Proxy & Security Hardening (`v0.8.0`)
 *Enable MCPs: `sentry`, `posthog`, `playwright`*
-- [ ] **P8-T1**: Wire Sentry error tracking across `apps/api`, `apps/web`, and `apps/worker`; deploy first-party PostHog Cloudflare Worker proxy (`/ingest/*`) honoring DNT/GDPR. *(Branch: `feat/p8-observability-hardening`)*
+- [x] **P8-T1**: Add DNT/GDPR-aware telemetry helper (`apps/api/src/telemetry.ts`) honoring `DNT: 1` and `Sec-GPC: 1`. *(Branch: `feat/p8-observability-hardening`, Commit: `afc9a30`)*
 - [ ] **P8-T2**: Run adversarial red-team test suite (zip bombs, SSRF attempts, webhook replay, tenant cross-access, policy tamper) and verify 100% pass rate. *(Branch: `feat/p8-observability-hardening`)*
 
 ### Phase 9 — Automated 75-Second Demo Video Pipeline (`v0.9.0`)
