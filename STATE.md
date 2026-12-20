@@ -7,21 +7,20 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: P1 — Trustworthy Local Scanner (Founder Blueprint)
-- **Next Task ID**: `P1-T1` (Resource-bounded traversal, max file size, max depth & symlink guard)
+- **Current Phase**: P10 — Public Marketing Site Workspace (Founder Blueprint)
+- **Next Task ID**: `P1-T2` (Make `apps/site` a real Astro workspace — **GAP-08**)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/b1-fail-closed-verdicts`
-- **Active MCPs Required**: None
-- **Last Completed**: `P0-T2` — Restore full official Apache-2.0 root `LICENSE` — **`LOCAL-VERIFIED`** (`d9eab46`: Biome 95 files / 0 errors, License 0, Vitest 24/24 files, 59/59 tests)
+- **Active MCPs Required**: None (`context7` optional)
+- **Last Completed**: `P1-T1` — Resource-bounded traversal, max file size, max depth & symlink guard — **`LOCAL-VERIFIED`** (`3989ada`: Biome 96/0, Build 5/5, Typecheck 8/8, License 0, Vitest 25/25 files, 61/61 tests)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P1-T1 from STATE.md:
+Execute Task P1-T2 (GAP-08) from STATE.md:
 1. Stay on branch `feat/b1-fail-closed-verdicts`.
-2. Add explicit resource limits (`maxFiles`, `maxFileBytes`, `maxDepth`) and symlink-skip guard (`entry.isSymbolicLink()`) to `scanDirectory()` in `packages/scanner/src/dir-scan.ts`, returning `verdict: "INCOMPLETE"` with a clear `error` / truncated reason when limits are exceeded.
-3. Add invariant tests in `tests/invariants/scanner-bounds.test.ts` verifying oversized files and `maxFiles` limits are enforced safely.
-4. Run `pnpm biome check .`, `pnpm build`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-5. Commit on the feature branch, update STATE.md (status: LOCAL-VERIFIED), and pause for `continue`.
+2. Add `apps/site/package.json` and `apps/site/astro.config.mjs` so `apps/site` is a real Turborepo workspace that builds cleanly under `pnpm build`.
+3. Run `pnpm install`, `pnpm biome check .`, `pnpm build`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+4. Commit on the feature branch, update STATE.md (status: LOCAL-VERIFIED), and pause for `continue`.
 ```
 
 ---
