@@ -1,0 +1,14 @@
+services:
+  verdictci-ee-worker:
+    build:
+      context: ../apps/worker
+      dockerfile: Dockerfile
+    container_name: verdictci-ee-worker
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NODE_ENV: production
+      VERDICTCI_EDITION: enterprise
+      RETENTION_DAYS: "3650"
