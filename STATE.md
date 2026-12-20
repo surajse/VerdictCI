@@ -7,21 +7,22 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 5 — Evidence & Packaging (v2.0 Blueprint Alignment)
-- **Next Task ID**: `B1-T3` (fixes **GAP-03**)
+- **Current Phase**: Phase 5 — Genuine MCP Server (v2.0 Blueprint Alignment)
+- **Next Task ID**: `B1-T4` (fixes **GAP-04**)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/b1-fail-closed-verdicts`
-- **Active MCPs Required**: None
-- **Last Completed**: `B1-T2` (GAP-02) — **`LOCAL-VERIFIED`** (`439b6e4`: Biome 0, Typecheck 8/8, Build 4/4, License 0, Vitest 22/22 files, 57/57 tests)
+- **Active MCPs Required**: None (`context7` optional)
+- **Last Completed**: `B1-T3` (GAP-03) — **`LOCAL-VERIFIED`** (`348fcdc`: Biome 0, Build 4/4, Typecheck 8/8, License 0, Tarballs 3/3, Vitest 22/22 files, 57/57 tests)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task B1-T3 (GAP-03) from STATE.md and docs/BUILD-PLAN.md:
+Execute Task B1-T4 (GAP-04) from STATE.md and docs/BUILD-PLAN.md:
 1. Stay on feature branch `feat/b1-fail-closed-verdicts`.
-2. Update `.github/workflows/release.yml` to publish `@verdictci/scanner` before `@verdictci/cli` and `@verdictci/mcp`.
-3. Add a clean-consumer verification script `scripts/verify-tarballs.mjs` that runs `pnpm pack` on `@verdictci/scanner`, `@verdictci/cli`, and `@verdictci/mcp` into a temp directory and verifies the tarballs are created and contain `dist/index.js` + `dist/index.d.ts` + `LICENSE`.
-4. Run `pnpm biome check .`, `pnpm typecheck`, `pnpm build`, `pnpm license:check`, `node scripts/verify-tarballs.mjs`, and `AI_AGENT=antigravity pnpm test`.
-5. Commit on the feature branch, update STATE.md (status: LOCAL-VERIFIED), write the next single bounded task prompt (`B1-T4` / GAP-04: official MCP SDK stdio server), and pause for `continue`.
+2. Install `@modelcontextprotocol/sdk` and `zod` in `packages/mcp-server` and implement a real stdio MCP server (`packages/mcp-server/src/server.ts`) registering `verify_package`, `scan_diff`, and `generate_sbom` with validated schemas.
+3. Add a `bin` entry pointing to `./dist/server.js` and build via `tsup`.
+4. Add an integration test verifying the MCP server module exports and registers tools cleanly.
+5. Run `pnpm biome check .`, `pnpm build`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+6. Commit on the feature branch, update STATE.md (status: LOCAL-VERIFIED), write the next single bounded task prompt (`B1-T5` / GAP-06: compiled worker + real healthcheck), and pause for `continue`.
 ```
 
 ---
