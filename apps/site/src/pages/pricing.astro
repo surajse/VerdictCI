@@ -1,0 +1,23 @@
+---
+const tiers = [
+  { name: "Community", price: "$0/mo", quota: "500 scans/cycle" },
+  { name: "Pro", price: "$29/mo", quota: "5,000 scans/cycle" },
+  { name: "Team", price: "$149/mo", quota: "50,000 scans/cycle" },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pricing — VerdictCI</title>
+  </head>
+  <body>
+    <main style="max-width: 48rem; margin: 4rem auto; font-family: system-ui, sans-serif; padding: 0 1.5rem;">
+      <h1>Pricing</h1>
+      <ul>
+        {tiers.map((t) => <li><strong>{t.name}</strong>: {t.price} ({t.quota})</li>)}
+      </ul>
+    </main>
+  </body>
+</html>

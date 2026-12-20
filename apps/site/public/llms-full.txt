@@ -1,0 +1,15 @@
+# VerdictCI — Full Technical & Product Reference
+
+VerdictCI protects software teams shipping code with AI coding agents (Antigravity, Claude Code, Cursor, Codex).
+
+## Key Capabilities
+1. **Slopsquatting Firewall**: Parses `package.json`, `requirements.txt`, and `pyproject.toml`; checks npm/PyPI existence and Levenshtein typosquatting against a hardcoded domain allowlist.
+2. **Deterministic Static Rules**: Detects `VCI-ASI01` prompt-injection, `VCI-SEC01` leaked credentials (redacted), `VCI-SSRF01`, and `POLICY_TAMPER_DETECTED`.
+3. **Cryptographic Attestation**: Generates CycloneDX 1.6 SBOM/AIBOMs and Ed25519-signed receipts over RFC 8785 canonical JSON.
+4. **EU CRA Watchtower**: Matches `purl` components against actively exploited KEV advisories and builds Article 14 24-hour ENISA early-warning payloads plus OpenVEX v0.2.0 documents.
+
+## Pricing
+- Community: $0/mo (500 scans/cycle)
+- Pro: $29/mo (5,000 scans/cycle, $0.01/extra scan)
+- Team: $149/mo (50,000 scans/cycle, $0.008/extra scan)
+- Billing powered by Dodo Payments (20-year subscription period).

@@ -1,0 +1,7 @@
+# VerdictCI
+
+> Apache 2.0 open-source AI Code Verification, Agent Supply-Chain Firewall, and EU CRA / CycloneDX 1.6 AIBOM Attestation Control Plane.
+
+- Website: https://verdictci.com
+- Pricing: https://verdictci.com/pricing
+- Core Capabilities: Slopsquatting firewall, OWASP Agentic Top 10 static rules, CycloneDX 1.6 SBOM/AIBOM, Ed25519 receipts, 24h ENISA Watchtower.
