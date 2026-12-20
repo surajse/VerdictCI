@@ -17,7 +17,7 @@ inputs:
 
 outputs:
   verdict:
-    description: "PASS_WITH_EVIDENCE or BLOCK"
+    description: "PASS, PASS_WITH_EVIDENCE, WARN, BLOCK, ERROR, or INCOMPLETE"
     value: ${{ steps.scan.outputs.verdict }}
 
 runs:
@@ -30,10 +30,16 @@ runs:
         AI_AGENT: github-action
       run: |
         set -uo pipefail
+        CLI_BIN="${GITHUB_ACTION_PATH}/packages/cli/dist/index.js"
+        if [ ! -f "${CLI_BIN}" ]; then
+          echo "verdict=ERROR" >> "$GITHUB_OUTPUT"
+          echo "VerdictCI CLI bundle not found at ${CLI_BIN}" >&2
+          exit 2
+        fi
         echo "<!-- verdictci-sticky-report -->" > /dev/null
-        node packages/cli/dist/index.js check "${{ inputs.target-path }}" --json > verdictci-check.json
+        node "${CLI_BIN}" check "${{ inputs.target-path }}" --json > verdictci-check.json
         EXIT_CODE=$?
         VERDICT=$(node -e "const fs=require('fs'); console.log(JSON.parse(fs.readFileSync('verdictci-check.json','utf8')).verdict);")
-        node packages/cli/dist/index.js sbom "${{ inputs.target-path }}" --json > "${{ inputs.sbom-output }}"
+        node "${CLI_BIN}" sbom "${{ inputs.target-path }}" --json > "${{ inputs.sbom-output }}"
         echo "verdict=${VERDICT}" >> "$GITHUB_OUTPUT"
         exit "${EXIT_CODE}"
