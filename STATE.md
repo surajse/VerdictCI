@@ -7,17 +7,17 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 13 — v1.1 Activation (`feat/p13-activation`)
-- **Next Task ID**: `P13-T7` (Docs site quickstart & free tools index)
+- **Current Phase**: Phase 14 — First MRR (open fresh chat for `feat/p14-mrr`)
+- **Next Task ID**: `P14-T1` (Dodo live-mode checklist & self-checkout readiness — Checkpoint C4)
 - **Status**: `NOT STARTED`
-- **Target Branch**: `feat/p13-activation`
-- **Active MCPs Required**: `context7` (optional)
-- **Last Completed**: `P13-T6` — Updated `video/README.md` with reproducible demo commands + `tests/invariants/video-storyboard.test.ts` — **`LOCAL-VERIFIED`**
+- **Target Branch**: `feat/p14-mrr`
+- **Active MCPs Required**: `dodopayments` (optional)
+- **Last Completed**: `P13-T7` — Static Astro quickstart docs page (`apps/site/src/pages/docs.astro`) — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P13-T7: Add a static Astro quickstart docs page (`apps/site/src/pages/docs.astro`) covering CLI install, GitHub Action usage, MCP server setup, and verdict exit codes, and run all 5 gates (biome, typecheck, test, build, license:check).
-Commit `feat(P13-T7)`, update STATE.md to advance to Phase 14 (fresh chat boundary), emit TASK REPORT, and pause for "continue".
+Task P14-T1: Create `docs/DODO_LIVE_CHECKLIST.md` detailing the exact Checkpoint C4 steps for flipping Dodo Payments from `test_mode` to `live_mode` (KYC, webhook endpoint, secret rotation, and first $29 self-checkout test) without modifying live credentials.
+Create/switch to branch `feat/p14-mrr`, run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P14-T1)`, update STATE.md with P14-T2 prompt, emit TASK REPORT, and pause for "continue".
 ```
 
 ---
