@@ -8,16 +8,20 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 14 — First MRR (`feat/p14-mrr`)
-- **Next Task ID**: `P14-T4` (Final release-readiness summary & Phase 14 closeout)
-- **Status**: `NOT STARTED`
+- **Next Task ID**: `CHECKPOINTS-C1-C5` (Human operator approval & release)
+- **Status**: `BLOCKED` (awaiting human Checkpoints C1–C5)
 - **Target Branch**: `feat/p14-mrr`
 - **Active MCPs Required**: `none`
-- **Last Completed**: `P14-T3` — Evidence-backed launch kit (`docs/LAUNCH_KIT.md`) — **`LOCAL-VERIFIED`**
+- **Last Completed**: `P14-T4` — Release readiness summary (`docs/RELEASE_READINESS.md`) — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P14-T4: Create `docs/RELEASE_READINESS.md` summarizing exact verified gates, remaining human checkpoints (C1-C5), and known limitations (manifest-derived SBOM scope, local-verified vs deployed status).
-Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P14-T4)`, update STATE.md to mark the autonomous build complete pending Checkpoints C1-C5, emit TASK REPORT, and pause.
+All autonomous code tasks through Phase 14 (P14-T4) are complete and LOCAL-VERIFIED on branch `feat/p14-mrr`.
+Do not start new unrequested features. Review `docs/RELEASE_READINESS.md` and proceed with human Checkpoints C1–C5:
+- C1: Merge `feat/p14-mrr` -> `main` on GitHub
+- C2: npm org `verdictci` + `NPM_TOKEN` + tag `v1.0.0`
+- C3/C5: Neon DB, Cloudflare R2/Hyperdrive, deploy, and `VERDICTCI_SIGNING_PRIVATE_KEY`
+- C4: Dodo Payments KYC + live mode (`docs/DODO_LIVE_CHECKLIST.md`)
 ```
 
 ---
