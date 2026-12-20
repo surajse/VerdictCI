@@ -7,21 +7,21 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 4 — GitHub Integration (v2.0 Blueprint Alignment)
-- **Next Task ID**: `B1-T2` (fixes **GAP-02**)
+- **Current Phase**: Phase 5 — Evidence & Packaging (v2.0 Blueprint Alignment)
+- **Next Task ID**: `B1-T3` (fixes **GAP-03**)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/b1-fail-closed-verdicts`
 - **Active MCPs Required**: None
-- **Last Completed**: `B1-T1` (GAP-01) — **`LOCAL-VERIFIED`** (`67942a6`: Biome 0, Build 4/4, Typecheck 8/8, License 0, Vitest 21/21 files, 55/55 tests)
+- **Last Completed**: `B1-T2` (GAP-02) — **`LOCAL-VERIFIED`** (`439b6e4`: Biome 0, Typecheck 8/8, Build 4/4, License 0, Vitest 22/22 files, 57/57 tests)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task B1-T2 (GAP-02) from STATE.md and docs/BUILD-PLAN.md:
-1. Stay on feature branch `feat/b1-fail-closed-verdicts` (or branch `feat/b1-portable-action`).
-2. Update `action.yml` to resolve the VerdictCI CLI via `${GITHUB_ACTION_PATH}/packages/cli/dist/index.js` instead of assuming the consumer workspace contains `packages/cli`.
-3. Add a test in `tests/invariants/github-action.test.ts` (or a new `tests/invariants/action-portable.test.ts`) verifying `GITHUB_ACTION_PATH` usage and external-consumer execution.
-4. Run `pnpm biome check .`, `pnpm typecheck`, `pnpm build`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-5. Commit on the feature branch, update STATE.md (status: LOCAL-VERIFIED), write the next single bounded task prompt (`B1-T3` / GAP-03: tarball clean-consumer test), and pause for `continue`.
+Execute Task B1-T3 (GAP-03) from STATE.md and docs/BUILD-PLAN.md:
+1. Stay on feature branch `feat/b1-fail-closed-verdicts`.
+2. Update `.github/workflows/release.yml` to publish `@verdictci/scanner` before `@verdictci/cli` and `@verdictci/mcp`.
+3. Add a clean-consumer verification script `scripts/verify-tarballs.mjs` that runs `pnpm pack` on `@verdictci/scanner`, `@verdictci/cli`, and `@verdictci/mcp` into a temp directory and verifies the tarballs are created and contain `dist/index.js` + `dist/index.d.ts` + `LICENSE`.
+4. Run `pnpm biome check .`, `pnpm typecheck`, `pnpm build`, `pnpm license:check`, `node scripts/verify-tarballs.mjs`, and `AI_AGENT=antigravity pnpm test`.
+5. Commit on the feature branch, update STATE.md (status: LOCAL-VERIFIED), write the next single bounded task prompt (`B1-T4` / GAP-04: official MCP SDK stdio server), and pause for `continue`.
 ```
 
 ---
