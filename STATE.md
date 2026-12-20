@@ -7,17 +7,21 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 0 — Release Alignment & PR Review (v2.0 Blueprint Alignment)
-- **Next Task ID**: `B1-PUSH` (fixes **GAP-09** pending owner approval)
-- **Status**: `READY-FOR-PR`
+- **Current Phase**: P1 — Trustworthy Local Scanner (Founder Blueprint)
+- **Next Task ID**: `P1-T1` (Resource-bounded traversal, max file size, max depth & symlink guard)
+- **Status**: `NOT STARTED`
 - **Target Branch**: `feat/b1-fail-closed-verdicts`
 - **Active MCPs Required**: None
-- **Last Completed**: `B1-T6` (GAP-07) — **`LOCAL-VERIFIED`** (`57d5426`: Biome 0, Build 5/5, Typecheck 8/8, License 0, Vitest 24/24 files, 59/59 tests)
+- **Last Completed**: `P0-T2` — Restore full official Apache-2.0 root `LICENSE` — **`LOCAL-VERIFIED`** (`d9eab46`: Biome 95 files / 0 errors, License 0, Vitest 24/24 files, 59/59 tests)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-All critical & high-priority local hardening tasks (GAP-01, GAP-02, GAP-03, GAP-04, GAP-06, GAP-07) are LOCAL-VERIFIED on branch `feat/b1-fail-closed-verdicts`!
-Push `feat/b1-fail-closed-verdicts` to origin so GitHub Actions can verify it, then ask for owner approval before merging PRs or changing the default branch.
+Execute Task P1-T1 from STATE.md:
+1. Stay on branch `feat/b1-fail-closed-verdicts`.
+2. Add explicit resource limits (`maxFiles`, `maxFileBytes`, `maxDepth`) and symlink-skip guard (`entry.isSymbolicLink()`) to `scanDirectory()` in `packages/scanner/src/dir-scan.ts`, returning `verdict: "INCOMPLETE"` with a clear `error` / truncated reason when limits are exceeded.
+3. Add invariant tests in `tests/invariants/scanner-bounds.test.ts` verifying oversized files and `maxFiles` limits are enforced safely.
+4. Run `pnpm biome check .`, `pnpm build`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+5. Commit on the feature branch, update STATE.md (status: LOCAL-VERIFIED), and pause for `continue`.
 ```
 
 ---
