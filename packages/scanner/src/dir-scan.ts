@@ -51,15 +51,33 @@ function isScannableFile(fileName: string): boolean {
   return SCANNABLE_EXTENSIONS.has(path.extname(fileName).toLowerCase());
 }
 
+export interface ScanOptions {
+  maxFiles?: number;
+  maxFileBytes?: number;
+  maxDepth?: number;
+}
+
+export const DEFAULT_SCAN_OPTIONS: Required<ScanOptions> = {
+  maxFiles: 2000,
+  maxFileBytes: 1024 * 1024, // 1 MiB
+  maxDepth: 20,
+};
+
 export interface DirectoryScanResult {
   filesScanned: number;
   findings: Finding[];
   criticalCount: number;
   verdict: ScanVerdict;
   error?: string;
+  truncated?: boolean;
 }
 
-export function scanDirectory(targetDir: string): DirectoryScanResult {
+export function scanDirectory(targetDir: string, options: ScanOptions = {}): DirectoryScanResult {
+  const limits: Required<ScanOptions> = {
+    maxFiles: options.maxFiles ?? DEFAULT_SCAN_OPTIONS.maxFiles,
+    maxFileBytes: options.maxFileBytes ?? DEFAULT_SCAN_OPTIONS.maxFileBytes,
+    maxDepth: options.maxDepth ?? DEFAULT_SCAN_OPTIONS.maxDepth,
+  };
   const rootDir = path.resolve(targetDir);
   if (!fs.existsSync(rootDir)) {
     return {
@@ -73,26 +91,45 @@ export function scanDirectory(targetDir: string): DirectoryScanResult {
 
   const findings: Finding[] = [];
   let filesScanned = 0;
+  let truncatedReason: string | undefined;
 
   try {
     const gitignorePatterns = loadGitignorePatterns(rootDir);
 
-    function walk(currentDir: string) {
+    function walk(currentDir: string, depth: number) {
+      if (truncatedReason) return;
+      if (depth > limits.maxDepth) {
+        truncatedReason = `Exceeded maxDepth (${limits.maxDepth}).`;
+        return;
+      }
       const entries = fs.readdirSync(currentDir, { withFileTypes: true });
       for (const entry of entries) {
+        if (truncatedReason) return;
+        if (entry.isSymbolicLink()) continue;
         const fullPath = path.join(currentDir, entry.name);
         const relPosix = path.relative(rootDir, fullPath).replace(/\\/g, "/");
 
         if (entry.isDirectory()) {
           if (DEFAULT_SKIP_DIRS.has(entry.name)) continue;
           if (isIgnored(relPosix, entry.name, gitignorePatterns)) continue;
-          walk(fullPath);
+          walk(fullPath, depth + 1);
           continue;
         }
 
         if (!entry.isFile()) continue;
         if (isIgnored(relPosix, entry.name, gitignorePatterns)) continue;
         if (!isScannableFile(entry.name)) continue;
+
+        if (filesScanned >= limits.maxFiles) {
+          truncatedReason = `Exceeded maxFiles (${limits.maxFiles}).`;
+          return;
+        }
+
+        const stat = fs.statSync(fullPath);
+        if (stat.size > limits.maxFileBytes) {
+          truncatedReason = `Skipped oversized file '${relPosix}' (${stat.size} > ${limits.maxFileBytes} bytes).`;
+          continue;
+        }
 
         const content = fs.readFileSync(fullPath, "utf8");
         filesScanned += 1;
@@ -128,7 +165,7 @@ export function scanDirectory(targetDir: string): DirectoryScanResult {
       }
     }
 
-    walk(rootDir);
+    walk(rootDir, 0);
   } catch (err) {
     return {
       filesScanned,
@@ -143,7 +180,7 @@ export function scanDirectory(targetDir: string): DirectoryScanResult {
   const highCount = findings.filter((f) => f.severity === "HIGH").length;
 
   let verdict: ScanVerdict = "PASS";
-  if (filesScanned === 0) {
+  if (filesScanned === 0 || truncatedReason) {
     verdict = "INCOMPLETE";
   } else if (criticalCount > 0) {
     verdict = "BLOCK";
@@ -156,5 +193,6 @@ export function scanDirectory(targetDir: string): DirectoryScanResult {
     findings,
     criticalCount,
     verdict,
+    ...(truncatedReason ? { truncated: true, error: truncatedReason } : {}),
   };
 }
