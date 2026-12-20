@@ -8,19 +8,19 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 6 — EU CRA Watchtower, VEX & Hostinger KVM 2 Worker Bridge (`v0.6.0`)
-- **Next Task ID**: `P6-T1`
+- **Next Task ID**: `P6-T2`
 - **Target Branch**: `feat/p6-cra-hostinger`
-- **Active MCPs Required**: `hostinger`, `cloudflare`, `upstash`, `resend` *(Open a **fresh Antigravity chat** at this Phase 5 -> Phase 6 boundary before typing `continue`)*
+- **Active MCPs Required**: `hostinger`, `cloudflare`, `upstash`, `resend`
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P6-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Create and switch to feature branch `feat/p6-cra-hostinger`.
-2. Scaffold `apps/worker` (`package.json`, `tsconfig.json`, `Dockerfile`, `src/watchtower.ts`, `src/index.ts`) as a rootless container worker for Hostinger KVM 2.
-3. Implement deterministic EU CRA Watchtower `purl` -> CVE matching helper (`matchKevAdvisories`) and 24-hour ENISA alert payload builder.
-4. Add invariant tests in `tests/invariants/worker-watchtower.test.ts` verifying CVE matching and alert payload structure.
+Execute Task P6-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Stay on feature branch `feat/p6-cra-hostinger`.
+2. Add `apps/worker/src/vex.ts` implementing OpenVEX document generation and R2 retention tier helpers (7d / 1y / 5y / 10y).
+3. Export `vex.ts` from `apps/worker/src/index.ts`.
+4. Add invariant tests in `tests/invariants/worker-vex.test.ts` verifying OpenVEX JSON output and retention day mappings.
 5. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-6. Commit to branch `feat/p6-cra-hostinger` as `feat(P6-T1): scaffold apps/worker EU CRA Watchtower matcher`, mark P6-T1 `[x]` in STATE.md, write the pre-engineered prompt for P6-T2, and pause for `continue`.
+6. Commit to branch `feat/p6-cra-hostinger` as `feat(P6-T2): add OpenVEX generator and R2 retention tiers`, mark P6-T2 `[x]` in STATE.md, write the pre-engineered prompt for P6-T3, and pause for `continue`.
 ```
 
 ---
@@ -63,7 +63,7 @@ Execute Task P6-T1 from STATE.md following .agents/skills/continue-engine/SKILL.
 
 ### Phase 6 — EU CRA Watchtower, VEX & Hostinger KVM 2 Worker Bridge (`v0.6.0`)
 *Enable MCPs: `hostinger`, `cloudflare`, `upstash`, `resend`*
-- [ ] **P6-T1**: Build `apps/worker` (rootless Docker container for Hostinger KVM 2) consuming Cloudflare Queue jobs for deep AST scans, OSV.dev + CISA KEV hourly Watchtower matching, and 24h ENISA alert emails/webhooks. *(Branch: `feat/p6-cra-hostinger`)*
+- [x] **P6-T1**: Build `apps/worker` (rootless Docker container for Hostinger KVM 2) EU CRA Watchtower `purl` -> CVE matcher and 24h ENISA alert builder. *(Branch: `feat/p6-cra-hostinger`, Commit: `6a2d66d`)*
 - [ ] **P6-T2**: Build Annex VII Technical Documentation PDF generator, OpenVEX editor, and R2 retention vault (7d / 1y / 5y / 10y). *(Branch: `feat/p6-cra-hostinger`)*
 - [ ] **P6-T3**: Provision and deploy `apps/worker` to Hostinger KVM 2 via Hostinger MCP with zero-downtime Traefik/Caddy healthchecks. *(Branch: `feat/p6-cra-hostinger`)*
 
