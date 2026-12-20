@@ -4,6 +4,13 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run all verification checks without publishing to npm"
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -37,11 +44,16 @@ jobs:
           AI_AGENT: github-release
         run: |
           pnpm biome check .
+          pnpm build
           pnpm typecheck
           pnpm license:check
           pnpm test
 
+      - name: Verify publishable tarballs
+        run: node scripts/verify-tarballs.mjs
+
       - name: Publish @verdictci/scanner, @verdictci/cli & @verdictci/mcp with SLSA provenance
+        if: github.event_name == 'push' || inputs.dry_run != true
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |

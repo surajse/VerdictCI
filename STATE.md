@@ -8,19 +8,19 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 12 — v1.0.0 Launch (`feat/p12-launch`)
-- **Next Task ID**: `P12-T2` (Branch protection + release hygiene)
+- **Next Task ID**: `P12-T3` (Neon live database + Ed25519 signing keys)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p12-launch`
-- **Active MCPs Required**: `context7`, `github`
-- **Last Completed**: `P12-T1` — Post-merge verification, `.gitignore` cleanup & product `README.md` — **`LOCAL-VERIFIED`** (Biome 101/0, Typecheck 8/8, Tests 26/26 [63/63], Build 6/6, License 0)
+- **Active MCPs Required**: `context7`, `neon` (optional until live migration checkpoint)
+- **Last Completed**: `P12-T2` — Branch protection hygiene, `release.yml` `dry_run` + tarball check, and `CHANGELOG.md` — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P12-T2:
-1) Verify .github/workflows/ci.yml triggers for main (already includes feat/**) and document branch protection requirement (verify job, "up to date" ON).
-2) Add a workflow_dispatch dry_run flag to .github/workflows/release.yml so it can be tested without publishing.
-3) Create CHANGELOG.md summarizing v1.0.0 (P0→P11 + B1/GAP-05 hardening).
-4) Run all 5 gates (biome, typecheck, test, build, license:check), commit feat(P12-T2), update STATE.md with P12-T3 prompt, emit TASK REPORT, and pause for "continue".
+Task P12-T3: Wire the live database & signing key tooling (Checkpoint C5 for real private key).
+1) Add `packages/db/scripts/migrate.mjs` (`drizzle-kit push` wrapper reading `DATABASE_URL`, refusing to run if URL contains `localhost` unless `FORCE=1`).
+2) Document `VERDICTCI_SIGNING_KEY_ID=vci-2026-01` and exact local Ed25519 keygen commands (DO NOT commit any private key) in `docs/DEPLOYMENT.md` or `.env.example`.
+3) Add invariant test `tests/invariants/receipt-roundtrip.test.ts`: Ed25519 receipt sign -> verify roundtrip using an ephemeral test keypair.
+4) Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P12-T3)`, update STATE.md with P12-T4 prompt, emit TASK REPORT, and pause for "continue".
 ```
 
 ---
