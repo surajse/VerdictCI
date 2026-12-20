@@ -12,20 +12,29 @@ if (!apiBase || !siteBase) {
 }
 
 const checks = [
-  { name: "API health", url: `${apiBase}/api/v1/health` },
-  { name: "Site homepage", url: `${siteBase}/` },
-  { name: "Site llms.txt", url: `${siteBase}/llms.txt` },
+  { name: "API health", url: `${apiBase}/api/v1/health`, contentType: "application/json" },
+  {
+    name: "API badge SVG",
+    url: `${apiBase}/api/v1/public/badge/verdictci.svg`,
+    contentType: "image/svg+xml",
+  },
+  { name: "Site homepage", url: `${siteBase}/`, contentType: "text/html" },
+  { name: "Site llms.txt", url: `${siteBase}/llms.txt`, contentType: "text/plain" },
 ];
 
 let failed = false;
 for (const check of checks) {
   try {
     const res = await fetch(check.url, { method: "GET" });
+    const ct = res.headers.get("content-type") ?? "";
     if (res.status !== 200) {
       process.stderr.write(`FAIL ${check.name}: ${check.url} -> HTTP ${res.status}\n`);
       failed = true;
+    } else if (!ct.toLowerCase().includes(check.contentType)) {
+      process.stderr.write(`FAIL ${check.name}: ${check.url} -> unexpected content-type '${ct}'\n`);
+      failed = true;
     } else {
-      process.stdout.write(`PASS ${check.name}: ${check.url} -> HTTP 200\n`);
+      process.stdout.write(`PASS ${check.name}: ${check.url} -> HTTP 200 (${ct})\n`);
     }
   } catch (err) {
     process.stderr.write(

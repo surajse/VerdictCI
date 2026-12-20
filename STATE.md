@@ -8,18 +8,19 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 12 — v1.0.0 Launch (`feat/p12-launch`)
-- **Next Task ID**: `P12-T5` (Secrets completeness invariant + extended smoke checks)
+- **Next Task ID**: `P12-T6` (npm publish readiness + v1.0.0 release notes — **Checkpoint C2**)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p12-launch`
-- **Active MCPs Required**: None
-- **Last Completed**: `P12-T4` — Cloudflare deploy prep (`deploy:api`, `deploy:site`, `wrangler.toml`, `scripts/smoke.mjs`) — **`LOCAL-VERIFIED`**
+- **Active MCPs Required**: `context7`, `github`
+- **Last Completed**: `P12-T5` — Extended smoke checks + placeholder-env invariant test — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P12-T5:
-1) Extend `scripts/smoke.mjs` to also check badge SVG endpoint (`image/svg+xml`) and confirm homepage responds 200.
-2) Add `tests/invariants/smoke-config.test.ts` validating that no placeholder values (`dodo_test_replace_me`, `REPLACE_WITH_`) are allowed in production env validation helper.
-3) Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P12-T5)`, update STATE.md with P12-T6 prompt, emit TASK REPORT, and pause for "continue".
+Task P12-T6 (Checkpoint C2 — do NOT publish or push tags without owner approval):
+1) Verify package.json names/versions/exports/bin for `@verdictci/scanner`, `@verdictci/cli`, and `@verdictci/mcp`.
+2) Run `node scripts/verify-tarballs.mjs` to confirm all 3 publishable tarballs contain `dist/index.js`, `dist/index.d.ts`, and `LICENSE`.
+3) Confirm `.github/workflows/release.yml` runs `pnpm build`, `pnpm typecheck`, `pnpm test`, `pnpm license:check`, `scripts/verify-tarballs.mjs`, and `publish --provenance`.
+4) Run all 5 gates, commit `feat(P12-T6)`, update STATE.md with P12-T7 prompt, emit TASK REPORT with Checkpoint C2 operator instructions (npm org, 2FA, NPM_TOKEN, git tag v1.0.0), and pause for "continue".
 ```
 
 ---
