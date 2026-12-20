@@ -7,15 +7,16 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: COMPLETE (`v1.0.0` ledger finished — Phase 0 through Phase 10)
-- **Next Task ID**: `DONE`
-- **Target Branch**: `feat/p10-v1-launch`
+- **Current Phase**: P0 — Push & CI Verification (Founder Blueprint Integration)
+- **Next Task ID**: `P1-PUSH` (Push `feat/b1-fail-closed-verdicts` for GitHub Actions CI)
+- **Status**: `READY-FOR-PUSH`
+- **Target Branch**: `feat/b1-fail-closed-verdicts`
 - **Active MCPs Required**: None
+- **Last Completed**: `P1-T2` (GAP-08) — Real Astro `@verdictci/site` workspace — **`LOCAL-VERIFIED`** (`67e043c`: Biome 98/0, Build 6/6, Typecheck 8/8, License 0, Vitest 25/25 files, 61/61 tests)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-All Phase 0 -> Phase 10 tasks (P0-T1 through P10-T2) are complete and verified.
-Next optional steps: open a PR merging feat/p10-v1-launch into main, wire live secrets in CI/Cloudflare/Neon/Dodo, and tag v1.0.0 to trigger .github/workflows/release.yml.
+Push `feat/b1-fail-closed-verdicts` (containing P0-T2 Apache-2.0 LICENSE, P1-T1 scanner bounds, and P1-T2 Astro @verdictci/site workspace) to origin so GitHub Actions CI verifies all 6 builds, 8 typechecks, Biome, license check, and 25 test files (61 tests). Do not merge PRs or change default branch without owner approval.
 ```
 
 ---
@@ -80,3 +81,8 @@ Next optional steps: open a PR merging feat/p10-v1-launch into main, wire live s
 *Active MCPs: `github`, `cloudflare`, `dodopayments`, `gsc`*
 - [x] **P10-T1**: Add `.github/workflows/release.yml` for SLSA Level 3 `--provenance` npm publishing of `@verdictci/cli` and `@verdictci/mcp`. *(Branch: `feat/p10-v1-launch`, Commit: `6cbcdaf`)*
 - [x] **P10-T2**: Scaffold `ee/` commercial boundary (`ee/README.md`, `ee/docker-compose.enterprise.yml`) under `ee/LICENSE.enterprise`. *(Branch: `feat/p10-v1-launch`, Commit: `e86ad2a`)*
+
+### Phase 11 — Real CLI, MCP Server & Action Hardening (`v2.0.0`)
+*Active MCPs: `context7`, `github`*
+- [x] **P11-T1**: Recursive directory scan in `@verdictci/scanner` & `@verdictci/cli`, publishable `tsup` ESM `dist/` builds, and E2E invariant test (`tests/invariants/cli-directory-scan.test.ts`). *(Branch: `feat/p11-real-cli-mcp-action`, Commit: `da232ff`)*
+- [x] **P11-T2**: Buildable `@verdictci/mcp` `dist/`, real `action.yml` verdict (no hardcoded PASS), and Tailwind v4 + `tw-animate-css` in `apps/web` for green `pnpm build` (4/4). *(Branch: `feat/p11-real-cli-mcp-action`, Commit: `31cd698`)*
