@@ -7,15 +7,21 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 11 COMPLETE (`v2.0.0` Real CLI, MCP, Action & Full Monorepo Build Green)
-- **Next Task ID**: `DONE`
-- **Target Branch**: `feat/p11-real-cli-mcp-action`
+- **Current Phase**: Phase 4 — GitHub Integration (v2.0 Blueprint Alignment)
+- **Next Task ID**: `B1-T2` (fixes **GAP-02**)
+- **Status**: `NOT STARTED`
+- **Target Branch**: `feat/b1-fail-closed-verdicts`
 - **Active MCPs Required**: None
+- **Last Completed**: `B1-T1` (GAP-01) — **`LOCAL-VERIFIED`** (`67942a6`: Biome 0, Build 4/4, Typecheck 8/8, License 0, Vitest 21/21 files, 55/55 tests)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Phase 11 (P11-T1, P11-T2) is complete with full monorepo pnpm build (4/4), typecheck (8/8), license:check, and Vitest (20 files, 53/53 tests) passing.
-Push feat/p11-real-cli-mcp-action to GitHub and open a PR into main.
+Execute Task B1-T2 (GAP-02) from STATE.md and docs/BUILD-PLAN.md:
+1. Stay on feature branch `feat/b1-fail-closed-verdicts` (or branch `feat/b1-portable-action`).
+2. Update `action.yml` to resolve the VerdictCI CLI via `${GITHUB_ACTION_PATH}/packages/cli/dist/index.js` instead of assuming the consumer workspace contains `packages/cli`.
+3. Add a test in `tests/invariants/github-action.test.ts` (or a new `tests/invariants/action-portable.test.ts`) verifying `GITHUB_ACTION_PATH` usage and external-consumer execution.
+4. Run `pnpm biome check .`, `pnpm typecheck`, `pnpm build`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+5. Commit on the feature branch, update STATE.md (status: LOCAL-VERIFIED), write the next single bounded task prompt (`B1-T3` / GAP-03: tarball clean-consumer test), and pause for `continue`.
 ```
 
 ---
