@@ -1,6 +1,6 @@
 {
   "name": "verdictci",
-  "version": "0.1.0-alpha",
+  "version": "1.0.0",
   "private": true,
   "license": "Apache-2.0",
   "packageManager": "pnpm@10.12.1",
@@ -10,7 +10,9 @@
     "test": "vitest run",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "license:check": "node scripts/license-check.mjs"
+    "license:check": "node scripts/license-check.mjs",
+    "deploy:api": "wrangler deploy --config apps/api/wrangler.toml",
+    "deploy:site": "pnpm --filter @verdictci/site build && wrangler pages deploy apps/site/dist --project-name verdictci-site"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.4",

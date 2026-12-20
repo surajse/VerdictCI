@@ -21,6 +21,64 @@ export function assertTenantOrgId(organizationId: string): string {
   return trimmed;
 }
 
+export async function findApiKeyByHash(db: Database, keyHash: string) {
+  const rows = await db.select().from(apiKeys).where(eq(apiKeys.keyHash, keyHash)).limit(1);
+  return rows[0] ?? null;
+}
+
+export interface InsertScanRunInput {
+  id: string;
+  organizationId: string;
+  repositoryId: string;
+  commitSha: string;
+  verdict: string;
+  readinessScore: number;
+  criticalCount: number;
+  highCount: number;
+  mediumCount: number;
+  rulesVersion: string;
+  durationMs: number;
+}
+
+export async function insertScanRun(db: Database, input: InsertScanRunInput) {
+  const orgId = assertTenantOrgId(input.organizationId);
+  const rows = await db
+    .insert(scanRuns)
+    .values({
+      id: input.id,
+      organizationId: orgId,
+      repositoryId: input.repositoryId,
+      commitSha: input.commitSha,
+      verdict: input.verdict,
+      readinessScore: input.readinessScore,
+      criticalCount: input.criticalCount,
+      highCount: input.highCount,
+      mediumCount: input.mediumCount,
+      rulesVersion: input.rulesVersion,
+      durationMs: input.durationMs,
+    })
+    .returning({ id: scanRuns.id });
+  return rows[0] ?? { id: input.id };
+}
+
+export async function findPublicReceiptById(db: Database, id: string) {
+  const trimmed = id.trim();
+  if (!trimmed) return null;
+  const rows = await db
+    .select({
+      id: scanRuns.id,
+      verdict: scanRuns.verdict,
+      readinessScore: scanRuns.readinessScore,
+      rulesVersion: scanRuns.rulesVersion,
+      isPublicReceipt: scanRuns.isPublicReceipt,
+      dsseEnvelopeJson: scanRuns.dsseEnvelopeJson,
+    })
+    .from(scanRuns)
+    .where(and(eq(scanRuns.id, trimmed), eq(scanRuns.isPublicReceipt, true)))
+    .limit(1);
+  return rows[0] ?? null;
+}
+
 export function createTenantRepo(db: Database, organizationId: string) {
   const orgId = assertTenantOrgId(organizationId);
 

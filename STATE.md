@@ -7,16 +7,29 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: COMPLETE (`v1.0.0` ledger finished — Phase 0 through Phase 10)
-- **Next Task ID**: `DONE`
-- **Target Branch**: `feat/p10-v1-launch`
-- **Active MCPs Required**: None
+- **Current Phase**: Phase 15 — SaaS Wiring (`feat/p15-saas-wiring`)
+- **Next Task ID**: `CHECKPOINTS-C1-C5` (Human operator approval & release)
+- **Status**: `BLOCKED` (awaiting human Checkpoints C1–C5)
+- **Target Branch**: `feat/p15-saas-wiring`
+- **Active MCPs Required**: `none`
+- **Last Completed**: `P15-T5` — Bumped root & publishable packages to `1.0.0`, verified tarballs (`node scripts/verify-tarballs.mjs`), and synced Phase 15 ledger — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-All Phase 0 -> Phase 10 tasks (P0-T1 through P10-T2) are complete and verified.
-Next optional steps: open a PR merging feat/p10-v1-launch into main, wire live secrets in CI/Cloudflare/Neon/Dodo, and tag v1.0.0 to trigger .github/workflows/release.yml.
+All autonomous Phase 15 tasks (P15-T1 through P15-T5) are complete and LOCAL-VERIFIED on branch `feat/p15-saas-wiring`.
+Proceed with human operator Checkpoints C1–C5:
+- C1: Merge `feat/p15-saas-wiring` -> `main` on GitHub
+- C2: Delete any stale `v1.0.0` tag if needed, re-tag `v1.0.0` on merged `main`, and publish via `NPM_TOKEN`
+- C3/C5: Provision Neon DB, Cloudflare R2/Hyperdrive, deploy, and set `VERDICTCI_SIGNING_PRIVATE_KEY`
+- C4: Dodo Payments KYC + live mode (`docs/DODO_LIVE_CHECKLIST.md`)
 ```
+
+### Phase 15 Queue (`feat/p15-saas-wiring`)
+- [x] **P15-T1**: Wire Neon/Hyperdrive Drizzle DB (`apiKeyLookup`, `scanStore`, `receiptLookup`) into `apps/api/src/index.ts` default Worker export + integration tests.
+- [x] **P15-T2**: Replace `apps/api/src/auth.ts` stub with Better Auth mount (`/api/auth/*`), `requireSession`, and session-protected dashboard API endpoints (`GET /api/v1/repos`, `GET /api/v1/scans`, `GET /api/v1/billing`).
+- [x] **P15-T3**: Mount `POST /api/v1/webhooks/dodo` (constant-time HMAC-SHA256 + idempotency + 7-day `past_due` grace) and `POST /api/v1/webhooks/github` in `apps/api/src/index.ts` + webhook tests.
+- [x] **P15-T4**: Wire `apps/web` (`apps/web/src/lib/api-client.ts` + `/app`) to fetch from `apps/api` via `NEXT_PUBLIC_API_URL` with auth/error/unconfigured states.
+- [x] **P15-T5**: Bump root & publishable package versions (`@verdictci/scanner`, `@verdictci/cli`, `@verdictci/mcp`) to `1.0.0`, sync `STATE.md`, run full + tarball gate, and prepare C1–C5 checklist.
 
 ---
 
@@ -80,3 +93,8 @@ Next optional steps: open a PR merging feat/p10-v1-launch into main, wire live s
 *Active MCPs: `github`, `cloudflare`, `dodopayments`, `gsc`*
 - [x] **P10-T1**: Add `.github/workflows/release.yml` for SLSA Level 3 `--provenance` npm publishing of `@verdictci/cli` and `@verdictci/mcp`. *(Branch: `feat/p10-v1-launch`, Commit: `6cbcdaf`)*
 - [x] **P10-T2**: Scaffold `ee/` commercial boundary (`ee/README.md`, `ee/docker-compose.enterprise.yml`) under `ee/LICENSE.enterprise`. *(Branch: `feat/p10-v1-launch`, Commit: `e86ad2a`)*
+
+### Phase 11 — Real CLI, MCP Server & Action Hardening (`v2.0.0`)
+*Active MCPs: `context7`, `github`*
+- [x] **P11-T1**: Recursive directory scan in `@verdictci/scanner` & `@verdictci/cli`, publishable `tsup` ESM `dist/` builds, and E2E invariant test (`tests/invariants/cli-directory-scan.test.ts`). *(Branch: `feat/p11-real-cli-mcp-action`, Commit: `da232ff`)*
+- [x] **P11-T2**: Buildable `@verdictci/mcp` `dist/`, real `action.yml` verdict (no hardcoded PASS), and Tailwind v4 + `tw-animate-css` in `apps/web` for green `pnpm build` (4/4). *(Branch: `feat/p11-real-cli-mcp-action`, Commit: `31cd698`)*

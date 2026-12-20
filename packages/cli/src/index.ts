@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import fs from "node:fs";
-import { runCheck, runSbom, runVerify } from "./commands.js";
+import { runCheckPath, runSbom, runVerify } from "./commands.js";
 
 const args = process.argv.slice(2);
 const command = args[0] ?? "help";
@@ -15,17 +15,16 @@ function output(data: unknown, text: string) {
 }
 
 if (command === "check") {
-  const target = args.find((a, i) => i > 0 && !a.startsWith("-"));
-  const files =
-    target && fs.existsSync(target) && fs.statSync(target).isFile()
-      ? [{ filePath: target, content: fs.readFileSync(target, "utf8") }]
-      : [];
-  const result = runCheck(files);
+  const target = args.find((a, i) => i > 0 && !a.startsWith("-")) ?? process.cwd();
+  const result = runCheckPath(target);
   output(
     result,
-    `VerdictCI check: ${result.verdict} (${result.findings.length} findings, ${result.criticalCount} critical)`,
+    `VerdictCI check: ${result.verdict} (${result.filesScanned ?? 0} files, ${result.findings.length} findings, ${result.criticalCount} critical)${result.error ? ` — ${result.error}` : ""}`,
   );
-  process.exit(result.criticalCount > 0 ? 1 : 0);
+  if (result.verdict === "ERROR" || result.verdict === "INCOMPLETE") {
+    process.exit(2);
+  }
+  process.exit(result.verdict === "BLOCK" ? 1 : 0);
 }
 
 if (command === "sbom") {
@@ -56,6 +55,6 @@ if (command === "verify") {
 }
 
 output(
-  { commands: ["check [file]", "sbom [dir]", "verify <receipt.json> <public.pem>"] },
+  { commands: ["check [path]", "sbom [dir]", "verify <receipt.json> <public.pem>"] },
   "Usage: verdictci <check|sbom|verify> [--json]",
 );

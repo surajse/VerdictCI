@@ -5,13 +5,19 @@
   "type": "module",
   "license": "Apache-2.0",
   "exports": {
-    ".": "./src/index.ts",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
     "./watchtower": "./src/watchtower.ts"
   },
   "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "start": "node dist/index.js",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "tsup": "^8.4.0",
     "typescript": "^5.8.0"
   }
 }
