@@ -73,6 +73,9 @@ importers:
 
   apps/worker:
     devDependencies:
+      tsup:
+        specifier: ^8.4.0
+        version: 8.5.1(jiti@2.7.0)(postcss@8.5.35)(tsx@4.23.16)(typescript@5.9.3)
       typescript:
         specifier: ^5.8.0
         version: 5.9.3
