@@ -14,6 +14,12 @@ import {
   createDbAdaptersFromEnv,
 } from "./db-wiring.js";
 import { type ApiKeyLookup, type VerifiedApiKey, requireApiKey } from "./middleware/api-key.js";
+import {
+  type DodoWebhookEvent,
+  parseDodoWebhookEvent,
+  verifyDodoWebhookSignature,
+} from "./routes/dodo-webhook.js";
+import { parseGitHubWebhookEvent, verifyGitHubWebhookSignature } from "./routes/github-webhook.js";
 import { type ScanStore, validateIngestScanPayload } from "./routes/scans.js";
 
 export type AppEnv = {
@@ -43,8 +49,65 @@ export function createApp(options?: {
   dashboardStore?: DashboardStore;
   sessionLookup?: SessionLookup;
   authHandler?: AuthHandler;
+  dodoWebhookSecret?: string;
+  githubWebhookSecret?: string;
+  onDodoWebhook?: (event: DodoWebhookEvent) => Promise<{ duplicate: boolean }>;
 }) {
   const app = new Hono<AppEnv>();
+
+  app.post("/api/v1/webhooks/dodo", async (c) => {
+    const rawBody = await c.req.text();
+    const secret =
+      options?.dodoWebhookSecret ??
+      (c.env as Record<string, string | undefined> | undefined)?.DODO_WEBHOOK_SECRET ??
+      "";
+    const sig = c.req.header("webhook-signature") ?? c.req.header("x-dodo-signature");
+    const valid = await verifyDodoWebhookSignature(rawBody, sig, secret);
+    if (!valid) {
+      return c.json({ error: "UNAUTHORIZED", message: "Invalid webhook signature." }, 401);
+    }
+    const event = parseDodoWebhookEvent(rawBody, c.req.header("webhook-id"));
+    if (!event) {
+      return c.json({ error: "BAD_REQUEST", message: "Invalid Dodo webhook payload." }, 400);
+    }
+    const result = options?.onDodoWebhook
+      ? await options.onDodoWebhook(event)
+      : { duplicate: false };
+    return c.json({
+      ok: true,
+      eventId: event.eventId,
+      duplicate: result.duplicate,
+      status: event.status,
+      pastDueGraceEndsAt: event.pastDueGraceEndsAt,
+    });
+  });
+
+  app.post("/api/v1/webhooks/github", async (c) => {
+    const rawBody = await c.req.text();
+    const secret =
+      options?.githubWebhookSecret ??
+      (c.env as Record<string, string | undefined> | undefined)?.GITHUB_WEBHOOK_SECRET ??
+      "";
+    const sig = c.req.header("x-hub-signature-256");
+    const valid = await verifyGitHubWebhookSignature(rawBody, sig, secret);
+    if (!valid) {
+      return c.json({ error: "UNAUTHORIZED", message: "Invalid webhook signature." }, 401);
+    }
+    const event = parseGitHubWebhookEvent(
+      c.req.header("x-github-event"),
+      c.req.header("x-github-delivery"),
+      rawBody,
+    );
+    if (!event) {
+      return c.json({ error: "BAD_REQUEST", message: "Invalid GitHub webhook payload." }, 400);
+    }
+    return c.json({
+      ok: true,
+      event: event.event,
+      deliveryId: event.deliveryId,
+      repositoryFullName: event.repositoryFullName,
+    });
+  });
 
   app.all("/api/auth/*", async (c) => {
     if (!options?.authHandler) {
