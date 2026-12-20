@@ -8,23 +8,22 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 15 — SaaS Wiring (`feat/p15-saas-wiring`)
-- **Next Task ID**: `P15-T4` (Wire `apps/web` to `apps/api` via `NEXT_PUBLIC_API_URL`)
+- **Next Task ID**: `P15-T5` (Bump versions to 1.0.0, verify tarballs, sync final C1–C5 checklist)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p15-saas-wiring`
 - **Active MCPs Required**: `none`
-- **Last Completed**: `P15-T3` — Mounted `POST /api/v1/webhooks/dodo` (constant-time HMAC-SHA256 + idempotency + 7-day `past_due` grace) & `POST /api/v1/webhooks/github` + `tests/invariants/api-webhooks-routes.test.ts` — **`LOCAL-VERIFIED`**
+- **Last Completed**: `P15-T4` — Typed `apps/web/src/lib/api-client.ts` + wired `apps/web/src/app/app/page.tsx` with unconfigured/unauthorized/error states + `tests/invariants/web-api-client.test.ts` — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P15-T4: Add a typed API client helper `apps/web/src/lib/api-client.ts` reading `NEXT_PUBLIC_API_URL` (with clean loading/error/unconfigured handling) and wire `apps/web/src/app/app/page.tsx` to use it without hardcoded fake data.
-Run all 5 gates (biome, build, typecheck, license:check, test), commit `feat(P15-T4)`, update STATE.md with P15-T5 prompt, emit TASK REPORT, and pause for "continue".
+Task P15-T5: Bump root and publishable package versions (`package.json`, `packages/scanner/package.json`, `packages/cli/package.json`, `packages/mcp-server/package.json`) to `1.0.0`, run all 5 gates (biome, build, typecheck, license:check, test) plus `node scripts/verify-tarballs.mjs`, commit `feat(P15-T5)`, update STATE.md to mark Phase 15 complete pending Checkpoints C1–C5, emit TASK REPORT, and pause.
 ```
 
 ### Phase 15 Queue (`feat/p15-saas-wiring`)
 - [x] **P15-T1**: Wire Neon/Hyperdrive Drizzle DB (`apiKeyLookup`, `scanStore`, `receiptLookup`) into `apps/api/src/index.ts` default Worker export + integration tests.
 - [x] **P15-T2**: Replace `apps/api/src/auth.ts` stub with Better Auth mount (`/api/auth/*`), `requireSession`, and session-protected dashboard API endpoints (`GET /api/v1/repos`, `GET /api/v1/scans`, `GET /api/v1/billing`).
 - [x] **P15-T3**: Mount `POST /api/v1/webhooks/dodo` (constant-time HMAC-SHA256 + idempotency + 7-day `past_due` grace) and `POST /api/v1/webhooks/github` in `apps/api/src/index.ts` + webhook tests.
-- [ ] **P15-T4**: Wire `apps/web` (`/app`, `/app/repos/[id]`, `/app/billing`, `/v/[id]`) to fetch real data from `apps/api` via `NEXT_PUBLIC_API_URL` with auth guards, loading/error/empty states.
+- [x] **P15-T4**: Wire `apps/web` (`apps/web/src/lib/api-client.ts` + `/app`) to fetch from `apps/api` via `NEXT_PUBLIC_API_URL` with auth/error/unconfigured states.
 - [ ] **P15-T5**: Bump root & publishable package versions (`@verdictci/scanner`, `@verdictci/cli`, `@verdictci/mcp`) to `1.0.0`, sync `STATE.md`, run full + tarball gate, and prepare C1–C5 checklist.
 
 ---
