@@ -21,6 +21,6 @@
     }
   },
   "files": {
-    "ignore": ["node_modules", ".turbo", "dist", ".next", "coverage"]
+    "ignore": ["node_modules", ".turbo", "dist", ".next", ".astro", "coverage"]
   }
 }
