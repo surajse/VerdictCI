@@ -8,16 +8,16 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 13 — v1.1 Activation (`feat/p13-activation`)
-- **Next Task ID**: `P13-T3` (GitHub App webhook signature & manifest scaffold)
+- **Next Task ID**: `P13-T4` (Watchtower alert payload builder & cron schedule)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p13-activation`
-- **Active MCPs Required**: `github` (optional)
-- **Last Completed**: `P13-T2` — Public receipt lookup API (`GET /api/v1/public/receipts/:id`) + private-receipt 404 tests — **`LOCAL-VERIFIED`**
+- **Active MCPs Required**: `cloudflare` (optional)
+- **Last Completed**: `P13-T3` — GitHub App webhook verification helper (`apps/api/src/routes/github-webhook.ts`) + invariant tests (`tests/invariants/github-webhook.test.ts`) — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P13-T3: Add GitHub App webhook verification helper (`apps/api/src/routes/github-webhook.ts`) using constant-time HMAC-SHA256 (`x-hub-signature-256`) and add invariant tests in `tests/invariants/github-webhook.test.ts`.
-Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P13-T3)`, update STATE.md with P13-T4 prompt, emit TASK REPORT, and pause for "continue".
+Task P13-T4: Add Watchtower ENISA 24h alert formatter & threshold filter helper in `apps/worker/src/watchtower-alerts.ts` with invariant tests in `tests/invariants/watchtower-alerts.test.ts`.
+Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P13-T4)`, update STATE.md with P13-T5 prompt, emit TASK REPORT, and pause for "continue".
 ```
 
 ---
