@@ -17,7 +17,9 @@ function sortKeys(value: unknown): unknown {
 }
 
 /**
- * Deterministic RFC 8785-style canonical JSON serialization with sorted keys.
+ * Deterministic key-sorted JSON serialization.
+ * Note: This is a lightweight canonical helper; full RFC 8785 JCS number/Unicode
+ * compliance requires validation against official RFC 8785 test vectors.
  */
 export function canonicalJson(value: unknown): string {
   return JSON.stringify(sortKeys(value));
@@ -34,6 +36,9 @@ export interface CycloneDxSbom {
   bomFormat: "CycloneDX";
   specVersion: "1.6";
   version: 1;
+  metadata: {
+    properties: Array<{ name: string; value: string }>;
+  };
   components: CycloneDxComponent[];
 }
 
@@ -55,6 +60,12 @@ export function generateCycloneDxSbom(deps: readonly ParsedDependency[]): Cyclon
     bomFormat: "CycloneDX",
     specVersion: "1.6",
     version: 1,
+    metadata: {
+      properties: [
+        { name: "verdictci:inventory_scope", value: "manifest-derived" },
+        { name: "verdictci:transitive_complete", value: "false" },
+      ],
+    },
     components,
   };
 }
