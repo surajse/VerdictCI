@@ -7,15 +7,20 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: COMPLETE (`v1.0.0` ledger finished — Phase 0 through Phase 10)
-- **Next Task ID**: `DONE`
-- **Target Branch**: `feat/p10-v1-launch`
+- **Current Phase**: P0/P1 Hardening Complete — Awaiting Owner Review & Approval
+- **Next Task ID**: `OWNER-PR-MERGE`
+- **Status**: `WAITING-FOR-APPROVAL`
+- **Target Branch**: `feat/gap-05-api-db-wiring` (PR #3: https://github.com/surajse/VerdictCI/pull/3)
 - **Active MCPs Required**: None
+- **Last Completed**: `GAP-05` (`a316895`) + `P1-BIOME-ASTRO` (`2f8c63d`) — **`LOCAL-VERIFIED` & Pushed** (Biome 101/0, Build 6/6, Typecheck 8/8, License 0, Vitest 26/26 files, 63/63 tests)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-All Phase 0 -> Phase 10 tasks (P0-T1 through P10-T2) are complete and verified.
-Next optional steps: open a PR merging feat/p10-v1-launch into main, wire live secrets in CI/Cloudflare/Neon/Dodo, and tag v1.0.0 to trigger .github/workflows/release.yml.
+All identified local engineering gaps (GAP-01 through GAP-08) are LOCAL-VERIFIED and pushed on branch `feat/gap-05-api-db-wiring` (PR #3).
+After owner approval and merge into `main`, next steps are:
+1. Verify live GitHub Actions CI run on `main`.
+2. Wire live secrets (Neon DATABASE_URL, Cloudflare Workers, Dodo test-mode keys, NPM_TOKEN).
+3. Run external-repo GitHub Action & clean npm tarball consumer smoke tests before tagging `v1.0.0`.
 ```
 
 ---
@@ -80,3 +85,8 @@ Next optional steps: open a PR merging feat/p10-v1-launch into main, wire live s
 *Active MCPs: `github`, `cloudflare`, `dodopayments`, `gsc`*
 - [x] **P10-T1**: Add `.github/workflows/release.yml` for SLSA Level 3 `--provenance` npm publishing of `@verdictci/cli` and `@verdictci/mcp`. *(Branch: `feat/p10-v1-launch`, Commit: `6cbcdaf`)*
 - [x] **P10-T2**: Scaffold `ee/` commercial boundary (`ee/README.md`, `ee/docker-compose.enterprise.yml`) under `ee/LICENSE.enterprise`. *(Branch: `feat/p10-v1-launch`, Commit: `e86ad2a`)*
+
+### Phase 11 — Real CLI, MCP Server & Action Hardening (`v2.0.0`)
+*Active MCPs: `context7`, `github`*
+- [x] **P11-T1**: Recursive directory scan in `@verdictci/scanner` & `@verdictci/cli`, publishable `tsup` ESM `dist/` builds, and E2E invariant test (`tests/invariants/cli-directory-scan.test.ts`). *(Branch: `feat/p11-real-cli-mcp-action`, Commit: `da232ff`)*
+- [x] **P11-T2**: Buildable `@verdictci/mcp` `dist/`, real `action.yml` verdict (no hardcoded PASS), and Tailwind v4 + `tw-animate-css` in `apps/web` for green `pnpm build` (4/4). *(Branch: `feat/p11-real-cli-mcp-action`, Commit: `31cd698`)*

@@ -41,9 +41,10 @@ jobs:
           pnpm license:check
           pnpm test
 
-      - name: Publish @verdictci/cli & @verdictci/mcp with SLSA provenance
+      - name: Publish @verdictci/scanner, @verdictci/cli & @verdictci/mcp with SLSA provenance
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          pnpm --filter @verdictci/scanner publish --provenance --access public --no-git-checks
           pnpm --filter @verdictci/cli publish --provenance --access public --no-git-checks
           pnpm --filter @verdictci/mcp publish --provenance --access public --no-git-checks

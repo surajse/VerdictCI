@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { type AuthEnv, getAuthConfigStatus } from "./auth.js";
 import { type ApiKeyLookup, type VerifiedApiKey, requireApiKey } from "./middleware/api-key.js";
+import { type ScanStore, validateIngestScanPayload } from "./routes/scans.js";
 
 export type AppEnv = {
   Bindings: AuthEnv;
@@ -18,7 +19,7 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
-export function createApp(options?: { apiKeyLookup?: ApiKeyLookup }) {
+export function createApp(options?: { apiKeyLookup?: ApiKeyLookup; scanStore?: ScanStore }) {
   const app = new Hono<AppEnv>();
 
   app.get("/api/v1/health", (c) => {
@@ -44,6 +45,7 @@ export function createApp(options?: { apiKeyLookup?: ApiKeyLookup }) {
   });
 
   const lookup: ApiKeyLookup = options?.apiKeyLookup ?? (async () => null);
+  app.use("/api/v1/scans", requireApiKey(lookup, "scans:write"));
   app.use("/api/v1/scans/*", requireApiKey(lookup, "scans:write"));
 
   app.post("/api/v1/scans/ping", (c) => {
@@ -52,6 +54,35 @@ export function createApp(options?: { apiKeyLookup?: ApiKeyLookup }) {
       ok: true,
       organizationId: apiKey.organizationId,
     });
+  });
+
+  app.post("/api/v1/scans", async (c) => {
+    const apiKey = c.get("apiKey");
+    let rawBody: unknown;
+    try {
+      rawBody = await c.req.json();
+    } catch {
+      return c.json({ error: "BAD_REQUEST", message: "Invalid JSON body." }, 400);
+    }
+    const validated = validateIngestScanPayload(rawBody);
+    if (!validated) {
+      return c.json({ error: "BAD_REQUEST", message: "Invalid scan payload." }, 400);
+    }
+    const id = `scn_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    // Tenant identity MUST come from verified API key, never from request body.
+    const record = {
+      id,
+      organizationId: apiKey.organizationId,
+      ...validated,
+    };
+    if (!options?.scanStore) {
+      return c.json({ error: "NOT_CONFIGURED", message: "Scan store not configured." }, 503);
+    }
+    const saved = await options.scanStore(record);
+    return c.json(
+      { id: saved.id, organizationId: record.organizationId, verdict: record.verdict },
+      201,
+    );
   });
 
   return app;
