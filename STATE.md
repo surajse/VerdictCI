@@ -8,16 +8,16 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 13 — v1.1 Activation (`feat/p13-activation`)
-- **Next Task ID**: `P13-T4` (Watchtower alert payload builder & cron schedule)
+- **Next Task ID**: `P13-T5` (Dodo test-mode billing E2E)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p13-activation`
-- **Active MCPs Required**: `cloudflare` (optional)
-- **Last Completed**: `P13-T3` — GitHub App webhook verification helper (`apps/api/src/routes/github-webhook.ts`) + invariant tests (`tests/invariants/github-webhook.test.ts`) — **`LOCAL-VERIFIED`**
+- **Active MCPs Required**: `dodopayments` (optional)
+- **Last Completed**: `P13-T4` — Watchtower ENISA 24h alert formatter & threshold filter (`apps/worker/src/watchtower-alerts.ts`) + invariant tests (`tests/invariants/watchtower-alerts.test.ts`) — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P13-T4: Add Watchtower ENISA 24h alert formatter & threshold filter helper in `apps/worker/src/watchtower-alerts.ts` with invariant tests in `tests/invariants/watchtower-alerts.test.ts`.
-Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P13-T4)`, update STATE.md with P13-T5 prompt, emit TASK REPORT, and pause for "continue".
+Task P13-T5: Add a Dodo test-mode checkout entitlement matrix helper in `packages/billing/src/entitlements.ts` (FREE / STARTER $29 / PRO $149 / ENTERPRISE $1,499) and invariant tests in `tests/invariants/billing-entitlements.test.ts`.
+Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P13-T5)`, update STATE.md with P13-T6 prompt, emit TASK REPORT, and pause for "continue".
 ```
 
 ---
