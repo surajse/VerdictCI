@@ -1,4 +1,10 @@
-import { type Database, createDb, findPublicReceiptById, insertScanRun } from "@verdictci/db";
+import {
+  type Database,
+  createDb,
+  createTenantRepo,
+  findPublicReceiptById,
+  insertScanRun,
+} from "@verdictci/db";
 import { createDbApiKeyLookup } from "./middleware/api-key-db.js";
 import type { ApiKeyLookup } from "./middleware/api-key.js";
 import type { ScanStore } from "./routes/scans.js";
@@ -12,10 +18,17 @@ export interface DbReceiptRecord {
   dsseEnvelopeJson: unknown;
 }
 
+export interface DashboardStore {
+  listRepositories: (organizationId: string) => Promise<unknown[]>;
+  listScanRunsByRepo: (organizationId: string, repositoryId: string) => Promise<unknown[]>;
+  getSubscription: (organizationId: string) => Promise<unknown | null>;
+}
+
 export interface DbAdapters {
   apiKeyLookup: ApiKeyLookup;
   scanStore: ScanStore;
   receiptLookup: (id: string) => Promise<DbReceiptRecord | null>;
+  dashboardStore: DashboardStore;
 }
 
 export interface DbEnvBindings {
@@ -38,6 +51,21 @@ export function createDbAdapters(db: Database): DbAdapters {
         isPublicReceipt: row.isPublicReceipt,
         dsseEnvelopeJson: row.dsseEnvelopeJson,
       };
+    },
+    dashboardStore: {
+      listRepositories: async (organizationId) => {
+        const repo = createTenantRepo(db, organizationId);
+        return repo.listRepositories();
+      },
+      listScanRunsByRepo: async (organizationId, repositoryId) => {
+        const repo = createTenantRepo(db, organizationId);
+        return repo.listScanRunsByRepo(repositoryId);
+      },
+      getSubscription: async (organizationId) => {
+        const repo = createTenantRepo(db, organizationId);
+        const rows = await repo.getSubscription();
+        return rows[0] ?? null;
+      },
     },
   };
 }

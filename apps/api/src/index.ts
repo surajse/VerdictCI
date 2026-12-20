@@ -1,6 +1,18 @@
 import { type ExecutionContext, Hono } from "hono";
-import { type AuthEnv, getAuthConfigStatus } from "./auth.js";
-import { type DbEnvBindings, type DbReceiptRecord, createDbAdaptersFromEnv } from "./db-wiring.js";
+import {
+  type AuthEnv,
+  type AuthHandler,
+  type SessionLookup,
+  type VerifiedSession,
+  getAuthConfigStatus,
+  requireSession,
+} from "./auth.js";
+import {
+  type DashboardStore,
+  type DbEnvBindings,
+  type DbReceiptRecord,
+  createDbAdaptersFromEnv,
+} from "./db-wiring.js";
 import { type ApiKeyLookup, type VerifiedApiKey, requireApiKey } from "./middleware/api-key.js";
 import { type ScanStore, validateIngestScanPayload } from "./routes/scans.js";
 
@@ -8,6 +20,7 @@ export type AppEnv = {
   Bindings: AuthEnv & DbEnvBindings;
   Variables: {
     apiKey: VerifiedApiKey;
+    session: VerifiedSession;
   };
 };
 
@@ -27,8 +40,21 @@ export function createApp(options?: {
   apiKeyLookup?: ApiKeyLookup;
   scanStore?: ScanStore;
   receiptLookup?: ReceiptLookup;
+  dashboardStore?: DashboardStore;
+  sessionLookup?: SessionLookup;
+  authHandler?: AuthHandler;
 }) {
   const app = new Hono<AppEnv>();
+
+  app.all("/api/auth/*", async (c) => {
+    if (!options?.authHandler) {
+      return c.json(
+        { error: "AUTH_NOT_CONFIGURED", message: "Better Auth handler is not configured." },
+        503,
+      );
+    }
+    return options.authHandler(c.req.raw);
+  });
 
   app.get("/api/v1/health", (c) => {
     return c.json({
@@ -68,6 +94,44 @@ export function createApp(options?: {
       "</svg>",
     ].join("");
     return c.body(svg, 200, { "Content-Type": "image/svg+xml; charset=utf-8" });
+  });
+
+  const sessionLookup: SessionLookup = options?.sessionLookup ?? (async () => null);
+  app.use("/api/v1/repos", requireSession(sessionLookup));
+  app.use("/api/v1/billing", requireSession(sessionLookup));
+
+  app.get("/api/v1/repos", async (c) => {
+    const session = c.get("session");
+    if (!options?.dashboardStore) {
+      return c.json({ error: "NOT_CONFIGURED", message: "Dashboard store not configured." }, 503);
+    }
+    const items = await options.dashboardStore.listRepositories(session.organizationId);
+    return c.json({ organizationId: session.organizationId, items });
+  });
+
+  app.get("/api/v1/scans", requireSession(sessionLookup), async (c) => {
+    const session = c.get("session");
+    if (!options?.dashboardStore) {
+      return c.json({ error: "NOT_CONFIGURED", message: "Dashboard store not configured." }, 503);
+    }
+    const repositoryId = c.req.query("repositoryId")?.trim();
+    if (!repositoryId) {
+      return c.json({ error: "BAD_REQUEST", message: "repositoryId query param required." }, 400);
+    }
+    const items = await options.dashboardStore.listScanRunsByRepo(
+      session.organizationId,
+      repositoryId,
+    );
+    return c.json({ organizationId: session.organizationId, repositoryId, items });
+  });
+
+  app.get("/api/v1/billing", async (c) => {
+    const session = c.get("session");
+    if (!options?.dashboardStore) {
+      return c.json({ error: "NOT_CONFIGURED", message: "Dashboard store not configured." }, 503);
+    }
+    const subscription = await options.dashboardStore.getSubscription(session.organizationId);
+    return c.json({ organizationId: session.organizationId, subscription });
   });
 
   const lookup: ApiKeyLookup = options?.apiKeyLookup ?? (async () => null);
