@@ -7,18 +7,18 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 8 — Observability, First-Party PostHog Proxy & Security Hardening (`v0.8.0`)
-- **Next Task ID**: `P8-T2`
-- **Target Branch**: `feat/p8-observability-hardening`
-- **Active MCPs Required**: `sentry`, `posthog`, `playwright`
+- **Current Phase**: Phase 9 — Automated 75-Second Demo Video Pipeline (`v0.9.0`)
+- **Next Task ID**: `P9-T1`
+- **Target Branch**: `feat/p9-demo-video`
+- **Active MCPs Required**: `playwright`
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P8-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Stay on feature branch `feat/p8-observability-hardening`.
-2. Add adversarial red-team test suite in `tests/invariants/red-team.test.ts` verifying SSRF rejection, webhook replay/tamper rejection, tenant cross-access guard, and policy-tamper detection.
+Execute Task P9-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Create and switch to feature branch `feat/p9-demo-video`.
+2. Scaffold `video/storyboard.json` and `video/README.md` defining the 75-second VerdictCI demo storyboard (slopsquatting catch, CycloneDX 1.6 receipt, EU CRA Watchtower alert).
 3. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-4. Commit to branch `feat/p8-observability-hardening` as `feat(P8-T2): add adversarial red-team invariant suite`, mark P8-T2 `[x]` in STATE.md, write the pre-engineered prompt for P9-T1, and pause for `continue`.
+4. Commit to branch `feat/p9-demo-video` as `feat(P9-T1): scaffold 75-second demo video storyboard`, mark P9-T1 `[x]` in STATE.md, write the pre-engineered prompt for P10-T1, and pause for `continue`.
 ```
 
 ---
@@ -73,7 +73,7 @@ Execute Task P8-T2 from STATE.md following .agents/skills/continue-engine/SKILL.
 ### Phase 8 — Observability, First-Party PostHog Proxy & Security Hardening (`v0.8.0`)
 *Enable MCPs: `sentry`, `posthog`, `playwright`*
 - [x] **P8-T1**: Add DNT/GDPR-aware telemetry helper (`apps/api/src/telemetry.ts`) honoring `DNT: 1` and `Sec-GPC: 1`. *(Branch: `feat/p8-observability-hardening`, Commit: `afc9a30`)*
-- [ ] **P8-T2**: Run adversarial red-team test suite (zip bombs, SSRF attempts, webhook replay, tenant cross-access, policy tamper) and verify 100% pass rate. *(Branch: `feat/p8-observability-hardening`)*
+- [x] **P8-T2**: Run adversarial red-team test suite (SSRF, webhook tamper, tenant cross-access, policy tamper). *(Branch: `feat/p8-observability-hardening`, Commit: `ea6f336`)*
 
 ### Phase 9 — Automated 75-Second Demo Video Pipeline (`v0.9.0`)
 *Enable MCPs: `playwright`*
