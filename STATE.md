@@ -7,21 +7,17 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 5 — Evidence & Compliance Accuracy (v2.0 Blueprint Alignment)
-- **Next Task ID**: `B1-T6` (fixes **GAP-07**)
-- **Status**: `NOT STARTED`
+- **Current Phase**: Phase 0 — Release Alignment & PR Review (v2.0 Blueprint Alignment)
+- **Next Task ID**: `B1-PUSH` (fixes **GAP-09** pending owner approval)
+- **Status**: `READY-FOR-PR`
 - **Target Branch**: `feat/b1-fail-closed-verdicts`
 - **Active MCPs Required**: None
-- **Last Completed**: `B1-T5` (GAP-06) — **`LOCAL-VERIFIED`** (`ac31a5b`: Biome 0, Build 5/5, Typecheck 8/8, License 0, Vitest 23/23 files, 58/58 tests)
+- **Last Completed**: `B1-T6` (GAP-07) — **`LOCAL-VERIFIED`** (`57d5426`: Biome 0, Build 5/5, Typecheck 8/8, License 0, Vitest 24/24 files, 59/59 tests)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task B1-T6 (GAP-07) from STATE.md and docs/BUILD-PLAN.md:
-1. Stay on feature branch `feat/b1-fail-closed-verdicts`.
-2. Update `packages/scanner/src/sbom.ts` to accurately label CycloneDX output as manifest-derived inventory (no unverified transitive lockfile completeness claim) and document RFC 8785 canonical JSON scope/vectors honestly.
-3. Add an invariant test verifying the manifest-derived metadata property is emitted on `generateCycloneDxSbom`.
-4. Run `pnpm biome check .`, `pnpm build`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-5. Commit on the feature branch, update STATE.md (status: LOCAL-VERIFIED), and pause for `continue`.
+All critical & high-priority local hardening tasks (GAP-01, GAP-02, GAP-03, GAP-04, GAP-06, GAP-07) are LOCAL-VERIFIED on branch `feat/b1-fail-closed-verdicts`!
+Push `feat/b1-fail-closed-verdicts` to origin so GitHub Actions can verify it, then ask for owner approval before merging PRs or changing the default branch.
 ```
 
 ---
