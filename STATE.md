@@ -7,20 +7,15 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 11 — Real CLI, MCP Server & Action Hardening (`v2.0.0`)
-- **Next Task ID**: `P11-T2`
+- **Current Phase**: Phase 11 COMPLETE (`v2.0.0` Real CLI, MCP, Action & Full Monorepo Build Green)
+- **Next Task ID**: `DONE`
 - **Target Branch**: `feat/p11-real-cli-mcp-action`
-- **Active MCPs Required**: `context7`, `github`
+- **Active MCPs Required**: None
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P11-T2 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Stay on feature branch `feat/p11-real-cli-mcp-action`.
-2. Upgrade `packages/mcp-server` with a real `tsup` ESM build outputting `dist/`, remove `"private": true`, and wire `"bin"`/`"exports"` to `./dist/*.js`.
-3. Update `action.yml` to run the real compiled CLI (`node packages/cli/dist/index.js check`) and emit the real verdict instead of a hardcoded `PASS_WITH_EVIDENCE`.
-4. Install `tailwindcss` / `@tailwindcss/postcss` in `apps/web` so `pnpm build` exits 0 cleanly across all workspaces.
-5. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm build`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-6. Commit to branch `feat/p11-real-cli-mcp-action` as `feat(P11-T2): buildable MCP server, real action.yml verdict, and green web build`, mark P11-T2 `[x]` in STATE.md, and pause for `continue`.
+Phase 11 (P11-T1, P11-T2) is complete with full monorepo pnpm build (4/4), typecheck (8/8), license:check, and Vitest (20 files, 53/53 tests) passing.
+Push feat/p11-real-cli-mcp-action to GitHub and open a PR into main.
 ```
 
 ---
@@ -89,4 +84,4 @@ Execute Task P11-T2 from STATE.md following .agents/skills/continue-engine/SKILL
 ### Phase 11 — Real CLI, MCP Server & Action Hardening (`v2.0.0`)
 *Active MCPs: `context7`, `github`*
 - [x] **P11-T1**: Recursive directory scan in `@verdictci/scanner` & `@verdictci/cli`, publishable `tsup` ESM `dist/` builds, and E2E invariant test (`tests/invariants/cli-directory-scan.test.ts`). *(Branch: `feat/p11-real-cli-mcp-action`, Commit: `da232ff`)*
-- [ ] **P11-T2**: Buildable `@verdictci/mcp` `dist/`, real `action.yml` verdict (no hardcoded PASS), and install Tailwind v4 in `apps/web` for green `pnpm build`. *(Branch: `feat/p11-real-cli-mcp-action`)*
+- [x] **P11-T2**: Buildable `@verdictci/mcp` `dist/`, real `action.yml` verdict (no hardcoded PASS), and Tailwind v4 + `tw-animate-css` in `apps/web` for green `pnpm build` (4/4). *(Branch: `feat/p11-real-cli-mcp-action`, Commit: `31cd698`)*
