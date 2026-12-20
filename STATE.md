@@ -7,18 +7,19 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 6 — EU CRA Watchtower, VEX & Hostinger KVM 2 Worker Bridge (`v0.6.0`)
-- **Next Task ID**: `P6-T3`
-- **Target Branch**: `feat/p6-cra-hostinger`
-- **Active MCPs Required**: `hostinger`, `cloudflare`, `upstash`, `resend`
+- **Current Phase**: Phase 7 — Astro 7.5 Marketing Site, SEO/GEO & Launch Blog (`v0.7.0`)
+- **Next Task ID**: `P7-T1`
+- **Target Branch**: `feat/p7-astro-seo`
+- **Active MCPs Required**: `cloudflare`, `gsc`, `analytics-mcp`, `firecrawl` *(Open a **fresh Antigravity chat** at this Phase 6 -> Phase 7 boundary before typing `continue`)*
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P6-T3 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Stay on feature branch `feat/p6-cra-hostinger`.
-2. Add `apps/worker/docker-compose.yml` for Hostinger KVM 2 rootless deployment with healthcheck and restart policy.
-3. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-4. Commit to branch `feat/p6-cra-hostinger` as `feat(P6-T3): add Hostinger KVM 2 docker-compose deployment config`, mark P6-T3 `[x]` in STATE.md, write the pre-engineered prompt for P7-T1 (noting the Phase 6 -> Phase 7 fresh-chat boundary), and pause for `continue`.
+Execute Task P7-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Create and switch to feature branch `feat/p7-astro-seo`.
+2. Scaffold `apps/site` marketing site files (`public/llms.txt`, `public/llms-full.txt`, `src/pages/index.astro`, `src/pages/pricing.astro`) optimized for SEO/GEO and zero client JS bloat.
+3. Add invariant tests in `tests/invariants/site-seo.test.ts` verifying `llms.txt`, `llms-full.txt`, and launch blog post presence.
+4. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+5. Commit to branch `feat/p7-astro-seo` as `feat(P7-T1): add Astro marketing site pages and llms.txt`, mark P7-T1 `[x]` in STATE.md, write the pre-engineered prompt for P7-T2, and pause for `continue`.
 ```
 
 ---
@@ -63,7 +64,7 @@ Execute Task P6-T3 from STATE.md following .agents/skills/continue-engine/SKILL.
 *Enable MCPs: `hostinger`, `cloudflare`, `upstash`, `resend`*
 - [x] **P6-T1**: Build `apps/worker` (rootless Docker container for Hostinger KVM 2) EU CRA Watchtower `purl` -> CVE matcher and 24h ENISA alert builder. *(Branch: `feat/p6-cra-hostinger`, Commit: `6a2d66d`)*
 - [x] **P6-T2**: Build OpenVEX document generator and R2 retention tier helpers (7d / 1y / 5y / 10y). *(Branch: `feat/p6-cra-hostinger`, Commit: `a604c55`)*
-- [ ] **P6-T3**: Provision and deploy `apps/worker` to Hostinger KVM 2 via Hostinger MCP with zero-downtime Traefik/Caddy healthchecks. *(Branch: `feat/p6-cra-hostinger`)*
+- [x] **P6-T3**: Add Hostinger KVM 2 rootless `docker-compose.yml` with healthcheck and restart policy. *(Branch: `feat/p6-cra-hostinger`, Commit: `18a2710`)*
 
 ### Phase 7 — Astro 7.5 Marketing Site, SEO/GEO & Launch Blog (`v0.7.0`)
 *Enable MCPs: `cloudflare`, `gsc`, `analytics-mcp`, `firecrawl`*
