@@ -8,18 +8,16 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 13 — v1.1 Activation (`feat/p13-activation`)
-- **Next Task ID**: `P13-T2` (Wire receipts end-to-end: public `/v/[id]` API route + R2 key helper)
+- **Next Task ID**: `P13-T3` (GitHub App webhook signature & manifest scaffold)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p13-activation`
-- **Active MCPs Required**: `context7`, `cloudflare` (optional)
-- **Last Completed**: `P13-T1` — Production dashboard `AppShell`, `FindingDrawer`, dark obsidian theme, Risk Inbox — **`LOCAL-VERIFIED`**
+- **Active MCPs Required**: `github` (optional)
+- **Last Completed**: `P13-T2` — Public receipt lookup API (`GET /api/v1/public/receipts/:id`) + private-receipt 404 tests — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P13-T2: Wire public receipt lookup end-to-end.
-1) Add `GET /api/v1/public/receipts/:id` in `apps/api/src/index.ts` accepting an injectable `receiptLookup` that returns only `isPublicReceipt: true` receipts (otherwise 404 JSON).
-2) Add invariant tests in `tests/invariants/public-receipts.test.ts` verifying private receipts return 404 and public receipts return 200 with envelope metadata.
-3) Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P13-T2)`, update STATE.md with P13-T3 prompt, emit TASK REPORT, and pause for "continue".
+Task P13-T3: Add GitHub App webhook verification helper (`apps/api/src/routes/github-webhook.ts`) using constant-time HMAC-SHA256 (`x-hub-signature-256`) and add invariant tests in `tests/invariants/github-webhook.test.ts`.
+Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P13-T3)`, update STATE.md with P13-T4 prompt, emit TASK REPORT, and pause for "continue".
 ```
 
 ---

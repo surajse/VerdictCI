@@ -19,7 +19,22 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
-export function createApp(options?: { apiKeyLookup?: ApiKeyLookup; scanStore?: ScanStore }) {
+export interface PublicReceiptRecord {
+  id: string;
+  verdict: string;
+  readinessScore: number;
+  rulesVersion: string;
+  isPublicReceipt: boolean;
+  dsseEnvelopeJson: unknown;
+}
+
+export type ReceiptLookup = (id: string) => Promise<PublicReceiptRecord | null>;
+
+export function createApp(options?: {
+  apiKeyLookup?: ApiKeyLookup;
+  scanStore?: ScanStore;
+  receiptLookup?: ReceiptLookup;
+}) {
   const app = new Hono<AppEnv>();
 
   app.get("/api/v1/health", (c) => {
@@ -28,6 +43,24 @@ export function createApp(options?: { apiKeyLookup?: ApiKeyLookup; scanStore?: S
       service: "verdictci-api",
       version: "0.1.0",
       auth: getAuthConfigStatus(c.env ?? {}),
+    });
+  });
+
+  app.get("/api/v1/public/receipts/:id", async (c) => {
+    const id = c.req.param("id").trim();
+    if (!id || !options?.receiptLookup) {
+      return c.json({ error: "NOT_FOUND", message: "Receipt not found." }, 404);
+    }
+    const receipt = await options.receiptLookup(id);
+    if (!receipt || !receipt.isPublicReceipt) {
+      return c.json({ error: "NOT_FOUND", message: "Receipt not found." }, 404);
+    }
+    return c.json({
+      id: receipt.id,
+      verdict: receipt.verdict,
+      readinessScore: receipt.readinessScore,
+      rulesVersion: receipt.rulesVersion,
+      dsseEnvelopeJson: receipt.dsseEnvelopeJson,
     });
   });
 
