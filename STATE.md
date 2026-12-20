@@ -7,20 +7,16 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: P10 — Public Marketing Site Workspace (Founder Blueprint)
-- **Next Task ID**: `P1-T2` (Make `apps/site` a real Astro workspace — **GAP-08**)
-- **Status**: `NOT STARTED`
+- **Current Phase**: P0 — Push & CI Verification (Founder Blueprint Integration)
+- **Next Task ID**: `P1-PUSH` (Push `feat/b1-fail-closed-verdicts` for GitHub Actions CI)
+- **Status**: `READY-FOR-PUSH`
 - **Target Branch**: `feat/b1-fail-closed-verdicts`
-- **Active MCPs Required**: None (`context7` optional)
-- **Last Completed**: `P1-T1` — Resource-bounded traversal, max file size, max depth & symlink guard — **`LOCAL-VERIFIED`** (`3989ada`: Biome 96/0, Build 5/5, Typecheck 8/8, License 0, Vitest 25/25 files, 61/61 tests)
+- **Active MCPs Required**: None
+- **Last Completed**: `P1-T2` (GAP-08) — Real Astro `@verdictci/site` workspace — **`LOCAL-VERIFIED`** (`67e043c`: Biome 98/0, Build 6/6, Typecheck 8/8, License 0, Vitest 25/25 files, 61/61 tests)
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P1-T2 (GAP-08) from STATE.md:
-1. Stay on branch `feat/b1-fail-closed-verdicts`.
-2. Add `apps/site/package.json` and `apps/site/astro.config.mjs` so `apps/site` is a real Turborepo workspace that builds cleanly under `pnpm build`.
-3. Run `pnpm install`, `pnpm biome check .`, `pnpm build`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-4. Commit on the feature branch, update STATE.md (status: LOCAL-VERIFIED), and pause for `continue`.
+Push `feat/b1-fail-closed-verdicts` (containing P0-T2 Apache-2.0 LICENSE, P1-T1 scanner bounds, and P1-T2 Astro @verdictci/site workspace) to origin so GitHub Actions CI verifies all 6 builds, 8 typechecks, Biome, license check, and 25 test files (61 tests). Do not merge PRs or change default branch without owner approval.
 ```
 
 ---
