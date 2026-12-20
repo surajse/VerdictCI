@@ -1,0 +1,35 @@
+{
+  "title": "VerdictCI 75-Second Product Demo",
+  "durationSeconds": 75,
+  "outputFile": "verdictci-demo-75s.webm",
+  "scenes": [
+    {
+      "id": "hook",
+      "startSec": 0,
+      "endSec": 15,
+      "title": "AI coding agents hallucinate packages",
+      "voiceover": "Your AI coding agent just added a package that does not exist on npm. VerdictCI catches slopsquatting before merge."
+    },
+    {
+      "id": "scan",
+      "startSec": 15,
+      "endSec": 40,
+      "title": "Deterministic CLI & MCP firewall",
+      "voiceover": "Run verdictci check locally or via MCP. Zero source code leaves your machine. OWASP Agentic Top 10 and leaked secrets are blocked with redacted evidence."
+    },
+    {
+      "id": "receipt",
+      "startSec": 40,
+      "endSec": 60,
+      "title": "CycloneDX 1.6 SBOM & Ed25519 receipt",
+      "voiceover": "Every green build emits a CycloneDX 1.6 AIBOM signed with Ed25519 over canonical JSON and verifiable at /v/[id]."
+    },
+    {
+      "id": "watchtower",
+      "startSec": 60,
+      "endSec": 75,
+      "title": "EU CRA Article 14 Watchtower",
+      "voiceover": "When a new CISA KEV drops, VerdictCI matches your historical purls and prepares your 24-hour ENISA early warning automatically."
+    }
+  ]
+}
