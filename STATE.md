@@ -7,17 +7,17 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 14 — First MRR (open fresh chat for `feat/p14-mrr`)
-- **Next Task ID**: `P14-T1` (Dodo live-mode checklist & self-checkout readiness — Checkpoint C4)
+- **Current Phase**: Phase 14 — First MRR (`feat/p14-mrr`)
+- **Next Task ID**: `P14-T2` (Onboarding lifecycle & welcome checklist doc)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p14-mrr`
-- **Active MCPs Required**: `dodopayments` (optional)
-- **Last Completed**: `P13-T7` — Static Astro quickstart docs page (`apps/site/src/pages/docs.astro`) — **`LOCAL-VERIFIED`**
+- **Active MCPs Required**: `none`
+- **Last Completed**: `P14-T1` — Dodo live-mode checklist (`docs/DODO_LIVE_CHECKLIST.md`) — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P14-T1: Create `docs/DODO_LIVE_CHECKLIST.md` detailing the exact Checkpoint C4 steps for flipping Dodo Payments from `test_mode` to `live_mode` (KYC, webhook endpoint, secret rotation, and first $29 self-checkout test) without modifying live credentials.
-Create/switch to branch `feat/p14-mrr`, run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P14-T1)`, update STATE.md with P14-T2 prompt, emit TASK REPORT, and pause for "continue".
+Task P14-T2: Create `docs/ONBOARDING_PLAYBOOK.md` covering the Day-0/Day-1/Day-7 developer activation lifecycle (CLI scan -> GitHub Action -> Dashboard receipt -> Starter upgrade).
+Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P14-T2)`, update STATE.md with P14-T3 prompt, emit TASK REPORT, and pause for "continue".
 ```
 
 ---
