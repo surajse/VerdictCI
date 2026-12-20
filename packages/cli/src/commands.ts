@@ -9,6 +9,7 @@ import {
   parsePackageJson,
   parsePyprojectToml,
   parseRequirementsTxt,
+  scanDirectory,
   scanText,
   verifyReceipt,
 } from "@verdictci/scanner";
@@ -17,6 +18,7 @@ export interface CheckResult {
   verdict: "PASS_WITH_EVIDENCE" | "BLOCK";
   findings: Finding[];
   criticalCount: number;
+  filesScanned?: number;
 }
 
 export function runCheck(files: Array<{ filePath: string; content: string }>): CheckResult {
@@ -29,7 +31,20 @@ export function runCheck(files: Array<{ filePath: string; content: string }>): C
     verdict: criticalCount > 0 ? "BLOCK" : "PASS_WITH_EVIDENCE",
     findings,
     criticalCount,
+    filesScanned: files.length,
   };
+}
+
+export function runCheckPath(targetPath: string): CheckResult {
+  const resolved = path.resolve(targetPath);
+  if (!fs.existsSync(resolved)) {
+    return { verdict: "PASS_WITH_EVIDENCE", findings: [], criticalCount: 0, filesScanned: 0 };
+  }
+  const stat = fs.statSync(resolved);
+  if (stat.isDirectory()) {
+    return scanDirectory(resolved);
+  }
+  return runCheck([{ filePath: targetPath, content: fs.readFileSync(resolved, "utf8") }]);
 }
 
 export function runSbom(targetDir: string): CycloneDxSbom {
