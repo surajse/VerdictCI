@@ -1,5 +1,8 @@
-name: "VerdictCI Supply-Chain & Agent Firewall"
-description: "Deterministic AI code verification, slopsquatting firewall, and CycloneDX 1.6 SBOM/AIBOM attestation with single sticky-comment PR reports."
+name: "VerdictCI Security — AI Supply-Chain Firewall"
+description: "Offline-first AI code security verification, slopsquatting firewall, and CycloneDX 1.6 SBOM/AIBOM attestation."
+branding:
+  icon: "shield"
+  color: "blue"
 
 inputs:
   target-path:

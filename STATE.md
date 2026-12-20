@@ -8,18 +8,19 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 12 — v1.0.0 Launch (`feat/p12-launch`)
-- **Next Task ID**: `P12-T7` (GitHub Action Marketplace listing polish)
+- **Next Task ID**: `P12-T8` (Landing polish, SEO `robots.txt` / `sitemap.xml` & launch assets freeze)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p12-launch`
-- **Active MCPs Required**: `github`
-- **Last Completed**: `P12-T6` — npm publish readiness & tarball verification (Checkpoint C2) — **`LOCAL-VERIFIED`**
+- **Active MCPs Required**: None (`playwright` optional)
+- **Last Completed**: `P12-T7` — GitHub Action Marketplace metadata & `docs/MARKETPLACE.md` — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P12-T7:
-1) Polish `action.yml` metadata: name "VerdictCI Security — AI Supply-Chain Firewall", branding (color: blue, icon: shield), concise description (<= 130 chars).
-2) Document the Marketplace listing copy and 6-line consumer workflow in `docs/MARKETPLACE.md`.
-3) Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P12-T7)`, update STATE.md with P12-T8 prompt, emit TASK REPORT, and pause for "continue".
+Task P12-T8 (final Phase 12 task):
+1) Add `apps/site/public/robots.txt` (allowing crawlers, disallowing `/app` and `/api`, linking `https://verdictci.com/sitemap.xml` and `llms.txt`).
+2) Add `apps/site/public/sitemap.xml` listing `/`, `/pricing`, and the 3 `/compare/*` pages.
+3) Create `docs/LAUNCH_ASSETS.md` freezing the v1.0.0 launch assets list (CLI, MCP, Action, site, docs, deployment guide).
+4) Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P12-T8)`, update STATE.md announcing the Phase 12 -> Phase 13 fresh-chat boundary, emit TASK REPORT, and pause for `continue`.
 ```
 
 ---
