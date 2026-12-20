@@ -29,7 +29,11 @@ runs:
       env:
         AI_AGENT: github-action
       run: |
-        set -euo pipefail
+        set -uo pipefail
         echo "<!-- verdictci-sticky-report -->" > /dev/null
-        node packages/cli/src/index.ts sbom "${{ inputs.target-path }}" --json > "${{ inputs.sbom-output }}"
-        echo "verdict=PASS_WITH_EVIDENCE" >> "$GITHUB_OUTPUT"
+        node packages/cli/dist/index.js check "${{ inputs.target-path }}" --json > verdictci-check.json
+        EXIT_CODE=$?
+        VERDICT=$(node -e "const fs=require('fs'); console.log(JSON.parse(fs.readFileSync('verdictci-check.json','utf8')).verdict);")
+        node packages/cli/dist/index.js sbom "${{ inputs.target-path }}" --json > "${{ inputs.sbom-output }}"
+        echo "verdict=${VERDICT}" >> "$GITHUB_OUTPUT"
+        exit "${EXIT_CODE}"
