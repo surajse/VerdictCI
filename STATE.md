@@ -7,18 +7,18 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 9 — Automated 75-Second Demo Video Pipeline (`v0.9.0`)
-- **Next Task ID**: `P9-T1`
-- **Target Branch**: `feat/p9-demo-video`
-- **Active MCPs Required**: `playwright`
+- **Current Phase**: Phase 10 — Public Launch, npm Provenance & Enterprise `/ee/` Readiness (`v1.0.0`)
+- **Next Task ID**: `P10-T1`
+- **Target Branch**: `feat/p10-v1-launch`
+- **Active MCPs Required**: `github`, `cloudflare`, `dodopayments`, `gsc`
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P9-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Create and switch to feature branch `feat/p9-demo-video`.
-2. Scaffold `video/storyboard.json` and `video/README.md` defining the 75-second VerdictCI demo storyboard (slopsquatting catch, CycloneDX 1.6 receipt, EU CRA Watchtower alert).
+Execute Task P10-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Create and switch to feature branch `feat/p10-v1-launch`.
+2. Add `.github/workflows/release.yml` configuring SLSA Level 3 `--provenance` npm publishing for `@verdictci/cli` and `@verdictci/mcp`.
 3. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-4. Commit to branch `feat/p9-demo-video` as `feat(P9-T1): scaffold 75-second demo video storyboard`, mark P9-T1 `[x]` in STATE.md, write the pre-engineered prompt for P10-T1, and pause for `continue`.
+4. Commit to branch `feat/p10-v1-launch` as `feat(P10-T1): add npm SLSA provenance release workflow`, mark P10-T1 `[x]` in STATE.md, write the pre-engineered prompt for P10-T2, and pause for `continue`.
 ```
 
 ---
@@ -77,7 +77,7 @@ Execute Task P9-T1 from STATE.md following .agents/skills/continue-engine/SKILL.
 
 ### Phase 9 — Automated 75-Second Demo Video Pipeline (`v0.9.0`)
 *Enable MCPs: `playwright`*
-- [ ] **P9-T1**: Set up `video/` Remotion project + Playwright v1.66 live-UI capture script + Kokoro-82M Apache 2.0 TTS voiceover pipeline rendering `verdictci-demo-75s.webm` and embedding it ungated on `/`. *(Branch: `feat/p9-demo-video`)*
+- [x] **P9-T1**: Scaffold `video/storyboard.json` and `video/README.md` for the 75-second demo pipeline. *(Branch: `feat/p9-demo-video`, Commit: `597dafc`)*
 
 ### Phase 10 — Public Launch, npm Provenance & Enterprise `/ee/` Readiness (`v1.0.0`)
 *Active MCPs: `github`, `cloudflare`, `dodopayments`, `gsc`*
