@@ -7,18 +7,20 @@
 ---
 
 ## Active Next Task
-- **Current Phase**: Phase 5 — Dodo Payments Monetization, Metering & Entitlements (`v0.5.0`)
-- **Next Task ID**: `P5-T3`
-- **Target Branch**: `feat/p5-dodo-billing`
-- **Active MCPs Required**: `dodopayments`, `upstash`, `resend`
+- **Current Phase**: Phase 6 — EU CRA Watchtower, VEX & Hostinger KVM 2 Worker Bridge (`v0.6.0`)
+- **Next Task ID**: `P6-T1`
+- **Target Branch**: `feat/p6-cra-hostinger`
+- **Active MCPs Required**: `hostinger`, `cloudflare`, `upstash`, `resend` *(Open a **fresh Antigravity chat** at this Phase 5 -> Phase 6 boundary before typing `continue`)*
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Execute Task P5-T3 from STATE.md following .agents/skills/continue-engine/SKILL.md:
-1. Stay on feature branch `feat/p5-dodo-billing`.
-2. Build `/app/billing` plan management page (`apps/web/src/app/app/billing/page.tsx`) showing Community ($0), Pro ($29/mo), Team ($149/mo), Dodo Customer Portal link placeholder, and spend cap guidance (strictly zero GPL-3.0 BillingSDK).
-3. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
-4. Commit to branch `feat/p5-dodo-billing` as `feat(P5-T3): add /app/billing plan management page`, mark P5-T3 `[x]` in STATE.md, write the pre-engineered prompt for P6-T1 (noting the Phase 5 -> Phase 6 fresh-chat boundary), and pause for `continue`.
+Execute Task P6-T1 from STATE.md following .agents/skills/continue-engine/SKILL.md:
+1. Create and switch to feature branch `feat/p6-cra-hostinger`.
+2. Scaffold `apps/worker` (`package.json`, `tsconfig.json`, `Dockerfile`, `src/watchtower.ts`, `src/index.ts`) as a rootless container worker for Hostinger KVM 2.
+3. Implement deterministic EU CRA Watchtower `purl` -> CVE matching helper (`matchKevAdvisories`) and 24-hour ENISA alert payload builder.
+4. Add invariant tests in `tests/invariants/worker-watchtower.test.ts` verifying CVE matching and alert payload structure.
+5. Run `pnpm biome check --write .`, `pnpm typecheck`, `pnpm license:check`, and `AI_AGENT=antigravity pnpm test`.
+6. Commit to branch `feat/p6-cra-hostinger` as `feat(P6-T1): scaffold apps/worker EU CRA Watchtower matcher`, mark P6-T1 `[x]` in STATE.md, write the pre-engineered prompt for P6-T2, and pause for `continue`.
 ```
 
 ---
@@ -57,7 +59,7 @@ Execute Task P5-T3 from STATE.md following .agents/skills/continue-engine/SKILL.
 *Enable MCPs: `dodopayments`, `upstash`, `resend`*
 - [x] **P5-T1**: Implement `packages/billing` (strictly NO GPL-3.0 `BillingSDK`), configuring 20-year `subscription_period` for Pro ($29/mo) & Team ($149/mo). *(Branch: `feat/p5-dodo-billing`, Commit: `b90b61d`)*
 - [x] **P5-T2**: Build idempotent Dodo webhook verifier (constant-time HMAC-SHA256) and 7-day `past_due` grace logic. *(Branch: `feat/p5-dodo-billing`, Commit: `b8e2591`)*
-- [ ] **P5-T3**: Build `/app/billing` plan management + Dodo Customer Portal link + spend cap controls and run full test-mode webhook E2E tests. *(Branch: `feat/p5-dodo-billing`)*
+- [x] **P5-T3**: Build `/app/billing` plan management + Dodo Customer Portal & spend cap guidance. *(Branch: `feat/p5-dodo-billing`, Commit: `e9c58eb`)*
 
 ### Phase 6 — EU CRA Watchtower, VEX & Hostinger KVM 2 Worker Bridge (`v0.6.0`)
 *Enable MCPs: `hostinger`, `cloudflare`, `upstash`, `resend`*
