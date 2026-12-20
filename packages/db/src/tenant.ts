@@ -21,6 +21,11 @@ export function assertTenantOrgId(organizationId: string): string {
   return trimmed;
 }
 
+export async function findApiKeyByHash(db: Database, keyHash: string) {
+  const rows = await db.select().from(apiKeys).where(eq(apiKeys.keyHash, keyHash)).limit(1);
+  return rows[0] ?? null;
+}
+
 export function createTenantRepo(db: Database, organizationId: string) {
   const orgId = assertTenantOrgId(organizationId);
 
