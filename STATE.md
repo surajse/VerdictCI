@@ -8,19 +8,18 @@
 
 ## Active Next Task
 - **Current Phase**: Phase 12 — v1.0.0 Launch (`feat/p12-launch`)
-- **Next Task ID**: `P12-T6` (npm publish readiness + v1.0.0 release notes — **Checkpoint C2**)
+- **Next Task ID**: `P12-T7` (GitHub Action Marketplace listing polish)
 - **Status**: `NOT STARTED`
 - **Target Branch**: `feat/p12-launch`
-- **Active MCPs Required**: `context7`, `github`
-- **Last Completed**: `P12-T5` — Extended smoke checks + placeholder-env invariant test — **`LOCAL-VERIFIED`**
+- **Active MCPs Required**: `github`
+- **Last Completed**: `P12-T6` — npm publish readiness & tarball verification (Checkpoint C2) — **`LOCAL-VERIFIED`**
 
 ### Active Next Prompt (Auto-Executed When You Say `continue`)
 ```text
-Task P12-T6 (Checkpoint C2 — do NOT publish or push tags without owner approval):
-1) Verify package.json names/versions/exports/bin for `@verdictci/scanner`, `@verdictci/cli`, and `@verdictci/mcp`.
-2) Run `node scripts/verify-tarballs.mjs` to confirm all 3 publishable tarballs contain `dist/index.js`, `dist/index.d.ts`, and `LICENSE`.
-3) Confirm `.github/workflows/release.yml` runs `pnpm build`, `pnpm typecheck`, `pnpm test`, `pnpm license:check`, `scripts/verify-tarballs.mjs`, and `publish --provenance`.
-4) Run all 5 gates, commit `feat(P12-T6)`, update STATE.md with P12-T7 prompt, emit TASK REPORT with Checkpoint C2 operator instructions (npm org, 2FA, NPM_TOKEN, git tag v1.0.0), and pause for "continue".
+Task P12-T7:
+1) Polish `action.yml` metadata: name "VerdictCI Security — AI Supply-Chain Firewall", branding (color: blue, icon: shield), concise description (<= 130 chars).
+2) Document the Marketplace listing copy and 6-line consumer workflow in `docs/MARKETPLACE.md`.
+3) Run all 5 gates (biome, typecheck, test, build, license:check), commit `feat(P12-T7)`, update STATE.md with P12-T8 prompt, emit TASK REPORT, and pause for "continue".
 ```
 
 ---
